@@ -6,11 +6,22 @@ Agentic AI proof of concept (POC) developed using IBM Bob and IBM Granite (via I
 
 ## Quickstart
 
+
 ### Prerequisites
 
-- Python 3.11+
+- [Python 3.11+](https://www.python.org/downloads/)
+- [Git](https://git-scm.com/downloads) — Git for Windows, macOS, or Linux
+- Terminal — Windows PowerShell, Command Prompt (CMD), or macOS/Linux Terminal
+- Web browser
+
+Python and Git must be accessible from the terminal.
+
+No IBM account, watsonx.ai credentials, or IBM Bob subscription is required to run the GUI in demo mode.
+
+Python package dependencies are listed in `requirements.txt`.
 
 ```bash
+
 # Create and activate a virtual environment (recommended)
 python -m venv .venv
 # Windows:
