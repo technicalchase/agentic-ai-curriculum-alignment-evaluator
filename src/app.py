@@ -360,6 +360,7 @@ def agent_simulation():
     scenarios = _load_scenarios()
     labels    = _load_labels()
     report    = _load_report()
+    profiles  = _load_all_profiles()
 
     # Resolve preset
     preset = PRESETS.get(preset_id)
@@ -400,6 +401,9 @@ def agent_simulation():
         results_lookup[sid]["expected_attribution"] = s.get("expected_attribution", "")
         results_lookup[sid]["description"] = s.get("description", "")
 
+    # Build profile map keyed by profile_id for step 2 overview
+    profiles_map: Dict[str, dict] = {p["profile_id"]: p for p in profiles}
+
     return render_template(
         "agent_simulation.html",
         guardrail=GUARDRAIL,
@@ -418,6 +422,7 @@ def agent_simulation():
         condition_badges=CONDITION_BADGES,
         alignment_badges=ALIGNMENT_BADGES,
         active_profiles=active_profiles,
+        profiles_map=profiles_map,
         step=step,
         presentation_mode=presentation_mode,
         total_steps=4,

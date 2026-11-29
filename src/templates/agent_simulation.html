@@ -9,7 +9,6 @@
     <p class="page-subtitle">Curriculum-grounded learner agent evaluation across institutional contexts</p>
     <div class="page-actions">
       <button class="btn-secondary" onclick="resetDemo()" title="Reset demo state">↺ Reset Demo</button>
-      <button class="btn-secondary" onclick="togglePresentation()" title="Toggle presentation view">⛶ Presentation View</button>
     </div>
   </div>
 
@@ -30,7 +29,7 @@
     <div class="steps">
       {% set step_labels = ['Select Preset', 'Review Profiles', 'Compare Feedback', 'Review Attribution'] %}
       {% for i in range(1, total_steps + 1) %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ i }}"
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ i }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}"
          class="step {% if step >= i %}step-done{% else %}step-pending{% endif %} {% if step == i %}step-active{% endif %}"
          aria-label="Step {{ i }}: {{ step_labels[i-1] }}">
         <span class="step-num">{{ i }}</span>
@@ -41,15 +40,22 @@
     </div>
     <div class="step-actions">
       {% if step > 1 %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step - 1 }}" class="btn-secondary">← Back</a>
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step - 1 }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}" class="btn-secondary">← Back</a>
       {% endif %}
       {% if step < total_steps %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step + 1 }}" class="btn-primary">Next →</a>
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step + 1 }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}" class="btn-primary">Next →</a>
       {% endif %}
     </div>
   </div>
 
-  <!-- Preset summary -->
+  <!-- ================================================================
+       Step 1: Select Preset — show preset summary + scenario grid
+       Step 2: Review Profiles — show profile cards (preset profiles)
+       Step 3: Compare Feedback — show scenario detail + comparison grid
+       Step 4: Review Attribution — show attribution + human review
+       ================================================================ -->
+
+  <!-- Preset summary (steps 1–4) -->
   <section class="card preset-summary">
     <h2>{{ preset.title }}</h2>
     <p>{{ preset.description }}</p>
@@ -62,7 +68,41 @@
 
   {% endif %}
 
-  <!-- Scenario selector -->
+  <!-- ============================================================
+       Step 1 & 2: Scenario selector
+       Step 3+: collapsed into a <details> once a scenario is chosen
+       ============================================================ -->
+  {% if scenario_id and step >= 3 %}
+  <!-- Scenario selected and step ≥ 3: collapse grid into a summary row -->
+  <details class="card scenario-selector-collapsed collapsible-technical" {% if step == 3 %}open{% endif %}>
+    <summary class="scenario-selector-summary">
+      <strong>Selected Scenario:</strong>
+      <code>{{ scenario_id }}</code>
+      {% set sl_sum = scenario_labels.get(scenario_id) %}
+      {% if sl_sum %} — {{ sl_sum.description }}{% endif %}
+      <span class="btn-expand" style="margin-left:auto">Change ▾</span>
+    </summary>
+    <div class="scenario-grid" style="margin-top:0.75rem">
+      {% for sc in scenarios %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ sc.scenario_id }}&step={{ step }}"
+         class="scenario-card {% if scenario_id == sc.scenario_id %}active{% endif %}">
+        <span class="scenario-id">{{ sc.scenario_id }}</span>
+        {% set sl = scenario_labels.get(sc.scenario_id) %}
+        {% if sl %}
+        <span class="scenario-desc">{{ sl.description }}</span>
+        {% if sl.is_negative_control %}<span class="badge badge-nc">Negative Control</span>{% endif %}
+        {% endif %}
+        {% if results_lookup.get(sc.scenario_id) %}
+        {% set attr = results_lookup[sc.scenario_id].get('expected_attribution', '') %}
+        <span class="badge {{ alignment_badges.get(attr, '') }} badge-xs">{{ attr | replace('Consistent_With_', '') }}</span>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </details>
+
+  {% else %}
+  <!-- Steps 1–2 or no scenario selected: show full grid -->
   <section class="card">
     <h2>Select Scenario</h2>
     <div class="scenario-grid">
@@ -83,8 +123,51 @@
       {% endfor %}
     </div>
   </section>
+  {% endif %}
 
-  {% if scenario_id and scenario_id in scenario_labels %}
+  <!-- ============================================================
+       Step 2: Review Profiles — institutional profile overview
+       Only shown at step 2+ when a preset is active
+       ============================================================ -->
+  {% if preset and step >= 2 %}
+  <section class="card">
+    <h2>Institutional Profiles in this Comparison</h2>
+    <p class="comparison-note">
+      Each profile represents one institutional curriculum grounding. Alignment verdicts are evaluated
+      independently against each profile's documented instructional sequencing and structural rules.
+    </p>
+    <div class="profile-overview-grid">
+      {% for pid in preset.profiles %}
+      {% set profile_obj = profiles_map.get(pid) %}
+      <div class="profile-overview-card">
+        <div class="profile-overview-header">
+          <strong>{{ profile_names.get(pid, pid) }}</strong>
+          {% if profile_obj %}
+          <span class="badge badge-profile badge-xs">{{ profile_obj.get('validation_status', '') }}</span>
+          {% endif %}
+        </div>
+        {% if profile_obj %}
+        <div class="profile-overview-meta">
+          <span class="badge badge-bloom badge-xs">Bloom: {{ profile_obj.get('bloom_baseline_level', '') }}</span>
+          {% set scope = profile_obj.get('task_scope', {}) %}
+          {% if scope.get('note') %}
+          <span class="profile-overview-seq">{{ scope.note }}</span>
+          {% elif scope.get('domain_anchor') %}
+          <span class="profile-overview-seq">{{ scope.domain_anchor }}</span>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ============================================================
+       Step 3: Compare Feedback — scenario detail + comparison grid
+       Only shown when a scenario is selected and step ≥ 3
+       ============================================================ -->
+  {% if scenario_id and scenario_id in scenario_labels and step >= 3 %}
   {% set sl = scenario_labels[scenario_id] %}
   {% set rl = results_lookup.get(scenario_id, {}) %}
 
@@ -149,6 +232,20 @@
               {{ agent.agent_id }}
             </summary>
             <div class="agent-knowledge">
+              {% if cond == 'Normal' %}
+              {# Normal agents have no gap/lapse — show their learning context instead #}
+              <p><strong>Status:</strong>
+                {% if agent.knowledge_state.has_prerequisite %}Has prerequisite knowledge.{% else %}Missing prerequisites.{% endif %}
+                {% if agent.knowledge_state.can_recall %} Can recall relevant material.{% endif %}
+              </p>
+              {% if agent.learning_goal %}
+              <p><strong>Learning goal:</strong> {{ agent.learning_goal }}</p>
+              {% endif %}
+              {% if agent.context_note %}
+              <p class="agent-context-note">{{ agent.context_note }}</p>
+              {% endif %}
+              {% else %}
+              {# Gap / Lapse agents #}
               {% if agent.knowledge_state.gap_description %}
               <p><strong>Gap:</strong> {{ agent.knowledge_state.gap_description }}</p>
               {% endif %}
@@ -157,6 +254,7 @@
               {% endif %}
               {% if agent.knowledge_state.prior_demonstration %}
               <p><em>Prior demonstration: {{ agent.knowledge_state.prior_demonstration }}</em></p>
+              {% endif %}
               {% endif %}
             </div>
           </details>
@@ -168,7 +266,7 @@
       {% endfor %}
     </div>
 
-    <!-- Attribution -->
+    <!-- Attribution (step 3: show; step 4: also show human review panel if applicable) -->
     {% set exp_attr = rl.get('expected_attribution', '') %}
     {% set act_attr = rl.get('attribution', exp_attr) %}
     <div class="attribution-row">
@@ -182,8 +280,8 @@
       {% endif %}
     </div>
 
-    {% if act_attr == 'Insufficient_Information' %}
-    <!-- Human Review Confirmation (usability requirement) -->
+    {% if step >= 4 and act_attr == 'Insufficient_Information' %}
+    <!-- Human Review Confirmation (usability requirement) — step 4 only -->
     <div class="human-review-panel" id="humanReviewPanel">
       <h3>Human Review Required</h3>
       <p>This scenario returned Insufficient_Information at the attribution level.
@@ -210,6 +308,17 @@
   </section>
   {% endif %}
 
+  <!-- ============================================================
+       Step 1/2 with no scenario selected: prompt to select
+       ============================================================ -->
+  {% if preset and step >= 2 and not scenario_id %}
+  <div class="card">
+    <p class="page-note" style="margin:0">
+      Select a scenario above to view the curriculum alignment comparison for this preset.
+    </p>
+  </div>
+  {% endif %}
+
 </div>
 {% endblock %}
 
@@ -219,7 +328,6 @@ function resetDemo() {
   fetch('/api/reset_demo', {method: 'POST'})
     .then(r => r.json())
     .then(d => {
-      // Clear scenario selection and step
       var url = new URL(window.location.href);
       url.searchParams.delete('scenario');
       url.searchParams.set('step', '1');

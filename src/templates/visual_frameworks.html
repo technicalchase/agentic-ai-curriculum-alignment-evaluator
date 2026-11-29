@@ -26,11 +26,11 @@
       <div class="figure-number">Figure {{ loop.index }}</div>
       <div class="figure-image-wrap">
         <img
-          src="{{ url_for('static', filename='figures/' + fig.filename) }}"
+          src="{{ url_for('serve_figure', filename=fig.filename) }}"
           alt="{{ fig.title }}"
           class="figure-image"
           loading="lazy"
-          onerror="this.parentElement.innerHTML='<div class=\'figure-missing\'>Figure not yet available in static/figures/</div>'"
+          onerror="this.parentElement.innerHTML='<div class=\'figure-missing\'>Figure not yet available.</div>'"
         >
       </div>
       <div class="figure-caption">
@@ -62,7 +62,7 @@ function expandFigure(num, filename, title) {
   const overlay = document.getElementById('lightboxOverlay');
   const img = document.getElementById('lightboxImage');
   const cap = document.getElementById('lightboxCaption');
-  img.src = '/static/figures/' + filename;
+  img.src = '/static/figures/' + filename;  // routed via serve_figure → docs/visuals/
   img.alt = title;
   cap.textContent = 'Figure ' + num + ': ' + title;
   overlay.hidden = false;

@@ -14,7 +14,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: 90px; /* guardrail + top header + nav */
+  padding-top: 110px; /* guardrail(36) + top-header(38) + nav(36) = 110px */
 }
 
 /* ----- Guardrail Bar ----- */
@@ -398,8 +398,8 @@ tr:nth-child(even) td { background: #fafafa; }
 .landing-page {
   max-width: 1100px;
   margin: 0 auto;
-  /* Use dvh to constrain the collapsed page to the visible viewport */
-  max-height: calc(100dvh - 112px);
+  /* chrome(110px) + main-content reduced padding-top(0.75rem≈12px) = 122px */
+  max-height: calc(100dvh - 122px);
   overflow: hidden;
 }
 /* When BMC drawer is open, release the height constraint */
@@ -872,17 +872,31 @@ tr:nth-child(even) td { background: #fafafa; }
 /* Comparison grid */
 .comparison-section h2 { font-size: 1rem; }
 .comparison-note { font-size: 0.82rem; color: #57606a; margin-bottom: 0.75rem; }
+
+/* Container query: grid responds to its own width, not the viewport.
+   This gives a sensible 2-column intermediate at mid-range widths
+   instead of jumping directly from 3-col to 1-col at 700px viewport. */
+.comparison-section { container-type: inline-size; container-name: comparison; }
 .comparison-grid {
   display: grid;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
-.comparison-grid.profiles-2 { grid-template-columns: 1fr 1fr; }
-.comparison-grid.profiles-3 { grid-template-columns: 1fr 1fr 1fr; }
-.comparison-grid.profiles-4 { grid-template-columns: repeat(2, 1fr); }
-.comparison-grid.profiles-5 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 700px) {
-  .comparison-grid { grid-template-columns: 1fr !important; }
+/* Explicit column counts for wide containers (≥ 900px) */
+@container comparison (min-width: 900px) {
+  .comparison-grid.profiles-2 { grid-template-columns: 1fr 1fr; }
+  .comparison-grid.profiles-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .comparison-grid.profiles-4 { grid-template-columns: repeat(2, 1fr); }
+  .comparison-grid.profiles-5 { grid-template-columns: repeat(3, 1fr); }
+}
+/* Mid-range: 2 columns (560–900px container width) */
+@container comparison (min-width: 560px) and (max-width: 899px) {
+  .comparison-grid { grid-template-columns: 1fr 1fr; }
+}
+/* Narrow: 1 column (< 560px container width) */
+@container comparison (max-width: 559px) {
+  .comparison-grid { grid-template-columns: 1fr; }
 }
 
 .comparison-col {
@@ -950,19 +964,138 @@ tr:nth-child(even) td { background: #fafafa; }
 .attr-count { font-size: 0.85rem; color: #374151; }
 
 /* ----- Presentation Mode ----- */
-body.presentation-mode .main-nav { font-size: 1.05rem; }
-body.presentation-mode .main-content { max-width: 100%; padding: 2rem 2.5rem; }
-body.presentation-mode .card { padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
-body.presentation-mode .card h2 { font-size: 1.3rem; }
-body.presentation-mode table, body.presentation-mode .evidence-table { font-size: 1rem; }
-body.presentation-mode .figures-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
-body.presentation-mode .figure-image { max-height: 380px; }
-body.presentation-mode .comparison-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; }
+/* ============================================================
+   Presentation Mode — compact, full-width dashboard layout
+   Objective: five comparison panels fill one row at 100% zoom
+   without any change to visual identity or research content.
+   ============================================================ */
+
+/* Tighter overall chrome — save vertical space for content */
+body.presentation-mode .main-content {
+  max-width: 100%;
+  padding: 0.75rem 1.5rem 1rem;
+}
+
+/* Compact simulation header — removes the largest source of wasted space */
+body.presentation-mode .page-header {
+  margin-bottom: 0.5rem;
+}
+body.presentation-mode .page-header h1 { font-size: 1.15rem; }
+body.presentation-mode .page-subtitle { font-size: 0.8rem; }
+
+/* Tighten preset bar and step indicator */
+body.presentation-mode .preset-bar {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0;
+}
+body.presentation-mode .step-indicator {
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+body.presentation-mode .step-label { font-size: 0.68rem; }
+
+/* Tighten cards */
+body.presentation-mode .card {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+body.presentation-mode .card h2 { font-size: 1rem; margin-bottom: 0.4rem; }
+body.presentation-mode .preset-summary { padding: 0.5rem 1rem; }
+
+/* Comparison grid: override @container rules so all 5 columns fill
+   the full container width in one row regardless of container width.
+   !important overrides the @container query column assignments above. */
+body.presentation-mode .comparison-grid {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0.4rem !important;
+}
+/* For presets with fewer than 5 profiles, fill evenly */
+body.presentation-mode .comparison-grid.profiles-2 { grid-template-columns: repeat(2, 1fr) !important; }
+body.presentation-mode .comparison-grid.profiles-3 { grid-template-columns: repeat(3, 1fr) !important; }
+body.presentation-mode .comparison-grid.profiles-4 { grid-template-columns: repeat(4, 1fr) !important; }
+
+/* Tighter column content to maintain readability at this density */
+body.presentation-mode .comparison-col { padding: 0.5rem 0.6rem; }
+body.presentation-mode .col-profile { font-size: 0.75rem; }
+body.presentation-mode .col-rationale { font-size: 0.72rem; }
+body.presentation-mode .agent-detail { font-size: 0.72rem; }
+body.presentation-mode .comparison-note { font-size: 0.75rem; margin-bottom: 0.4rem; }
+
+/* Figures grid: larger cards for presentation */
+body.presentation-mode .figures-grid {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+body.presentation-mode .figure-image { max-height: 320px; }
+
+/* Table readable at normal zoom */
+body.presentation-mode table,
+body.presentation-mode .evidence-table { font-size: 0.95rem; }
+
+/* Scenario selector summary compact */
+body.presentation-mode .scenario-selector-collapsed > summary {
+  font-size: 0.82rem;
+}
+body.presentation-mode .scenario-grid { gap: 0.3rem; }
+body.presentation-mode .scenario-card { padding: 0.3rem 0.5rem; }
 
 /* ----- Status ----- */
 .status-badge { font-size: 0.8rem; padding: 0.15em 0.5em; border-radius: 3px; background: #fef9c3; color: #92400e; }
 .empty-state { color: #57606a; font-size: 0.9rem; padding: 0.5rem 0; }
 code { font-family: "Consolas", "Monaco", monospace; font-size: 0.88em; background: #f3f4f6; padding: 0.1em 0.3em; border-radius: 2px; }
+
+/* ----- Profile overview grid (Step 2) ----- */
+.profile-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.profile-overview-card {
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.profile-overview-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.profile-overview-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.profile-overview-seq { font-size: 0.75rem; color: #57606a; }
+
+/* ----- Scenario selector collapsed (Step 3+) ----- */
+.scenario-selector-collapsed > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.88rem;
+  padding: 0.1rem 0;
+}
+.scenario-selector-collapsed > summary::-webkit-details-marker { display: none; }
+.scenario-selector-collapsed > summary::marker { content: none; }
+
+/* ----- Agent context note (Normal learner) ----- */
+.agent-context-note {
+  font-size: 0.72rem;
+  color: #57606a;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+  border-left: 2px solid #d1d5db;
+  padding-left: 0.5rem;
+}
 
 /* ----- Business Model Canvas full page ----- */
 .bmc-full-wrap { overflow-x: auto; }
@@ -1040,5 +1173,5 @@ code { font-family: "Consolas", "Monaco", monospace; font-size: 0.88em; backgrou
   .card-section-title { margin-bottom: 0.25rem; }
   .about-project p { font-size: 0.72rem; }
   .tri-intro { font-size: 0.72rem; }
-  .landing-page { max-height: calc(100dvh - 112px); }
+  .landing-page { max-height: calc(100dvh - 122px); }
 }
