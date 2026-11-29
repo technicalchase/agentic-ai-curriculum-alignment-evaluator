@@ -6,5 +6,13 @@
     "decision": "Defer",
     "notes": "Test review",
     "timestamp": "2026-11-28T21:03:43.048026Z"
+  },
+  {
+    "review_id": "64c4af4a-c5a3-43c6-8e6e-88a480a51d9b",
+    "scenario_id": "EE_S06",
+    "reviewer": "smoke-test-p8-2",
+    "decision": "Confirm_II",
+    "notes": "P8.2 automated smoke test",
+    "timestamp": "2026-11-29T03:03:31.808971Z"
   }
 ]

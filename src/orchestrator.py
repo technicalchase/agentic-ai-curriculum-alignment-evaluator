@@ -316,8 +316,8 @@ class Sprint2Orchestrator:
             human_review_pending=0,
         )
 
-        # Save final report
-        out_path = RESULTS_DIR / "sprint2_benchmark_report.json"
+        # Save final report (path injected by caller or main())
+        out_path = getattr(self, "_output_path", RESULTS_DIR / "sprint2_benchmark_report.json")
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(report.model_dump(), f, indent=2, default=str)
         print(f"\nReport saved -> {out_path}")
@@ -705,6 +705,15 @@ def main() -> None:
     parser.add_argument("--live",       action="store_true", help="Run with live IBM Granite (requires credentials)")
     parser.add_argument("--regression", action="store_true", help="Run Sprint One regression only")
     parser.add_argument("--scenarios",  default=str(SCENARIOS_FILE), help="Path to scenarios JSON")
+    parser.add_argument(
+        "--output",
+        default=None,
+        help=(
+            "Path for the output report JSON. "
+            "Defaults to results/sprint2_benchmark_report_demo.json for --demo "
+            "and results/sprint2_benchmark_report.json for --live."
+        ),
+    )
     args = parser.parse_args()
 
     if args.regression:
@@ -717,15 +726,18 @@ def main() -> None:
         print("Live mode — loading IBM Granite credentials from environment...")
         runner = AgentRunner.from_env()
         demo_mode = False
+        default_out = RESULTS_DIR / "sprint2_benchmark_report.json"
     else:
         print("Demo mode — no credentials required.")
         runner = AgentRunner.demo()
         demo_mode = True
+        default_out = RESULTS_DIR / "sprint2_benchmark_report_demo.json"
 
     scenarios = _load_scenarios(Path(args.scenarios))
     print(f"Loaded {len(scenarios)} scenarios from {args.scenarios}")
 
     orch = Sprint2Orchestrator(runner=runner, demo_mode=demo_mode)
+    orch._output_path = Path(args.output) if args.output else default_out
     print(f"Loaded {len(orch.profiles)} profiles, {len(orch.agents)} agents")
     print(f"Running {len(scenarios)} × {len(orch.agents)} = {len(scenarios) * len(orch.agents)} evaluations...\n")
 
