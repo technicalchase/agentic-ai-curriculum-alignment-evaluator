@@ -44,13 +44,18 @@ python -m venv .venv
 
 Virtual environment activation is not required when using these commands. No changes to PowerShell execution policies are necessary.
 
-pip install -r requirements.txt
-```
-
 ### Run the Sprint One regression pipeline (hand-authored scenarios)
 
+**Windows (PowerShell or CMD):**
+
 ```bash
-python src/main.py
+.\.venv\Scripts\python.exe src/main.py
+```
+
+**macOS/Linux:**
+
+```bash
+.venv/bin/python src/main.py
 ```
 
 ### Run the Sprint Two demo benchmark (no credentials required)
