@@ -97,7 +97,7 @@ The GUI provides additional views for exploring the research design, theoretical
 - **Pitch Deck:** Select View Pitch Deck from the Home page for an overview of the problem, target users, solution, architecture, demonstration, and future directions.
 - **Research Overview:** Explains the research problem, motivation, and objectives.
 - **Visual Frameworks:** Presents the research figures and conceptual frameworks that guide the POC.
-- **Business Model Canvas (BMC):** Explains the value proposition, target users, key resources, and potential sustainability of the proposed solution.
+- **Business Model Canvas (BMC):** Presents the nine components of the proposed business model: Key Partners, Key Activities, Key Resources, Value Propositions, Customer Relationships, Channels, Customer Segments, Cost Structure, and Revenue Streams.
 - **Curriculum & Evidence Library:** Provides access to curriculum mapping reports and supporting institutional evidence.
 - **Research Triangulation (Visual Heuristic):** Accessible from the Agent Simulation view. Illustrates how curriculum analysis, expert interviews, classroom observations, student focus groups, and Agentic AI simulations inform the broader research.
 - **Results & Analysis:** Presents the benchmark findings and cross-context comparisons.
