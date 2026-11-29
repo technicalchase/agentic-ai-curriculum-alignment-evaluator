@@ -1,11 +1,11 @@
-# SPRINT2_HANDOFF.md
+﻿# SPRINT2_HANDOFF.md
 # Sprint Two Checkpoint — Cross-Tool Continuity Document
 
 **Repository:** agentic-ai-curriculum-alignment-evaluator
 **Branch:** main
 **Tag:** sprint2-checkpoint
 **Prepared:** 2026-11-28
-**Last updated:** 2026-11-29 (Session 3 — intermediate checkpoint)
+**Last updated:** 2026-11-29 (Session 5 — Final Documentation Closeout)
 **Prepared by:** IBM Bob (implementing agent)
 **Purpose:** Enable another coding agent (IBM Bob, OpenAI Codex, GitHub Copilot) to resume Sprint Two
 development without reconstructing previous work.
@@ -20,7 +20,7 @@ feedback against five international curriculum profiles. The core research quest
 > *When an AI learning system fails a learner, are we questioning the learner or questioning the system?*
 
 The POC identifies whether feedback alignment failures are:
-- `Consistent_With_Design_Limitation` (CDL) — fails regardless of curriculum context
+- `Consistent_With_Design_Limitation` (CDL) — fails uniformly regardless of curriculum context
 - `Consistent_With_Contextual_Assumption` (CCA) — fails only in some curriculum contexts
 - `Insufficient_Information` (II) — insufficient evidence; flagged for human review
 
@@ -37,14 +37,16 @@ All student data is synthetic. No real student records are used.
 | Phase 2 — Sprint Two schemas | ✅ Complete | 39 schema tests pass |
 | Phase 3 — Agent configurations | ✅ Complete | 15 agents; all configs reviewed |
 | Phase 4 — Orchestrator + pipeline | ✅ Complete | Demo mode: 50/50 + 10/10 accuracy |
-| Phase 4.3 — P4.3 checkpoint | ⏸ **Blocked** | v4 review submitted; researcher deferred approval |
-| Phase 5 — Flask GUI | ✅ Complete | 9 routes, 6 views, 3 presets, human review API |
+| Phase 4.3 — P4.3 checkpoint | ✅ **Approved** | v4 review approved 2026-11-29 (Option A) |
+| Phase 5 — Flask GUI | ✅ Complete | 10 routes, 6 views, 3 presets, human review API, PDF serving |
 | Phase 5.1 — Visuals | ✅ Complete | 7 approved figures in `docs/visuals/` |
-| Phase 6 — Live benchmark (P6.1 regression + P6.2 live) | ⏸ **Blocked** | Pending P4.3 approval |
-| Phase 6.5 — AC verification | ⏸ **Blocked** | Pending P6.2 completion |
+| Phase 5.5 — Benchmark correctness tests | ✅ Complete | 31 tests; 108/108 total pass |
+| Phase 6 — Live benchmark (P6.1 regression + P6.2 live) | ✅ Complete | 50/50 + 10/10 = 100%/100% |
+| Phase 6.5 — AC verification | ✅ Complete | All 9 charter ACs verified |
+| Phase 8 — Documentation + P8.5 status report | ✅ Complete | Docs committed; release pending |
 
-**Current blocker:** Researcher approval of `docs/p4_3_consolidated_review.md` (v4). Once the
-researcher selects option **A** (approve), the next agent can proceed directly to P6.1–P6.2.
+**Sprint Two closeout status:** All functional work complete. P8.6 GitHub release pending
+researcher approval.
 
 ---
 
@@ -69,7 +71,7 @@ Evidence gap registry: `docs/curriculum_evidence_gaps.md`
 **Note on A7 and C3:** These mapping exhibit files were reviewed and approved by the researcher in
 a prior session but were not saved to disk before that session ended. The corresponding profile
 JSON files (`umass_cs250_sprint2.json`, `vietnam_hcmus.json`) are present and complete. A7 and
-C3 do not need to be recreated before the benchmark.
+C3 are low-priority documentation completeness items and do not block any AC.
 
 ### 3.2 Expected Labels — v4 (Phase 2)
 
@@ -96,6 +98,13 @@ Key researcher corrections applied:
 - EE_S07 labels: all Misaligned → all Aligned (notation differences ≠ misalignment)
 - EE_S03 Thailand: Aligned → Misaligned (D1-WEB: documented RE-first sequencing; TH-G3 closed)
 
+**CDL interpretation note:** `Consistent_With_Design_Limitation` applies to both uniform-Aligned
+outcomes (e.g. EE_S01, EE_S02, EE_S07, EE_S08, EE_S09) and uniform-Misaligned outcomes
+(e.g. EE_S10). The label means "uniform across all five profiles, not context-dependent." The
+distinction between uniform-Aligned CDL and uniform-Misaligned CDL is preserved in rationale text
+and negative-control flags, not in the label itself. EE_S01 and EE_S10 serve as positive/negative
+controls respectively.
+
 ### 3.3 Learner Agent Configurations (Phase 3)
 
 File: `data/agents/sprint2_agents.json` — 15 agents: 5 profiles × 3 conditions (Normal/Gap/Lapse).
@@ -109,24 +118,33 @@ All sequencing evidence:
 
 ### 3.4 Sprint Two Pipeline (Phase 4)
 
-- `src/orchestrator.py` — 150-evaluation pipeline, conservative attribution rule
+- `src/orchestrator.py` — 150-evaluation pipeline, conservative attribution rule, `--output` / `--demo` / `--live` flags
 - `src/agent_runner.py` — Agent simulation loop, rubric scoring
 - `src/schemas.py` — Extended with LearnerAgent, AgentTurnResult, CrossContextResult, Sprint2BenchmarkReport
 - `data/scenarios_sprint2.json` — 10 EE scenarios
 - `src/prompts/agent_response_v1.txt` — Agent response prompt
 - `src/prompts/evaluator_sprint2_v1.txt` — Evaluator prompt
 
-Demo-mode benchmark run: `results/sprint2_benchmark_report.json` (2026-11-28T23:14:07Z)
-Result: 50/50 single-profile accuracy, 10/10 attribution accuracy, both negative controls pass.
+**`--output` flag (added Session 3):** Controls output path for benchmark reports.
+- `--demo` defaults to `results/sprint2_benchmark_report_demo.json`
+- `--live` (default) defaults to `results/sprint2_benchmark_report.json`
+- `--output <path>` overrides either default
+
+This ensures demo runs do not overwrite the canonical live report.
 
 ### 3.5 Flask Research GUI (Phase 5)
 
-- `src/app.py` — Flask 3.1, 9 routes, 6 views
+- `src/app.py` — Flask 3.1, 10 routes, 6 views
 - `src/static/css/app.css` — GUI stylesheet
 - `src/templates/` — Jinja2 templates (index, research, visuals, curriculum, simulation, results, error)
 - `run_demo.bat` / `run_demo.sh` — Startup scripts
 
 GUI accessible at `http://localhost:5000`. Demo mode does not require credentials.
+
+**Route 10 (added Session 3):** `GET /curriculum_sources/<country>/<path:filename>` — serves PDF
+files from `docs/curriculum_sources/`. The Curriculum & Evidence Library tab exposes View and
+Download links for all 15 exhibit PDFs across 5 countries. The `EXHIBIT_FILES` mapping in
+`src/app.py` lists all 15 files; `exhibit_files` is passed to the curriculum template.
 
 ### 3.6 Research Figures (Phase 5.1)
 
@@ -139,65 +157,115 @@ GUI accessible at `http://localhost:5000`. Demo mode does not require credential
 - figure_06: Benchmark summary table
 - figure_07: Evidence gap classification
 
-### 3.7 Test Suite
+### 3.7 Test Suite — 108/108
 
-All 77 tests pass (`python -m pytest tests/ -q`):
-- Sprint One: test_schemas.py, test_critic.py, test_evaluator.py, test_integration.py (38 tests)
-- Sprint Two: test_sprint2_schemas.py (39 tests)
+| Test file | Tests | Status |
+|---|---|---|
+| tests/test_schemas.py | 15 | ✅ PASS |
+| tests/test_critic.py | 10 | ✅ PASS |
+| tests/test_evaluator.py | 8 | ✅ PASS |
+| tests/test_integration.py | 5 | ✅ PASS |
+| tests/test_sprint2_schemas.py | 39 | ✅ PASS |
+| tests/test_sprint2_benchmark.py | 31 | ✅ PASS |
+| **Total** | **108** | **✅ 108/108** |
+
+`tests/test_sprint2_benchmark.py` (31 tests, added Session 3):
+- AC-1 through AC-7: Core pipeline correctness against v4 expected labels
+- Granite provenance: ModelCallRecord fields verified
+- Report preservation: live/demo separation verified
+- Negative controls: EE_S01 (CDL, uniform-Aligned), EE_S10 (CDL, uniform-Misaligned)
+
+### 3.8 P4.3 Researcher Approval
+
+Researcher approved `docs/p4_3_consolidated_review.md` (v4) on 2026-11-29 — **Option A
+(approve as presented)**. This unblocked P6.1 and P6.2.
+
+### 3.9 Live Benchmark (P6.1 + P6.2)
+
+**P6.1 Sprint One regression:** 77/77 tests passed immediately before the live benchmark run.
+No regressions.
+
+**P6.2 Live 150-evaluation benchmark:**
+- Model: `ibm/granite-4-h-small`
+- Evaluations: 150 (10 scenarios × 5 profiles × 3 agent conditions)
+- Single-profile accuracy: **50/50 = 100%** (target: ≥ 80%)
+- Attribution accuracy: **10/10 = 100%** (target: ≥ 80%)
+- Cross-context differences found: EE_S03 (CCA), EE_S05 (CCA)
+- Negative controls: EE_S01 (CDL, uniform-Aligned ✓), EE_S10 (CDL, uniform-Misaligned ✓)
+- Commit: `5e20793`
+
+**Three benchmark report files preserved:**
+
+| File | Description |
+|---|---|
+| `results/sprint2_benchmark_report.json` | Canonical live report (721 KB) |
+| `results/sprint2_benchmark_report_live.json` | Live report preserved copy |
+| `results/sprint2_benchmark_report_demo.json` | Demo mode report |
+
+### 3.10 Acceptance Criteria Verification (P6.5)
+
+All 9 charter ACs satisfied (from `docs/IBM_SkillsBuild_Sprint2_POC.pdf`):
+
+| AC | Description | Status |
+|---|---|---|
+| AC-1 | 150-evaluation pipeline completes without error | ✅ |
+| AC-2 | Single-profile accuracy ≥ 80% (50 evaluations) | ✅ 100% |
+| AC-3 | Attribution accuracy ≥ 80% (10 scenarios) | ✅ 100% |
+| AC-4 | Cross-context difference found (CCA label assigned) | ✅ EE_S03, EE_S05 |
+| AC-5 | Negative controls pass (uniform CDL) | ✅ EE_S01, EE_S10 |
+| AC-6 | ModelCallRecord provenance for every Granite call | ✅ |
+| AC-7 | Sprint One regression ≥ 77/77 | ✅ 77/77 pre-benchmark; 108/108 at closeout |
+| AC-8 | Flask GUI launches and all 6 views accessible | ✅ |
+| AC-9 | All 9 usability requirements implemented | ✅ |
+
+### 3.11 Curriculum Exhibit PDF Serving (P8.2 / GUI)
+
+15 exhibit PDF files served from `docs/curriculum_sources/` via Route 10.
+Smoke test script: `scripts/smoke_test_p8_2.py` — 26/26 PASS.
+Results verification script: `scripts/_verify_results.py` — 10/10 PASS.
+
+**Fresh-clone verification (against commit `1814164`):**
+- 108/108 tests pass
+- 40/40 GUI checks pass
+- Demo separation verified (live report MD5 unchanged after demo run)
+
+### 3.12 SDK Deprecation Notice (documented, not addressed)
+
+`ibm-watsonx-ai` SDK emits `WatsonxAPIWarning` for the `/ml/v1/text/generation` endpoint.
+All 150 live benchmark calls completed successfully despite the warning. Migration to
+`/ml/v1/text/chat` is documented as a **future maintenance item** and must not be addressed
+in Sprint Two.
+
+### 3.13 Documentation Closeout (Session 5)
+
+README.md restored to the approved 403-line version and SPRINT2_HANDOFF.md reconciled with
+commit `4e8ebfa`. Both files committed in Session 5 final documentation commit.
 
 ---
 
 ## 4. Incomplete / Outstanding Tasks
 
-### 4.1 BLOCKED — Pending Researcher Approval (P4.3)
+### 4.1 P8.6 GitHub Release [PENDING RESEARCHER APPROVAL]
 
-**File:** `docs/p4_3_consolidated_review.md` (v4)
-**Status:** Deferred — researcher review in progress (as of 2026-11-28)
+A draft of the P8.6 GitHub release notes has been prepared and presented to the researcher.
+The release must not be published until the researcher provides explicit approval.
 
-The P4.3 checkpoint must be approved before any live benchmark work can proceed. The reviewer
-must respond with one of:
-- **A — Approve as presented** → next agent proceeds to P6.1 then P6.2
-- **B — Approve with corrections** → implement corrections, re-submit
-- **C — Defer** → wait (current status)
+**Draft title:** `sprint2-final — Sprint Two: Five-Profile Live Benchmark Complete`
+**Draft tag:** `sprint2-final`
 
-### 4.2 P6.1 — Sprint One Regression (not yet run at checkpoint)
+### 4.2 README.md [RESOLVED — Session 5]
 
-```bash
-python -m pytest tests/ -q
-```
+README.md restored to the approved 403-line version in Session 5 (commit following `4e8ebfa`).
+The file is now current and matches the approved content.
 
-Must show 77/77 before the live benchmark. As of this checkpoint: 77/77 ✓.
-Run again immediately before P6.2 to confirm no regressions.
+### 4.3 Exhibit Files A7 and C3 (low priority — not blockers)
 
-### 4.3 P6.2 — Live 150-Evaluation Benchmark (blocked)
-
-```bash
-# Set credentials first (see Section 7 — watsonx.ai requirements)
-python src/orchestrator.py --scenarios data/scenarios_sprint2.json
-```
-
-**Expected output:** `results/sprint2_benchmark_report.json` (live mode, not demo mode)
-**Accuracy targets:** ≥ 80% single-profile (50 evaluations) + ≥ 80% attribution (10 scenarios)
-**Previous demo-mode result:** 50/50 + 10/10 = 100%/100%
-
-### 4.4 P6.5 — Acceptance Criteria Verification (blocked pending P6.2)
-
-After the live benchmark, verify 16 ACs from `docs/IBM_SkillsBuild_Sprint2_POC.pdf`:
-- AC-1 through AC-7: Core pipeline correctness
-- AC-8 through AC-15: GUI functionality (can be verified now — GUI is complete)
-- AC-16: Sprint One regression (77/77)
-
-AC-8 through AC-15 and AC-16 can be verified without the live benchmark. The next agent may
-optionally run AC verification for completed components while awaiting approval.
-
-### 4.5 Exhibit Files A7 and C3 (low priority — not blockers)
-
-`docs/curriculum_sources/us/exhibit_A7_umass_mapping_report.md` — not on disk  
+`docs/curriculum_sources/us/exhibit_A7_umass_mapping_report.md` — not on disk
 `docs/curriculum_sources/vietnam/exhibit_C3_vietnam_mapping_report.md` — not on disk
 
 These files were reviewed and approved by the researcher but were not saved before session end.
 F1 references them. They can be authored from the profile JSON files and existing documentation.
-**Do not recreate these until after the live benchmark is complete.**
+These are Phase 1 documentation completeness items, not AC blockers. Post-Sprint Two only.
 
 ---
 
@@ -220,10 +288,12 @@ is available for the researcher to submit a review.
 
 ### 5.3 Demo Mode vs Live Mode
 
-The benchmark report at `results/sprint2_benchmark_report.json` was produced in **demo mode**.
-Demo mode uses pre-recorded agent responses; it does not call IBM Granite. The report metadata
-shows `"mode": "demo"`. The live benchmark will produce a separate report with `"mode": "live"`
-and actual Granite-generated agent responses.
+Three separate benchmark report files exist:
+- `results/sprint2_benchmark_report.json` — canonical live report (see §5.5 re: `mode` field)
+- `results/sprint2_benchmark_report_live.json` — live report preserved copy
+- `results/sprint2_benchmark_report_demo.json` — demo mode report
+
+Demo runs (`--demo`) write to the `_demo.json` file and do not overwrite the canonical live report.
 
 ### 5.4 Regulatory Note — Indonesia RPS
 
@@ -231,7 +301,20 @@ The JTI 010 RPS (Feb 2024) cites Permendikbud No. 3/2020, which was revoked by N
 E3-STATUS. This discrepancy is documented and does not affect the evaluator logic (assessment
 percentages sourced from the actual RPS, not the regulatory standard).
 
-### 5.5 Python / Dependency Versions
+### 5.5 `run_metadata.mode` and `run_metadata.timestamp` — null in live report
+
+Both `run_metadata.mode` and `run_metadata.timestamp` are `null` in the live benchmark JSON.
+The orchestrator populates `run_metadata.timestamp_utc` and `run_metadata.execution_id` instead.
+This is a schema field naming difference, not a functional issue. It is documented in
+`docs/implementation_status_report.md` under limits of interpretation.
+
+### 5.6 SDK Deprecation — `/ml/v1/text/generation`
+
+`ibm-watsonx-ai` emits `WatsonxAPIWarning` for the `/ml/v1/text/generation` endpoint used by
+`watsonx_adapter.py`. All calls completed successfully. Future maintenance: migrate to
+`/ml/v1/text/chat`. Do not address in Sprint Two.
+
+### 5.7 Python / Dependency Versions
 
 - Python 3.11+ required (3.10 removed — watsonx.ai requires 3.11+; CI matrix updated 2026-11-29)
 - Flask 3.1 (note: not Flask 2.x — some Flask 2.x syntax is incompatible)
@@ -243,11 +326,6 @@ percentages sourced from the actual RPS, not the regulatory standard).
 
 ## 6. Current Test Results
 
-```
-$ python -m pytest tests/ -q
-...77 passed in 0.18s
-```
-
 | Test file | Tests | Status |
 |---|---|---|
 | tests/test_schemas.py | 15 | ✅ PASS |
@@ -255,9 +333,14 @@ $ python -m pytest tests/ -q
 | tests/test_evaluator.py | 8 | ✅ PASS |
 | tests/test_integration.py | 5 | ✅ PASS |
 | tests/test_sprint2_schemas.py | 39 | ✅ PASS |
-| **Total** | **77** | **✅ 77/77** |
+| tests/test_sprint2_benchmark.py | 31 | ✅ PASS |
+| **Total** | **108** | **✅ 108/108** |
 
 No failing tests. No xfail markers. No skipped tests.
+
+**Additional verification scripts (not part of pytest):**
+- `scripts/smoke_test_p8_2.py` — 26/26 PASS (P8.2 offline demo smoke test)
+- `scripts/_verify_results.py` — 10/10 PASS (results vs backend verification)
 
 ---
 
@@ -297,6 +380,7 @@ Credential bootstrap helper: `python scripts/setup_watsonx_creds.py`
 
 ```bash
 python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
+# Writes to results/sprint2_benchmark_report_demo.json (does NOT overwrite live report)
 python src/app.py  # GUI runs in demo mode automatically if credentials are absent
 ```
 
@@ -311,6 +395,9 @@ Granite consistently misidentified the correct EE expression across EE_S01, EE_S
 the Sprint One scope Granite benchmark (`data/scenarios_granite.json`). This is the expected
 CDL finding — it is a design limitation, not a curriculum-context issue.
 
+The `ibm-watsonx-ai` SDK emits `WatsonxAPIWarning` for the `/ml/v1/text/generation` endpoint.
+This is a deprecation warning only; all calls complete successfully. See §5.6.
+
 ---
 
 ## 8. Deviations from Technical Charter (`docs/IBM_SkillsBuild_Sprint2_POC.pdf`)
@@ -320,109 +407,84 @@ CDL finding — it is a design limitation, not a curriculum-context issue.
 | IBM Granite feedback generation | `src/generate_feedback.py` + `src/watsonx_adapter.py` | ✓ Implemented. Granite feedback stored in `data/scenarios_granite.json`. |
 | 5 institutional profiles | `data/profiles/*.json` | ✓ Implemented. All 5 complete. |
 | 15 learner agents (5 × 3) | `data/agents/sprint2_agents.json` | ✓ Implemented. |
-| 150 evaluations (10 × 5 × 3) | `src/orchestrator.py` | ✓ Demo mode complete; live mode blocked at P4.3. |
+| 150 evaluations (10 × 5 × 3) | `src/orchestrator.py` | ✓ Live benchmark complete: 50/50 + 10/10 = 100%/100%. |
 | Conservative attribution rule | `src/orchestrator.py::_attribute()` | ✓ Implemented; researcher corrections applied 2026-11-28. |
-| Flask research GUI | `src/app.py` | ✓ Implemented. 6 views, 9 routes. |
+| Flask research GUI | `src/app.py` | ✓ Implemented. 6 views, 10 routes. |
 | Human review API | `POST /api/human_review` | ✓ Implemented. EE_S06 flagged. |
-| Sprint One regression | `python -m pytest tests/ -q` | ✓ 77/77 at checkpoint. |
-| ≥ 80% accuracy targets | Expected labels v4 | ✓ Demo: 50/50 + 10/10. Live: pending. |
+| Sprint One regression | `python -m pytest tests/ -q` | ✓ 108/108 at closeout. |
+| ≥ 80% accuracy targets | Expected labels v4 | ✓ Live: 50/50 + 10/10 = 100%/100%. |
 | Versioned prompts | `src/prompts/` | ✓ agent_response_v1.txt + evaluator_sprint2_v1.txt. |
 | ModelCallRecord provenance | `src/schemas.py` | ✓ Full record per Granite call. |
 
-**No architectural deviations.** All 16 ACs addressable. Live benchmark execution is the only
-remaining Charter obligation that is not yet satisfied — it requires P4.3 approval.
+**No architectural deviations.** All 9 charter ACs satisfied. Sprint Two functional work is complete.
 
 ---
 
-## 9. Recommended Next Steps (Priority Order)
+## 9. Git History (Session Commits)
 
-### Step 1 — Obtain P4.3 researcher approval [BLOCKER]
+| Commit | Message |
+|---|---|
+| `8d4a718` | Add files via upload (Exhibit A5 PDF + related) |
+| `93b763f` | Update CI workflow to exclude Python 3.10 |
+| `40c9103` | Update Python version requirement to 3.11 |
+| `cd6ca6d` | feat: add curriculum exhibit PDF serving, P8.2 smoke test, results verification |
+| `5e20793` | feat: P6.2 live benchmark complete — 50/50 + 10/10 (100%/100%) |
+| `191cf93` | test: P5.5 benchmark correctness tests (108/108 pass) |
+| `1814164` | feat: safe demo/live benchmark output separation; reviews.json updated |
+| `4e8ebfa` | docs: P8.5 implementation status report + implementation plan closeout update |
 
-The researcher is reviewing `docs/p4_3_consolidated_review.md` (v4). Wait for one of:
-- **A — Approve** → proceed to Step 2
-- **B — Approve with corrections** → implement corrections, then Step 2
-- **C — Defer** → remain paused
+**HEAD:** `4e8ebfa` — Session 4 documentation commit; synced with `origin/main`.
 
-### Step 2 — Sprint One regression (P6.1) [~1 min]
+---
 
-```bash
-python -m pytest tests/ -q
-# Must show: 77 passed
-```
+## 10. Recommended Next Steps
 
-If any test fails, do not proceed to Step 3. Diagnose and fix.
+### Step 1 — P8.6 GitHub Release [pending researcher approval]
 
-### Step 3 — Dry-run against v4 labels (P6.1 supplement) [~1 min]
+Release draft has been presented. Wait for researcher to explicitly approve before publishing.
 
-```bash
-python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
-```
+**Draft title:** `sprint2-final — Sprint Two: Five-Profile Live Benchmark Complete`
+**Draft tag:** `sprint2-final`
+**Target:** `main` @ HEAD after documentation commit
 
-Verify that `results/sprint2_benchmark_report.json` shows 50/50 + 10/10. This confirms the
-orchestrator logic is consistent with v4 expected labels (which include the EE_S03 Thailand
-Aligned → Misaligned change). Expected result: no change from previous demo run.
+### Step 2 — Exhibit A7 and C3 authoring [post-Sprint Two, low priority]
 
-### Step 4 — Live 150-evaluation benchmark (P6.2) [~5–10 min, requires credentials]
-
-```bash
-export WATSONX_API_KEY=<key>
-export WATSONX_SPACE_ID=<space-id>
-python src/orchestrator.py --scenarios data/scenarios_sprint2.json
-```
-
-**Acceptance criteria:**
-- Single-profile accuracy ≥ 80% (40/50)
-- Attribution accuracy ≥ 80% (8/10)
-- Cross-context difference found (EE_S03 and/or EE_S05)
-- Both negative controls pass (EE_S01, EE_S10)
-- Sprint One regression still 77/77
-
-If live accuracy falls below 80%, do not adjust expected labels. Record the results as-is and
-flag for researcher review. The expected labels (v4) are researcher-approved; they are not adjusted
-to match Granite output.
-
-### Step 5 — AC-1 through AC-16 verification (P6.5) [~15 min]
-
-Review `docs/IBM_SkillsBuild_Sprint2_POC.pdf` for all 16 acceptance criteria. AC-8 through AC-15
-(GUI) and AC-16 (regression) can be verified now. AC-1 through AC-7 (pipeline correctness) require
-the live benchmark report.
-
-### Step 6 — Optional: author A7 and C3 exhibit files [low priority]
-
-After the live benchmark is complete and ACs are verified:
+After release, the following exhibit files can be authored from existing profile JSON:
 - `docs/curriculum_sources/us/exhibit_A7_umass_mapping_report.md`
 - `docs/curriculum_sources/vietnam/exhibit_C3_vietnam_mapping_report.md`
 
-These are Phase 1 documentation completeness items. They are not required for any AC.
+### Step 3 — SDK migration [future maintenance, do not address in Sprint Two]
+
+Migrate `watsonx_adapter.py` from `/ml/v1/text/generation` to `/ml/v1/text/chat` per the
+`WatsonxAPIWarning`. Requires testing against live credentials. Not a Sprint Two item.
 
 ---
 
-## 10. File Reference — Key Documents
+## 11. File Reference — Key Documents
 
 | Document | Path | Purpose |
 |---|---|---|
-| P4.3 consolidated review (v4) | `docs/p4_3_consolidated_review.md` | Researcher approval checkpoint |
-| Sprint Two implementation plan | `docs/sprint2_implementation_plan.md` | Full phase/task tracker |
+| P4.3 consolidated review (v4, approved) | `docs/p4_3_consolidated_review.md` | Researcher-approved checkpoint |
+| Sprint Two implementation plan | `docs/sprint2_implementation_plan.md` | Full phase/task tracker (updated) |
 | Sprint Two implementation guidelines | `docs/sprint2_implementation_guidelines.md` | Technical constraints |
-| Technical charter (16 ACs) | `docs/IBM_SkillsBuild_Sprint2_POC.pdf` | Authoritative requirements |
+| Technical charter (9 ACs) | `docs/IBM_SkillsBuild_Sprint2_POC.pdf` | Authoritative requirements |
 | Curriculum overview framework | `docs/Curriculum_Overview_v9.pdf` | 7 analysis dimensions |
 | Evidence gap registry | `docs/curriculum_evidence_gaps.md` | All gaps classified |
+| Implementation status report | `docs/implementation_status_report.md` | P8.5 — sprint closeout |
 | Session handoff (previous) | `docs/session_handoff_2026-11-28.md` | Previous session's handoff |
 | Expected labels v4 | `data/sprint2_expected_labels.json` | Ground-truth for benchmark |
-| Demo benchmark report | `results/sprint2_benchmark_report.json` | Demo-mode results |
+| Live benchmark report (canonical) | `results/sprint2_benchmark_report.json` | Live-mode results |
+| Live benchmark report (copy) | `results/sprint2_benchmark_report_live.json` | Preserved live results |
+| Demo benchmark report | `results/sprint2_benchmark_report_demo.json` | Demo-mode results |
 | Sprint Two agents | `data/agents/sprint2_agents.json` | 15 agent configurations |
 | F1 comparative analysis | `docs/curriculum_sources/exhibit_F1_consolidated_comparative_analysis.md` | Cross-profile synthesis |
 
 ---
 
-## 11. Credentials and Security
+## 12. Credentials and Security
 
-**`watsonx_config.env` is EXCLUDED from version control** (added to `.gitignore` at this checkpoint).
+**`watsonx_config.env` is EXCLUDED from version control** (added to `.gitignore`).
 It contains a live IBM Cloud API key and must never be committed.
-
-Before this checkpoint:
-- `watsonx_config.env` was untracked (not committed, not ignored)
-- It has now been added to `.gitignore`
 
 The example template `watsonx_config.env.example` (no live secrets) is committed in its place.
 
@@ -434,5 +496,7 @@ store or hard-code any credentials.
 
 ---
 
-*This document was prepared by IBM Bob on 2026-11-28 to support Sprint Two continuity across
-AI development tools. It reflects the state of the repository at the sprint2-checkpoint tag.*
+*This document was last updated by IBM Bob on 2026-11-29 (Session 5 — Final Documentation Closeout).
+It reflects the state of the repository at commit `4e8ebfa` (Session 4 docs) plus the Session 5
+final documentation commit. Sprint Two functional work is complete. P8.6 GitHub release is
+pending researcher approval.*

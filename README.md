@@ -2,7 +2,7 @@
 
 Agentic AI proof of concept (POC) developed using IBM Bob and IBM Granite (via IBM watsonx.ai) to evaluate AI-generated educational feedback against five international curriculum profiles. The system uses 10 synthetic scenarios, 15 learner agent configurations, and a deterministic evaluator to identify whether alignment failures reflect curriculum context or feedback design limitations.
 
-**Sprint Two extension:** IBM Granite (`ibm/granite-4-h-small`) generates the AI tutor feedback that the deterministic evaluator then judges against each curriculum profile. A Flask-based research GUI presents the evaluation pipeline, curriculum evidence library, and results for researcher review. Live benchmark execution (150 evaluations across 5 profiles × 3 agent conditions × 10 scenarios) is pending researcher approval at the P4.3 checkpoint.
+**Sprint Two extension:** IBM Granite (`ibm/granite-4-h-small`) generates the AI tutor feedback that is judged by the deterministic evaluator, and also drives synthetic learner agent responses during live benchmark execution. A Flask-based research GUI presents the evaluation pipeline, curriculum evidence library, and results for researcher review. The live 150-evaluation benchmark achieved **100% single-profile accuracy (50/50) and 100% attribution accuracy (10/10)** against researcher-approved v4 expected labels (P4.3 approved 2026-11-29).
 
 ## Research Overview
 
@@ -46,13 +46,17 @@ The POC uses an Agentic AI framework to evaluate educational feedback against di
 
 ### IBM Granite Integration
 
-IBM Granite (`ibm/granite-4-h-small`) is integrated at the feedback generation stage — the point where AI tutor feedback is produced and then judged by the evaluator.
+IBM Granite (`ibm/granite-4-h-small`) is used at two stages of the pipeline:
+
+1. **Tutor feedback generation** (`src/generate_feedback.py`) — Granite generates the AI tutor feedback text for each scenario, stored in `data/scenarios_granite.json` with full ModelCallRecord provenance.
+2. **Learner agent simulation** (`src/agent_runner.py`) — During live benchmark execution, Granite generates each synthetic learner agent's response to the AI tutor feedback, simulating how a learner in a given profile and condition might interpret and act on that feedback.
 
 ```
 Student attempt (from scenario fixture)
         │
         ▼
 IBM Granite via watsonx.ai  ← src/watsonx_adapter.py + src/generate_feedback.py
+  [Stage 1: tutor feedback generation]
   Model: ibm/granite-4-h-small
   Endpoint: us-south.ml.cloud.ibm.com
   Temperature: 0.0 (deterministic)
@@ -63,6 +67,10 @@ ai_feedback_text  (stored in data/scenarios_granite.json with full ModelCallReco
         ▼
 src/orchestrator.py ← 150-evaluation pipeline (5 profiles × 3 agents × 10 scenarios)
         │
+IBM Granite via watsonx.ai  ← src/agent_runner.py
+  [Stage 2: learner agent simulation — live mode only]
+  15 agent configurations × 10 scenarios = 150 Granite calls
+        │
 AlignmentEngine (deterministic rule-based evaluator)
         │
 EvaluationResult / CrossContextResult / BenchmarkReport
@@ -70,13 +78,13 @@ EvaluationResult / CrossContextResult / BenchmarkReport
 
 Every Granite call is recorded in a `ModelCallRecord` (Pydantic-validated) containing: `execution_id`, `model_id`, `prompt`, `generated_text`, `temperature`, `max_new_tokens`, `stop_sequences`, `watsonx_url`, `timestamp_utc`, and `duration_ms`.
 
-The evaluation pipeline itself remains deterministic — Granite's role is to supply realistic AI tutor feedback; the curriculum alignment judgment is fully rule-based and reproducible.
+The evaluation pipeline itself remains deterministic — Granite supplies the AI tutor feedback text (Stage 1) and simulates learner agent responses during live execution (Stage 2); the curriculum alignment judgment is fully rule-based and reproducible.
 
 ### Sprint Two Components
 
 - **`src/orchestrator.py`** — 150-evaluation pipeline; five-profile cross-context evaluator with conservative attribution rule
 - **`src/agent_runner.py`** — Learner agent interaction loop; state transitions, rubric scoring, model call integration
-- **`src/app.py`** — Flask 3.1 research GUI (9 routes, 6 views, 3 comparison presets, human review API)
+- **`src/app.py`** — Flask 3.1 research GUI (10 routes, 6 views, 3 comparison presets, human review API, curriculum exhibit PDF serving)
 - **`src/prompts/`** — Versioned prompt templates (`agent_response_v1.txt`, `evaluator_sprint2_v1.txt`)
 - **`data/profiles/`** — Five Pydantic-validated institutional profiles (Sprint Two)
 - **`data/agents/sprint2_agents.json`** — 15 learner agent configurations (5 profiles × 3 conditions)
@@ -142,7 +150,9 @@ python src/main.py
 python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
 ```
 
-Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call). Writes results to `results/sprint2_benchmark_report.json`.
+Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call).
+Writes results to `results/sprint2_benchmark_report_demo.json` — the canonical live report
+(`results/sprint2_benchmark_report.json`) is not affected.
 
 ### Launch the research GUI
 
@@ -156,12 +166,10 @@ Opens at `http://localhost:5000`. All 6 views available in demo mode — no cred
 
 ### Run the live 150-evaluation benchmark (requires IBM watsonx.ai credentials)
 
-> **Note:** Live benchmark execution is pending researcher approval at the P4.3 checkpoint. Demo mode produces identical structural results using pre-recorded agent responses.
-
 ```bash
 export WATSONX_API_KEY=<your-ibm-cloud-api-key>
 export WATSONX_SPACE_ID=<your-wml-space-id>   # or WATSONX_PROJECT_ID
-python src/orchestrator.py --scenarios data/scenarios_sprint2.json
+python src/orchestrator.py --live --scenarios data/scenarios_sprint2.json
 ```
 
 ### Generate new Granite feedback (requires IBM watsonx.ai credentials)
@@ -181,7 +189,12 @@ Calls `ibm/granite-4-h-small` for each of the 10 benchmark scenarios and writes
 python -m pytest tests/ -v
 ```
 
-77 tests pass (38 Sprint One + 39 Sprint Two schema tests).
+**108 tests** pass across three suites:
+- 38 Sprint One tests (schemas, critic, evaluator, integration)
+- 39 Sprint Two schema tests (profiles, agents, expected labels)
+- 31 benchmark correctness tests covering AC-1–7 and Granite provenance (`test_sprint2_benchmark.py`)
+
+The 77-test baseline (Sprint One + Sprint Two schema tests) is the pre-benchmark regression suite (charter AC-4).
 
 ## Demo
 
@@ -207,7 +220,7 @@ See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 │   ├── agents/
 │   │   └── sprint2_agents.json             # 15 agent configs (5 profiles × 3 conditions)
 │   ├── human_reviews/                      # Human review submissions (POST /api/human_review)
-│   └── demo_runs/                          # Pre-recorded benchmark outputs (pending P6.2)
+│   └── demo_runs/                          # Pre-recorded benchmark outputs for demo mode
 ├── src/
 │   ├── schemas.py                          # Pydantic models (Sprint One + Two)
 │   ├── critic.py                           # CitationCritic (Sprint One)
@@ -225,34 +238,38 @@ See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 │   └── templates/                          # Jinja2 templates (6 views + error page)
 ├── scripts/
 │   ├── setup_watsonx_creds.py              # IBM Cloud credential bootstrap helper
-│   ├── test_routes.py                      # GUI route smoke test (9/9 routes)
+│   ├── smoke_test_p8_2.py                  # P8.2 demo smoke test — 26/26 PASS
+│   ├── _verify_results.py                  # Results vs backend verification — 10/10 PASS
+│   ├── test_routes.py                      # GUI route smoke test
 │   ├── check_report.py                     # Benchmark report inspection utility
 │   └── debug_ee_s08.py                     # EE_S08 scenario debug utility
 ├── tests/
 │   ├── conftest.py                         # Shared pytest fixtures
-│   ├── test_schemas.py                     # Sprint One schema tests
-│   ├── test_critic.py                      # Citation verification tests
-│   ├── test_evaluator.py                   # Sprint One alignment + benchmark accuracy tests
-│   ├── test_integration.py                 # Sprint One integration tests
-│   └── test_sprint2_schemas.py             # Sprint Two schema tests (39 tests)
+│   ├── test_schemas.py                     # Sprint One schema tests (15 tests)
+│   ├── test_critic.py                      # Citation verification tests (10 tests)
+│   ├── test_evaluator.py                   # Sprint One alignment + accuracy tests (8 tests)
+│   ├── test_integration.py                 # Sprint One integration tests (5 tests)
+│   ├── test_sprint2_schemas.py             # Sprint Two schema tests (39 tests)
+│   └── test_sprint2_benchmark.py           # Benchmark correctness tests — AC-1–7 (31 tests)
 ├── results/
 │   ├── benchmark_report.json               # Sprint One results (frozen)
 │   ├── summary.txt                         # Sprint One human-readable report (frozen)
 │   ├── benchmark_report_scenarios_granite.json  # Granite benchmark results
 │   ├── summary_scenarios_granite.txt            # Granite benchmark report
-│   ├── sprint2_benchmark_report.json       # Sprint Two demo-mode benchmark results
-│   └── sprint2_benchmark_incremental.json  # Sprint Two incremental run results
+│   ├── sprint2_benchmark_report.json       # Sprint Two live benchmark — canonical
+│   ├── sprint2_benchmark_report_live.json  # Sprint Two live benchmark — preserved copy
+│   └── sprint2_benchmark_report_demo.json  # Sprint Two demo-mode results — preserved
 ├── docs/
 │   ├── architecture.md                     # System architecture (Sprint One + Two)
 │   ├── curriculum_evidence_gaps.md         # Evidence gap registry (all gaps classified)
 │   ├── curriculum_sources/                 # Curriculum exhibits (A7–E8, F1)
 │   ├── exhibit_images/                     # Supporting exhibit images
 │   ├── visuals/                            # Approved research figures (figure_01–figure_07)
-│   ├── p4_3_consolidated_review.md         # P4.3 checkpoint submission (v4, awaiting approval)
+│   ├── p4_3_consolidated_review.md         # P4.3 checkpoint — v4, approved 2026-11-29
 │   ├── session_handoff_2026-11-28.md       # Session handoff document
 │   ├── sprint2_implementation_guidelines.md
 │   ├── sprint2_implementation_plan.md      # Full phase/task status
-│   ├── IBM_SkillsBuild_Sprint2_POC.pdf     # Technical charter (16 ACs)
+│   ├── IBM_SkillsBuild_Sprint2_POC.pdf     # Technical charter (9 ACs, 9 usability requirements)
 │   ├── Curriculum_Overview_v9.pdf          # Curriculum analysis framework
 │   └── [Sprint One docs]
 ├── demo/
@@ -287,6 +304,9 @@ See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 
 ### Sprint Two — Five-profile benchmark (demo mode, v4 labels)
 
+> Pre-benchmark validation using pre-recorded agent responses; no watsonx.ai calls.
+> Report: `results/sprint2_benchmark_report_demo.json`
+
 | Criterion | Target | Result |
 |---|---|---|
 | Single-profile accuracy (N=50) | ≥ 80% | ✓ 50/50 = 100% |
@@ -294,7 +314,20 @@ See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 | Cross-context difference found | ≥ 1 | ✓ Yes (EE_S03: CCA; EE_S05: CCA) |
 | Negative controls | Both pass | ✓ EE_S01 (CDL), EE_S10 (CDL) |
 
-> **Status:** Demo-mode results only. Live 150-evaluation benchmark (P6.2) is pending researcher approval of `docs/p4_3_consolidated_review.md` at the P4.3 checkpoint.
+### Sprint Two — Five-profile live benchmark (`ibm/granite-4-h-small`, v4 labels)
+
+> Live execution using IBM Granite via watsonx.ai. P4.3 approved 2026-11-29.
+> Report: `results/sprint2_benchmark_report.json` (canonical), `results/sprint2_benchmark_report_live.json` (preserved copy)
+
+| Criterion | Target | Result |
+|---|---|---|
+| Single-profile accuracy (N=50) | ≥ 80% | ✓ **50/50 = 100%** |
+| Attribution accuracy (N=10) | ≥ 80% | ✓ **10/10 = 100%** |
+| Cross-context difference found | ≥ 1 | ✓ Yes — EE_S03 (CCA), EE_S05 (CCA) |
+| Negative controls | Both pass | ✓ EE_S01 (CDL, Uniform Aligned); EE_S10 (CDL, Uniform Misaligned) |
+| All citations valid | Yes | ✓ Yes |
+| Sprint One regression | 77/77 | ✓ 77/77 (Python 3.13.1, pytest 9.2.0) |
+| Human review flag | EE_S06 II | ✓ Flagged — pending researcher review |
 
 ## Pipeline Architecture
 
