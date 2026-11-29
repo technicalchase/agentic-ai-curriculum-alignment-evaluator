@@ -702,14 +702,31 @@ def serve_curriculum_exhibit(country: str, filename: str):
                                as_attachment=as_attachment)
 
 
-# ---------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 # Entry point
-# ---------------------------------------------------------------------------
+# -----------------------------------------------------------------------------
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     debug = os.environ.get("FLASK_DEBUG", "1") == "1"
-    print("IBM SkillsBuild AI Experiential Learning Lab")
-    print(f"Starting Flask GUI on http://localhost:{port}")
-    print("Mode: Demo Replay of Recorded Live Benchmark (no IBM credentials required)")
+
+    print("=" * 70)
+    print("Agentic AI Curriculum Alignment Evaluator")
+    print("Sprint Two - Proof of Concept (POC)")
+    print("=" * 70)
+    print("Created by Andre Kenneth Chase Randall")
+    print("Ph.D. Candidate, Computer Science")
+    print("University of Massachusetts Amherst")
+    print("Team: Intelligent Tutors R Us")
+    print()
+    print("LinkedIn: https://www.linkedin.com/in/andre-kenneth-chase-randall/")
+    print("GitHub: https://github.com/technicalchase/agentic-ai-curriculum-alignment-evaluator")
+    print()
+    print("Developed through the IBM SkillsBuild AI Experiential Learning Lab")
+    print("=" * 70)
+    print(f"Starting Research GUI on http://localhost:{port}")
+    print("Mode: Demo Replay of Recorded Live Benchmark")
+    print("No IBM credentials required.")
+    print("=" * 70)
+
     app.run(host="0.0.0.0", port=port, debug=debug)
