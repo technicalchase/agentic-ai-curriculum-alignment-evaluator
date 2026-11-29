@@ -20,8 +20,6 @@ No IBM account, watsonx.ai credentials, or IBM Bob subscription is required to r
 
 Python package dependencies are listed in `requirements.txt`.
 
-```bash
-
 ### Create a Virtual Environment
 
 Run the following command from the root directory of the cloned repository. This command works in PowerShell, CMD, and macOS/Linux Terminal.
