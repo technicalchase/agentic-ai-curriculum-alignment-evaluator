@@ -47,10 +47,12 @@
               <th>Passage</th>
               <th>Dimension</th>
               <th>Classification</th>
+              <th>File</th>
             </tr>
           </thead>
           <tbody>
             {% for ref in evidence_index.get(p.profile_id, []) %}
+            {% set exhibit_entry = exhibit_files.get(ref.exhibit) %}
             <tr class="evidence-row classification-{{ ref.classification | lower }}">
               <td><code>{{ ref.evidence_id }}</code></td>
               <td>{{ ref.exhibit }}</td>
@@ -58,6 +60,20 @@
               <td class="passage-cell">{{ ref.passage }}</td>
               <td>{{ ref.dimension }}</td>
               <td><span class="badge badge-{{ ref.classification | lower }}">{{ ref.classification }}</span></td>
+              <td class="exhibit-links-cell">
+                {% if exhibit_entry %}
+                  {% set country = exhibit_entry[0] %}
+                  {% set fname   = exhibit_entry[1] %}
+                  <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}"
+                     target="_blank" rel="noopener" class="exhibit-link exhibit-view"
+                     title="Open {{ ref.exhibit }} in new tab">View</a>
+                  <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}?download=1"
+                     class="exhibit-link exhibit-download"
+                     title="Download {{ ref.exhibit }}">↓</a>
+                {% else %}
+                  <span class="exhibit-unavailable" title="File not in repository">—</span>
+                {% endif %}
+              </td>
             </tr>
             {% endfor %}
           </tbody>

@@ -60,7 +60,8 @@ LABELS_FILE     = DATA_DIR / "sprint2_expected_labels.json"
 PROFILES_DIR    = DATA_DIR / "profiles"
 REPORT_FILE     = RESULTS_DIR / "sprint2_benchmark_report.json"
 HUMAN_REVIEW_FILE = DATA_DIR / "human_reviews" / "reviews.json"
-VISUALS_DIR     = _ROOT / "docs" / "visuals"
+VISUALS_DIR          = _ROOT / "docs" / "visuals"
+CURRICULUM_SOURCES_DIR = _ROOT / "docs" / "curriculum_sources"
 
 # ---------------------------------------------------------------------------
 # Guardrail configuration (persistent across all tabs)
@@ -187,6 +188,38 @@ ALIGNMENT_BADGES = {
     "Consistent_With_Contextual_Assumption": "badge-cca",
 }
 
+# ---------------------------------------------------------------------------
+# Exhibit → file mapping  (country_subdir, filename)
+# Keys match the `exhibit` field values in source_references exactly.
+# A5 and A (lecture schedule) are included even though they are not currently
+# in any profile's source_references — they are present on disk and accessible.
+# Do NOT modify profile JSON to add these; this mapping is display-only.
+# ---------------------------------------------------------------------------
+EXHIBIT_FILES: dict[str, tuple[str, str]] = {
+    # United States
+    "A":        ("us", "exhibit_A_umass_cs250_lecture_schedule.pdf"),
+    "A1":       ("us", "exhibit_A_umass_cs250_lecture_schedule.pdf"),
+    "A2":       ("us", "exhibit_A2_umass_cs250_spring_2022_syllabus.pdf"),
+    "A3":       ("us", "exhibit_A3_umass_cs250_summer_2022_reference.pdf"),
+    "A4":       ("us", "exhibit_A4_umass_cs250_fall_2023_syllabus.pdf"),
+    "A5":       ("us", "exhibit_A5_umass_cs250_spring_2024_syllabus.pdf"),
+    "A6":       ("us", "exhibit_A6_randall_2024_research_paper.pdf"),
+    "A8":       ("us", "exhibit_A8_umass_cs250_teaching_records.pdf"),
+    # Japan
+    "B1":       ("japan", "exhibit_B1_japan_mcs_t214_syllabus.pdf"),
+    # Vietnam
+    "C1":       ("vietnam", "exhibit_C1_vietnam_apcs_program_descriptions.pdf"),
+    "C2":       ("vietnam", "exhibit_C2_vietnam_fit_handbook_2023.pdf"),
+    # Thailand (D1 web is documented separately; D1 PDF is on disk)
+    "D1":       ("thailand", "exhibit_d1_course_outline.pdf"),
+    "D1 (web)": ("thailand", "exhibit_d1_course_outline.pdf"),
+    "D2":       ("thailand", "exhibit_d2_regex_lecture.pdf"),
+    "D3":       ("thailand", "exhibit_d3_foundational_knowledge.pdf"),
+    # Indonesia
+    "E1":       ("indonesia", "exhibit_e1_jti010_original.pdf"),
+    "E3":       ("indonesia", "exhibit_e3_national_standards_2020.pdf"),
+}
+
 FIGURES = [
     {"filename": "figure_01_overall_framework.png",
      "title": "Agentic AI Curriculum Grounding and Cross-Context Evaluation Framework"},
@@ -308,6 +341,7 @@ def curriculum_library():
         evidence_index=evidence_index,
         profile_names=PROFILE_DISPLAY_NAMES,
         alignment_badges=ALIGNMENT_BADGES,
+        exhibit_files=EXHIBIT_FILES,
     )
 
 
@@ -496,6 +530,34 @@ def server_error(e):
 def serve_figure(filename: str):
     """Serve research figures from docs/visuals/ as static assets."""
     return send_from_directory(str(VISUALS_DIR), filename)
+
+
+# ---------------------------------------------------------------------------
+# Curriculum exhibit PDFs — served from docs/curriculum_sources/<country>/
+# ---------------------------------------------------------------------------
+
+_ALLOWED_CURRICULUM_COUNTRIES = {"us", "japan", "vietnam", "thailand", "indonesia"}
+
+@app.route("/curriculum_sources/<country>/<path:filename>")
+def serve_curriculum_exhibit(country: str, filename: str):
+    """Serve curriculum exhibit PDFs from docs/curriculum_sources/.
+
+    Security constraints:
+    - Country must be one of the five allowed subdirectories.
+    - Filename must end in .pdf (no directory traversal via extension bypass).
+    - send_from_directory enforces that the resolved path stays inside the
+      allowed directory; it raises 404 on any path traversal attempt.
+    """
+    if country not in _ALLOWED_CURRICULUM_COUNTRIES:
+        return render_template("error.html", guardrail=GUARDRAIL, error_code=404,
+                               message="Exhibit not found."), 404
+    if not filename.lower().endswith(".pdf"):
+        return render_template("error.html", guardrail=GUARDRAIL, error_code=404,
+                               message="Exhibit not found."), 404
+    country_dir = CURRICULUM_SOURCES_DIR / country
+    as_attachment = request.args.get("download", "0") == "1"
+    return send_from_directory(str(country_dir), filename,
+                               as_attachment=as_attachment)
 
 
 # ---------------------------------------------------------------------------

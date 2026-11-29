@@ -5,6 +5,7 @@
 **Branch:** main
 **Tag:** sprint2-checkpoint
 **Prepared:** 2026-11-28
+**Last updated:** 2026-11-29 (Session 3 — intermediate checkpoint)
 **Prepared by:** IBM Bob (implementing agent)
 **Purpose:** Enable another coding agent (IBM Bob, OpenAI Codex, GitHub Copilot) to resume Sprint Two
 development without reconstructing previous work.
@@ -232,7 +233,7 @@ percentages sourced from the actual RPS, not the regulatory standard).
 
 ### 5.5 Python / Dependency Versions
 
-- Python 3.10+ required
+- Python 3.11+ required (3.10 removed — watsonx.ai requires 3.11+; CI matrix updated 2026-11-29)
 - Flask 3.1 (note: not Flask 2.x — some Flask 2.x syntax is incompatible)
 - Pydantic v2 (note: not Pydantic v1 — schema models use v2 syntax)
 - ibm-watsonx-ai >= 1.0 (for `APIClient`, `Credentials`, `ModelInference`)
