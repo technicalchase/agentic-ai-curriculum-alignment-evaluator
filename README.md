@@ -58,6 +58,35 @@ run_demo.bat               # Windows
 
 Opens at `http://localhost:5000`. All 6 views available in demo mode — no credentials required.
 
+### Launch the Demo
+
+### Explore the Research Framework
+
+The GUI provides additional views for exploring the research design, theoretical framework, curriculum evidence, and evaluation results.
+
+- **Pitch Deck:** Select View Pitch Deck from the Home page for an overview of the problem, target users, solution, architecture, demonstration, and future directions.
+- **Research Overview:** Explains the research problem, motivation, and objectives.
+- **Visual Frameworks:** Presents the research figures and conceptual frameworks that guide the POC.
+- **Business Model Canvas (BMC):** Explains the value proposition, target users, key resources, and potential sustainability of the proposed solution.
+- **Curriculum & Evidence Library:** Provides access to curriculum mapping reports and supporting institutional evidence.
+- **Research Triangulation (Visual Heuristic):** Accessible from the Agent Simulation view. Illustrates how curriculum analysis, expert interviews, classroom observations, student focus groups, and Agentic AI simulations inform the broader research.
+- **Results & Analysis:** Presents the benchmark findings and cross-context comparisons.
+
+Users can also select **Presentation View** for a focused demonstration of the POC.
+From the Home page, click **Launch Demo** to open the Agent Simulation view.
+
+The demo opens with Preset 3, which compares all five institutional contexts across three learner conditions: Normal Learning, Learning Gap, and Learning Lapse.
+
+Select one of the 10 benchmark scenarios and follow the four steps:
+
+1. Select Scenario
+2. Inspect Profiles
+3. Compare Feedback
+4. Attribution & Oversight
+
+Users can also select Preset 1 or Preset 2 to explore specific cross-context comparisons.
+
+The demo replays recorded live benchmark results. No live API calls are made, and no IBM credentials are required.
 ### Run the live 150-evaluation benchmark (requires IBM watsonx.ai credentials)
 
 ```bash
