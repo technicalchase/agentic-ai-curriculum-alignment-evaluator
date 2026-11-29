@@ -8,27 +8,34 @@ REM   run_demo.bat --port 8080  Launch on a custom port
 
 setlocal
 
-REM ---- Check Python ----
-where python >nul 2>&1
-if errorlevel 1 (
-    echo ERROR: Python not found on PATH.
-    echo Please install Python 3.11 or later from https://www.python.org/downloads/
-    echo Then re-run this script.
-    pause
-    exit /b 1
+REM ---- Prefer venv Python if present, fall back to system Python ----
+set PYTHON=
+if exist ".venv\Scripts\python.exe" (
+    set PYTHON=.venv\Scripts\python.exe
+    echo Using virtual environment: .venv\Scripts\python.exe
+) else (
+    where python >nul 2>&1
+    if errorlevel 1 (
+        echo ERROR: Python not found on PATH and no .venv found.
+        echo Please run:  python -m venv .venv
+        echo              .venv\Scripts\python.exe -m pip install -r requirements.txt
+        pause
+        exit /b 1
+    )
+    set PYTHON=python
 )
 
-for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PYVER=%%v
+for /f "tokens=2" %%v in ('%PYTHON% --version 2^>^&1') do set PYVER=%%v
 echo Python %PYVER% found.
 
 REM ---- Check Flask ----
-python -c "import flask" >nul 2>&1
+%PYTHON% -c "import flask" >nul 2>&1
 if errorlevel 1 (
-    echo Flask not found. Installing dependencies...
-    pip install flask>=3.0,<4
+    echo Flask not found. Installing dependencies from requirements.txt...
+    %PYTHON% -m pip install -r requirements.txt
     if errorlevel 1 (
-        echo ERROR: Failed to install Flask. Please run:
-        echo   pip install flask
+        echo ERROR: Failed to install dependencies. Please run:
+        echo   %PYTHON% -m pip install -r requirements.txt
         pause
         exit /b 1
     )
@@ -56,6 +63,7 @@ echo ================================================================
 echo.
 
 set FLASK_DEBUG=0
-python src\app.py
+set PORT=%PORT%
+%PYTHON% src\app.py
 
 endlocal
