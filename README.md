@@ -4,6 +4,89 @@ Agentic AI proof of concept (POC) developed using IBM Bob and IBM Granite (via I
 
 **Sprint Two extension:** IBM Granite (`ibm/granite-4-h-small`) generates the AI tutor feedback that is judged by the deterministic evaluator, and also drives synthetic learner agent responses during live benchmark execution. A Flask-based research GUI presents the evaluation pipeline, curriculum evidence library, and results for researcher review. The live 150-evaluation benchmark achieved **100% single-profile accuracy (50/50) and 100% attribution accuracy (10/10)** against researcher-approved v4 expected labels (P4.3 approved 2026-11-29).
 
+## Quickstart
+
+### Prerequisites
+
+- Python 3.11+
+
+```bash
+# Create and activate a virtual environment (recommended)
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### Run the Sprint One regression pipeline (hand-authored scenarios)
+
+```bash
+python src/main.py
+```
+
+### Run the Sprint Two demo benchmark (no credentials required)
+
+```bash
+python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
+```
+
+Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call).
+Writes results to `results/sprint2_benchmark_report_demo.json` — the canonical live report
+(`results/sprint2_benchmark_report.json`) is not affected.
+
+### Launch the research GUI
+
+```bash
+python src/app.py          # or
+run_demo.bat               # Windows
+./run_demo.sh              # macOS/Linux
+```
+
+Opens at `http://localhost:5000`. All 6 views available in demo mode — no credentials required.
+
+### Run the live 150-evaluation benchmark (requires IBM watsonx.ai credentials)
+
+```bash
+export WATSONX_API_KEY=<your-ibm-cloud-api-key>
+export WATSONX_SPACE_ID=<your-wml-space-id>   # or WATSONX_PROJECT_ID
+python src/orchestrator.py --live --scenarios data/scenarios_sprint2.json
+```
+
+### Generate new Granite feedback (requires IBM watsonx.ai credentials)
+
+```bash
+export WATSONX_API_KEY=<your-ibm-cloud-api-key>
+export WATSONX_SPACE_ID=<your-wml-space-id>
+python src/generate_feedback.py
+```
+
+Calls `ibm/granite-4-h-small` for each of the 10 benchmark scenarios and writes
+`data/scenarios_granite.json` and `data/granite_call_records.json`.
+
+### Run the tests
+
+```bash
+python -m pytest tests/ -v
+```
+
+**108 tests** pass across three suites:
+- 38 Sprint One tests (schemas, critic, evaluator, integration)
+- 39 Sprint Two schema tests (profiles, agents, expected labels)
+- 31 benchmark correctness tests covering AC-1–7 and Granite provenance (`test_sprint2_benchmark.py`)
+
+The 77-test baseline (Sprint One + Sprint Two schema tests) is the pre-benchmark regression suite (charter AC-4).
+
+## Solution Demonstration
+
+The following resources provide an overview of the POC and demonstrate how the system evaluates AI generated educational feedback across five international curriculum profiles.
+
+- **Demonstration Video:** A three-minute walkthrough of the research GUI, system capabilities, and benchmark results. [Video](updated youtube)
+- **Demo Walkthrough:** See [Step-by-Step Walkthrough](demo/README.md) for instructions on exploring the POC.
+- **Pitch Deck:** An overview of the problem, target users, proposed solution, system architecture, demonstration, and future directions. [PDF](docs/sprint2_pitch_deck.pdf)
+
 ## Research Overview
 
 Education prepares students for the future. As AI becomes part of teaching and learning, students and educators increasingly rely on AI generated feedback. But what happens when that feedback does not match what students are taught?
@@ -127,84 +210,7 @@ This project originated from the **IBM AI Experiential Learning Lab US Fall 2026
 
 For a detailed account of how the checkpoint's research problem, proposed solution, and value proposition informed the PoC's design and implementation, see [`docs/poc_design_rationale.md`](docs/poc_design_rationale.md).
 
-## Quickstart
 
-### Prerequisites
-
-- Python 3.11+
-
-```bash
-# Create and activate a virtual environment (recommended)
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### Run the Sprint One regression pipeline (hand-authored scenarios)
-
-```bash
-python src/main.py
-```
-
-### Run the Sprint Two demo benchmark (no credentials required)
-
-```bash
-python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
-```
-
-Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call).
-Writes results to `results/sprint2_benchmark_report_demo.json` — the canonical live report
-(`results/sprint2_benchmark_report.json`) is not affected.
-
-### Launch the research GUI
-
-```bash
-python src/app.py          # or
-run_demo.bat               # Windows
-./run_demo.sh              # macOS/Linux
-```
-
-Opens at `http://localhost:5000`. All 6 views available in demo mode — no credentials required.
-
-### Run the live 150-evaluation benchmark (requires IBM watsonx.ai credentials)
-
-```bash
-export WATSONX_API_KEY=<your-ibm-cloud-api-key>
-export WATSONX_SPACE_ID=<your-wml-space-id>   # or WATSONX_PROJECT_ID
-python src/orchestrator.py --live --scenarios data/scenarios_sprint2.json
-```
-
-### Generate new Granite feedback (requires IBM watsonx.ai credentials)
-
-```bash
-export WATSONX_API_KEY=<your-ibm-cloud-api-key>
-export WATSONX_SPACE_ID=<your-wml-space-id>
-python src/generate_feedback.py
-```
-
-Calls `ibm/granite-4-h-small` for each of the 10 benchmark scenarios and writes
-`data/scenarios_granite.json` and `data/granite_call_records.json`.
-
-### Run the tests
-
-```bash
-python -m pytest tests/ -v
-```
-
-**108 tests** pass across three suites:
-- 38 Sprint One tests (schemas, critic, evaluator, integration)
-- 39 Sprint Two schema tests (profiles, agents, expected labels)
-- 31 benchmark correctness tests covering AC-1–7 and Granite provenance (`test_sprint2_benchmark.py`)
-
-The 77-test baseline (Sprint One + Sprint Two schema tests) is the pre-benchmark regression suite (charter AC-4).
-
-## Demo
-
-See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 
 ## Project Structure
 
