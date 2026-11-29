@@ -222,7 +222,7 @@ app.jinja_env.filters["short_scenario"] = short_scenario_label
 def _load_json(path: Path) -> Any:
     if not path.exists():
         return None
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
 
