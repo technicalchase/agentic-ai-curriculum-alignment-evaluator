@@ -333,11 +333,17 @@ GUI:
 
 ## Generative AI Use Disclosure
 
-Generative AI tools were used to support research documentation, editing, formatting, and software development.
+Generative AI tools were used to support research documentation, editing, formatting, and software development. In Sprint Two, AI assists with document translation and information extraction. This includes translating selected documents from Japanese, Vietnamese, Thai, and Indonesian into English. Some source documents made available in English do not require translation.
 
-**IBM Bob** serves as the primary AI development environment for this POC through the IBM SkillsBuild AI Experiential Learning Lab. IBM Bob supports system planning, Python code development, testing, debugging, and documentation.
+**IBM Bob** serves as the primary AI development environment for this POC through the IBM SkillsBuild AI Experiential Learning Lab. IBM Bob supports system planning, Python code development, testing, debugging, and documentation. Its Plan, Agent, and Ask modes support the development process.
 
-The researcher developed the theoretical argument, framework design, source selection, and substantive analysis. The researcher takes full responsibility for the research design, evaluation, findings, and content of this project. No generative AI output is used as scientific evidence.
+The researcher developed the theoretical argument, framework design, source selection, and substantive analysis. The researcher takes full responsibility for the research design, evaluation, findings, and content of this project. Sprint Two uses AI generated responses as synthetic experimental data. These responses are not evidence of actual student behavior.
+
+### IBM SkillsBuild Support
+
+The IBM SkillsBuild AI Experiential Learning Lab provides access to IBM Bob and a structured opportunity to develop and evaluate this POC.
+
+This support connects doctoral research with practical software development. It helps examine how Agentic AI can identify differences between AI generated educational feedback and curriculum expectations.
 
 ## Author and Acknowledgments
 
