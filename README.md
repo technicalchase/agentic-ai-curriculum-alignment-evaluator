@@ -22,12 +22,29 @@ Python package dependencies are listed in `requirements.txt`.
 
 ```bash
 
-# Create and activate a virtual environment (recommended)
+### Create a Virtual Environment
+
+Run the following command from the root directory of the cloned repository. This command works in PowerShell, CMD, and macOS/Linux Terminal.
+
+```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+```
+
+### Install Dependencies
+
+**Windows (PowerShell or CMD):**
+
+```bash
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**macOS/Linux:**
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Virtual environment activation is not required when using these commands. No changes to PowerShell execution policies are necessary.
 
 pip install -r requirements.txt
 ```
