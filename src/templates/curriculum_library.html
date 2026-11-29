@@ -5,17 +5,59 @@
 {% block content %}
 <div class="tab-page">
   <div class="page-header">
-    <h1>Curriculum &amp; Evidence Library</h1>
-    <p class="page-subtitle">Five institutional profiles with cited curriculum evidence</p>
+    <div class="page-header-text">
+      <h1>Curriculum &amp; Evidence Library</h1>
+      <span class="page-subtitle">Five institutional profiles with cited primary-source curriculum exhibits</span>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn-secondary btn-xs" onclick="document.getElementById('crossMatrixDrawer').hidden = !document.getElementById('crossMatrixDrawer').hidden">
+        Compare All 5 Curricula &#9662;
+      </button>
+    </div>
   </div>
+
+  <!-- Collapsible 5-Institution Quick Comparison Matrix -->
+  <section class="card" id="crossMatrixDrawer" hidden>
+    <h2>Cross-Institution Curriculum Matrix</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Institution</th>
+            <th>Course</th>
+            <th>Bloom Baseline</th>
+            <th>Validation Status</th>
+            <th>Exhibits</th>
+            <th>Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in profiles %}
+          {% set meta = profile_meta.get(p.profile_id, {}) %}
+          <tr>
+            <td><span class="country-tag">{% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon flag-icon-xs">{% endif %}{{ meta.get('code', '') }}</span> {{ meta.get('country', '') }}</td>
+            <td><strong>{{ p.institution_name }}</strong></td>
+            <td><code>{{ meta.get('course', '') }}</code></td>
+            <td><span class="badge badge-bloom badge-xs">{{ p.bloom_baseline_level }}</span></td>
+            <td><span class="badge badge-profile badge-xs">{{ p.validation_status | readable_label }}</span></td>
+            <td>{{ evidence_index.get(p.profile_id, []) | length }}</td>
+            <td>{{ p.structural_rules | length }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <!-- Profile selector -->
   <div class="profile-selector" role="navigation" aria-label="Profile tabs">
     {% for p in profiles %}
+    {% set meta = profile_meta.get(p.profile_id, {}) %}
     <button class="profile-tab {% if loop.first %}active{% endif %}"
             data-profile="{{ p.profile_id }}"
             onclick="showProfile('{{ p.profile_id }}')">
-      {{ profile_names.get(p.profile_id, p.profile_id) }}
+      {% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon">{% endif %}[{{ meta.get('code', '') }}] {{ profile_names.get(p.profile_id, p.profile_id) }}
     </button>
     {% endfor %}
   </div>
@@ -27,167 +69,171 @@
 
     <div class="profile-header">
       <h2>{{ p.institution_name }}</h2>
-      <span class="badge badge-profile">{{ p.validation_status }}</span>
-      <span class="badge badge-bloom">Bloom: {{ p.bloom_baseline_level }}</span>
+      <div class="profile-badges">
+        <span class="badge badge-profile">{{ p.validation_status | readable_label }}</span>
+        <span class="badge badge-bloom">Bloom: {{ p.bloom_baseline_level }}</span>
+      </div>
     </div>
 
-    <!-- Source References (Evidence) -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="true"
-              aria-controls="evidence-{{ p.profile_id }}">
-        ▼ Source References &amp; Evidence ({{ evidence_index.get(p.profile_id, []) | length }})
-      </button>
-      <div class="collapsible-body" id="evidence-{{ p.profile_id }}">
-        <table class="evidence-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Exhibit</th>
-              <th>Source</th>
-              <th>Passage</th>
-              <th>Dimension</th>
-              <th>Classification</th>
-              <th>File</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for ref in evidence_index.get(p.profile_id, []) %}
-            {% set exhibit_entry = exhibit_files.get(ref.exhibit) %}
-            <tr class="evidence-row classification-{{ ref.classification | lower }}">
-              <td><code>{{ ref.evidence_id }}</code></td>
-              <td>{{ ref.exhibit }}</td>
-              <td>{{ ref.source }}</td>
-              <td class="passage-cell">{{ ref.passage }}</td>
-              <td>{{ ref.dimension }}</td>
-              <td><span class="badge badge-{{ ref.classification | lower }}">{{ ref.classification }}</span></td>
-              <td class="exhibit-links-cell">
-                {% if exhibit_entry %}
-                  {% set country = exhibit_entry[0] %}
-                  {% set fname   = exhibit_entry[1] %}
-                  <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}"
-                     target="_blank" rel="noopener" class="exhibit-link exhibit-view"
-                     title="Open {{ ref.exhibit }} in new tab">View</a>
-                  <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}?download=1"
-                     class="exhibit-link exhibit-download"
-                     title="Download {{ ref.exhibit }}">↓</a>
-                {% else %}
-                  <span class="exhibit-unavailable" title="File not in repository">—</span>
-                {% endif %}
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="curriculum-split-layout">
+      <!-- Left/Main Column: Source References & Evidence -->
+      <section class="card">
+        <div class="evidence-filter-bar">
+          <h3 style="margin:0;">Source References &amp; Evidence ({{ evidence_index.get(p.profile_id, []) | length }})</h3>
+          <input type="search"
+                 class="evidence-search-input"
+                 placeholder="Filter exhibits, passages, or tags..."
+                 aria-label="Filter evidence"
+                 oninput="filterEvidence('{{ p.profile_id }}', this.value)">
+        </div>
+        <div class="table-responsive">
+          <table class="evidence-table" id="ev-table-{{ p.profile_id }}">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Exhibit</th>
+                <th>Source</th>
+                <th>Passage</th>
+                <th>Class</th>
+                <th>PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ref in evidence_index.get(p.profile_id, []) %}
+              {% set exhibit_entry = exhibit_files.get(ref.exhibit) %}
+              <tr class="evidence-row classification-{{ ref.classification | lower }}">
+                <td><code>{{ ref.evidence_id }}</code></td>
+                <td><strong>{{ ref.exhibit }}</strong></td>
+                <td>{{ ref.source }}</td>
+                <td class="passage-cell">{{ ref.passage }}</td>
+                <td><span class="badge badge-{{ ref.classification | lower }} badge-xs">{{ ref.classification | readable_label }}</span></td>
+                <td class="exhibit-links-cell">
+                  {% if exhibit_entry %}
+                    {% set country = exhibit_entry[0] %}
+                    {% set fname   = exhibit_entry[1] %}
+                    <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}"
+                       target="_blank" rel="noopener" class="exhibit-link exhibit-view"
+                       title="Open {{ ref.exhibit }} in new tab">View</a>
+                    <a href="{{ url_for('serve_curriculum_exhibit', country=country, filename=fname) }}?download=1"
+                       class="exhibit-link exhibit-download"
+                       title="Download {{ ref.exhibit }}">&darr;</a>
+                  {% else %}
+                    <span class="exhibit-unavailable" title="File not in repository">&mdash;</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- Instructional Sequencing -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="false"
-              aria-controls="sequence-{{ p.profile_id }}">
-        ▶ Instructional Sequencing ({{ p.instructional_stage | length }} stages)
-      </button>
-      <div class="collapsible-body" id="sequence-{{ p.profile_id }}" hidden>
-        <ol class="stage-list">
-          {% for stage in p.instructional_stage %}
-          <li class="stage-item classification-{{ stage.classification | lower }}">
-            <span class="stage-ref">{{ stage.stage_ref }}</span>
-            <span class="stage-topic">{{ stage.topic }}</span>
-            <span class="badge badge-{{ stage.classification | lower }}">{{ stage.classification }}</span>
-          </li>
-          {% endfor %}
-        </ol>
-      </div>
-    </section>
+      <!-- Right Column: Sequencing, Prerequisites, Structural Rules & Expected Scenario Verdicts -->
+      <div>
+        <section class="card collapsible">
+          <button class="collapsible-toggle" aria-expanded="true"
+                  aria-controls="sequence-{{ p.profile_id }}">
+            &#9660; Instructional Sequencing ({{ p.instructional_stage | length }} stages)
+          </button>
+          <div class="collapsible-body" id="sequence-{{ p.profile_id }}">
+            <ol class="stage-list">
+              {% for stage in p.instructional_stage %}
+              <li class="stage-item classification-{{ stage.classification | lower }}">
+                <span class="stage-ref">{{ stage.stage_ref }}</span>
+                <span class="stage-topic">{{ stage.topic }}</span>
+                <span class="badge badge-{{ stage.classification | lower }} badge-xs">{{ stage.classification | readable_label }}</span>
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+        </section>
 
-    <!-- Expected Prior Knowledge -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="false"
-              aria-controls="prereqs-{{ p.profile_id }}">
-        ▶ Expected Prior Knowledge ({{ p.expected_prior_knowledge | length }})
-      </button>
-      <div class="collapsible-body" id="prereqs-{{ p.profile_id }}" hidden>
-        <ul class="prereq-list">
-          {% for pre in p.expected_prior_knowledge %}
-          <li class="prereq-item">
-            <span class="prereq-id">{{ pre.expectation_id }}</span>
-            <span class="prereq-desc">{{ pre.description }}</span>
-            <span class="badge badge-{{ pre.classification | lower }}">{{ pre.classification }}</span>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
+        <section class="card collapsible">
+          <button class="collapsible-toggle" aria-expanded="true"
+                  aria-controls="rules-{{ p.profile_id }}">
+            &#9660; Structural Rules ({{ p.structural_rules | length }})
+          </button>
+          <div class="collapsible-body" id="rules-{{ p.profile_id }}">
+            <ul class="rule-list">
+              {% for rule in p.structural_rules %}
+              <li class="rule-item">
+                <code class="rule-id">{{ rule.rule_id }}</code>
+                <span class="rule-text">{{ rule.text }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
 
-    <!-- Structural Rules -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="false"
-              aria-controls="rules-{{ p.profile_id }}">
-        ▶ Structural Rules ({{ p.structural_rules | length }})
-      </button>
-      <div class="collapsible-body" id="rules-{{ p.profile_id }}" hidden>
-        <ul class="rule-list">
-          {% for rule in p.structural_rules %}
-          <li class="rule-item">
-            <code class="rule-id">{{ rule.rule_id }}</code>
-            <span class="rule-text">{{ rule.text }}</span>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
+        <section class="card collapsible">
+          <button class="collapsible-toggle" aria-expanded="false"
+                  aria-controls="prereqs-{{ p.profile_id }}">
+            &#9654; Expected Prior Knowledge ({{ p.expected_prior_knowledge | length }})
+          </button>
+          <div class="collapsible-body" id="prereqs-{{ p.profile_id }}" hidden>
+            <ul class="prereq-list">
+              {% for pre in p.expected_prior_knowledge %}
+              <li class="prereq-item">
+                <span class="prereq-id">{{ pre.expectation_id }}</span>
+                <span class="prereq-desc">{{ pre.description }}</span>
+                <span class="badge badge-{{ pre.classification | lower }} badge-xs">{{ pre.classification | readable_label }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
 
-    <!-- Educational Values -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="false"
-              aria-controls="values-{{ p.profile_id }}">
-        ▶ Educational Values &amp; Institutional Context
-      </button>
-      <div class="collapsible-body" id="values-{{ p.profile_id }}" hidden>
-        <ul class="values-list">
-          {% for val in p.educational_values %}
-          <li>{{ val }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
+        <section class="card collapsible">
+          <button class="collapsible-toggle" aria-expanded="false"
+                  aria-controls="values-{{ p.profile_id }}">
+            &#9654; Educational Values &amp; Context
+          </button>
+          <div class="collapsible-body" id="values-{{ p.profile_id }}" hidden>
+            <ul class="values-list">
+              {% for val in p.educational_values %}
+              <li>{{ val }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
 
-    <!-- Scenario alignment table -->
-    <section class="card collapsible">
-      <button class="collapsible-toggle" aria-expanded="false"
-              aria-controls="scen-align-{{ p.profile_id }}">
-        ▶ Expected Alignment Labels for this Profile
-      </button>
-      <div class="collapsible-body" id="scen-align-{{ p.profile_id }}" hidden>
-        <table class="alignment-table">
-          <thead>
-            <tr>
-              <th>Scenario</th>
-              <th>Description</th>
-              <th>Expected Alignment</th>
-              <th>Rationale</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for s in labels.get('scenarios', []) %}
-            {% set sl = s.expected_labels.get(p.profile_id) %}
-            {% if sl %}
-            <tr>
-              <td><code>{{ s.scenario_id }}</code></td>
-              <td>{{ s.description }}</td>
-              <td>
-                <span class="badge {{ alignment_badges.get(sl.alignment, '') }}">
-                  {{ sl.alignment }}
-                </span>
-              </td>
-              <td class="rationale-cell">{{ sl.rationale }}</td>
-            </tr>
-            {% endif %}
-            {% endfor %}
-          </tbody>
-        </table>
+        <section class="card collapsible">
+          <button class="collapsible-toggle" aria-expanded="false"
+                  aria-controls="scen-align-{{ p.profile_id }}">
+            &#9654; Expected Alignment Labels ({{ labels.get('scenarios', []) | length }})
+          </button>
+          <div class="collapsible-body" id="scen-align-{{ p.profile_id }}" hidden>
+            <div class="table-responsive">
+              <table class="alignment-table">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Verdict</th>
+                    <th>Rationale</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for s in labels.get('scenarios', []) %}
+                  {% set sl = s.expected_labels.get(p.profile_id) %}
+                  {% if sl %}
+                  <tr>
+                    <td><code>{{ s.scenario_id }}</code></td>
+                    <td>
+                      <span class="badge {{ alignment_badges.get(sl.alignment, '') }} badge-xs" data-raw-alignment="{{ sl.alignment }}">
+                        {{ sl.alignment | readable_label }}
+                      </span>
+                    </td>
+                    <td class="rationale-cell">{{ sl.rationale }}</td>
+                  </tr>
+                  {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
   </div>
   {% endfor %}
@@ -208,6 +254,15 @@ function showProfile(profileId) {
   if (panel) panel.hidden = false;
   document.querySelectorAll('[data-profile="' + profileId + '"]').forEach(function(el) {
     el.classList.add('active');
+  });
+}
+
+function filterEvidence(profileId, query) {
+  var q = (query || '').toLowerCase().trim();
+  var table = document.getElementById('ev-table-' + profileId);
+  if (!table) return;
+  table.querySelectorAll('tbody tr').forEach(function(row) {
+    row.hidden = q && row.textContent.toLowerCase().indexOf(q) === -1;
   });
 }
 </script>

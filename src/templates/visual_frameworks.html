@@ -5,39 +5,39 @@
 {% block content %}
 <div class="tab-page">
   <div class="page-header">
-    <h1>Visual Frameworks</h1>
-    <p class="page-subtitle">Seven approved research figures — Figures 1–7</p>
-    <div class="page-actions">
-      <button class="btn-secondary" onclick="togglePresentation()" id="presentationBtn">
-        ⛶ Enter Presentation View
-      </button>
+    <div class="page-header-text">
+      <h1>Visual Frameworks</h1>
+      <span class="page-subtitle">Seven researcher-supplied approved research visuals (Figures 1&ndash;7)</span>
     </div>
   </div>
 
   <p class="page-note">
     These figures are researcher-supplied approved research visuals.
-    Do not substitute or modify without researcher authorization.
+    Do not substitute or modify without researcher authorization. Click any figure to open the interactive slide viewer.
   </p>
 
   <!-- Figure grid -->
   <div class="figures-grid" id="figuresGrid">
     {% for fig in figures %}
     <div class="figure-card" id="fig-{{ loop.index }}">
-      <div class="figure-number">Figure {{ loop.index }}</div>
-      <div class="figure-image-wrap">
+      <div class="figure-number">
+        <span>Figure {{ loop.index }} of {{ figures | length }}</span>
+        <span style="font-weight:500; color:var(--text-muted);">Approved</span>
+      </div>
+      <div class="figure-image-wrap" onclick="expandFigure({{ loop.index0 }})">
         <img
-          src="{{ url_for('static', filename='figures/' + fig.filename) }}"
+          src="{{ url_for('serve_figure', filename=fig.filename) }}"
           alt="{{ fig.title }}"
           class="figure-image"
           loading="lazy"
-          onerror="this.parentElement.innerHTML='<div class=\'figure-missing\'>Figure not yet available in static/figures/</div>'"
+          onerror="this.parentElement.innerHTML='<div class='figure-missing'>Figure not yet available.</div>'"
         >
       </div>
       <div class="figure-caption">
         <strong>Figure {{ loop.index }}:</strong> {{ fig.title }}
       </div>
-      <button class="btn-expand" onclick="expandFigure({{ loop.index }}, '{{ fig.filename }}', '{{ fig.title | replace("'", "\\'") }}')" aria-label="Expand figure {{ loop.index }}">
-        Expand
+      <button class="btn-expand" onclick="expandFigure({{ loop.index0 }})" aria-label="Expand figure {{ loop.index }}">
+        &#x26F6; Inspect Figure
       </button>
     </div>
     {% endfor %}
@@ -45,12 +45,20 @@
 
 </div>
 
-<!-- Lightbox for expanded figures -->
+<!-- Interactive Slide Lightbox for Expanded Figures -->
 <div class="lightbox-overlay" id="lightboxOverlay" hidden role="dialog" aria-modal="true" aria-label="Figure viewer">
   <div class="lightbox-content">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close figure viewer">&times;</button>
-    <img id="lightboxImage" src="" alt="" class="lightbox-image">
-    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-header">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-nav-btn" onclick="stepFigure(-1)" title="Previous figure (&larr;)">&larr; Prev</button>
+        <button type="button" class="lightbox-nav-btn" onclick="stepFigure(1)" title="Next figure (&rarr;)">Next &rarr;</button>
+        <button type="button" class="lightbox-nav-btn" onclick="closeLightbox()" aria-label="Close figure viewer">&times; Close</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImage" src="" alt="" class="lightbox-image">
+    </div>
   </div>
 </div>
 
@@ -58,24 +66,61 @@
 
 {% block scripts_extra %}
 <script>
-function expandFigure(num, filename, title) {
-  const overlay = document.getElementById('lightboxOverlay');
-  const img = document.getElementById('lightboxImage');
-  const cap = document.getElementById('lightboxCaption');
-  img.src = '/static/figures/' + filename;
-  img.alt = title;
-  cap.textContent = 'Figure ' + num + ': ' + title;
+var APPROVED_FIGURES = {{ figures | tojson }};
+var INITIAL_FIGURE = {{ initial_figure | tojson }};
+var currentFigureIdx = 0;
+
+function expandFigure(idx) {
+  if (!APPROVED_FIGURES || !APPROVED_FIGURES.length) return;
+  currentFigureIdx = (idx + APPROVED_FIGURES.length) % APPROVED_FIGURES.length;
+  var fig = APPROVED_FIGURES[currentFigureIdx];
+  var overlay = document.getElementById('lightboxOverlay');
+  var img = document.getElementById('lightboxImage');
+  var cap = document.getElementById('lightboxCaption');
+  img.src = '/static/figures/' + fig.filename;
+  img.alt = fig.title;
+  cap.textContent = 'Figure ' + (currentFigureIdx + 1) + ' of ' + APPROVED_FIGURES.length + ': ' + fig.title;
   overlay.hidden = false;
-  overlay.focus();
+
+  var url = new URL(window.location.href);
+  url.searchParams.set('figure', String(currentFigureIdx + 1));
+  window.history.replaceState({}, '', url.toString());
 }
+
+function stepFigure(delta) {
+  expandFigure(currentFigureIdx + delta);
+}
+
 function closeLightbox() {
   document.getElementById('lightboxOverlay').hidden = true;
+  var url = new URL(window.location.href);
+  url.searchParams.delete('figure');
+  window.history.replaceState({}, '', url.toString());
 }
+
 document.getElementById('lightboxOverlay').addEventListener('click', function(e) {
   if (e.target === this) closeLightbox();
 });
+
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeLightbox();
+  var overlay = document.getElementById('lightboxOverlay');
+  if (!overlay || overlay.hidden) return;
+  if (e.key === 'ArrowLeft') stepFigure(-1);
+  if (e.key === 'ArrowRight') stepFigure(1);
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  var figToOpen = INITIAL_FIGURE;
+  if (!figToOpen) {
+    var params = new URLSearchParams(window.location.search);
+    var qFig = parseInt(params.get('figure'), 10);
+    if (!isNaN(qFig) && qFig >= 1 && qFig <= APPROVED_FIGURES.length) {
+      figToOpen = qFig;
+    }
+  }
+  if (figToOpen && figToOpen >= 1 && figToOpen <= APPROVED_FIGURES.length) {
+    expandFigure(figToOpen - 1);
+  }
 });
 </script>
 {% endblock %}

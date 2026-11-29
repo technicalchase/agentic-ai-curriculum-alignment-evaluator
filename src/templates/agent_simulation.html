@@ -2,164 +2,234 @@
 {% set active_tab = "simulation" %}
 {% block title %}Agent Simulation — IBM SkillsBuild{% endblock %}
 
+{% block presenter_hud_extra %}
+{% if preset %}
+  {% if prev_scenario_id %}
+  <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ prev_scenario_id }}&step={{ step }}&presentation=1" class="presenter-hud-btn">&larr; Prev</a>
+  {% endif %}
+  {% if next_scenario_id %}
+  <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ next_scenario_id }}&step={{ step }}&presentation=1" class="presenter-hud-btn">Next &rarr;</a>
+  {% endif %}
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <div class="tab-page">
-  <div class="page-header">
-    <h1>Agent Simulation</h1>
-    <p class="page-subtitle">Curriculum-grounded learner agent evaluation across institutional contexts</p>
-    <div class="page-actions">
-      <button class="btn-secondary" onclick="resetDemo()" title="Reset demo state">↺ Reset Demo</button>
-      <button class="btn-secondary" onclick="togglePresentation()" title="Toggle presentation view">⛶ Presentation View</button>
+
+  <!-- Compact Control Ribbon: Presets + 4-Step Workflow + Actions -->
+  <section class="sim-control-ribbon" aria-label="Simulation controls">
+    <div class="sim-ribbon-top">
+      <div class="preset-pills-group">
+        <span class="preset-bar-label">Preset:</span>
+        {% for pid, p in presets.items() %}
+        <a href="{{ url_for('agent_simulation') }}?preset={{ pid }}&step={{ [step, 1] | max }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}"
+           class="preset-pill {% if preset_id == pid %}active{% endif %}"
+           title="{{ p.title }}">
+          {{ p.label }}: {{ p.short_title }}
+        </a>
+        {% endfor %}
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn-secondary btn-xs" onclick="openHeuristicModal(4)" title="Inspect Figure 4: Research Triangulation & Curriculum Mapping">
+          &#x26F6; Research Triangulation (Visual Heuristic)
+        </button>
+        <button class="btn-secondary btn-xs" onclick="resetDemo()" title="Reset simulation state">&#8634; Reset</button>
+      </div>
     </div>
-  </div>
 
-  <!-- Quick Select Presets (usability requirement) -->
-  <section class="preset-bar" aria-label="Quick select presets">
-    <span class="preset-bar-label">Quick Select:</span>
-    {% for pid, p in presets.items() %}
-    <a href="{{ url_for('agent_simulation') }}?preset={{ pid }}&step=1"
-       class="preset-pill {% if preset_id == pid %}active{% endif %}">
-      {{ p.label }}: {{ p.title }}
-    </a>
-    {% endfor %}
-  </section>
+    {% if preset %}
+    <div class="sim-stepper-row" role="progressbar" aria-valuemin="1" aria-valuemax="{{ total_steps }}" aria-valuenow="{{ [step, 1] | max }}">
+      <div class="steps">
+        {% set step_labels = ['1. Select Scenario', '2. Inspect Profiles', '3. Compare Feedback', '4. Attribution & Oversight'] %}
+        {% for i in range(1, total_steps + 1) %}
+        <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ i }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}"
+           class="step {% if step > i %}step-done{% elif step == i %}step-active{% endif %}"
+           aria-label="Step {{ i }}: {{ step_labels[i-1] }}">
+          <span class="step-num">{% if step > i %}&#10003;{% else %}{{ i }}{% endif %}</span>
+          <span class="step-label">{{ step_labels[i-1] }}</span>
+        </a>
+        {% if not loop.last %}<span class="step-connector {% if step > i %}done{% endif %}"></span>{% endif %}
+        {% endfor %}
+      </div>
 
-  {% if preset %}
-  <!-- Execution Step Indicator (usability requirement) -->
-  <div class="step-indicator" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total_steps }}" aria-valuenow="{{ step }}">
-    <div class="steps">
-      {% set step_labels = ['Select Preset', 'Review Profiles', 'Compare Feedback', 'Review Attribution'] %}
-      {% for i in range(1, total_steps + 1) %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ i }}"
-         class="step {% if step >= i %}step-done{% else %}step-pending{% endif %} {% if step == i %}step-active{% endif %}"
-         aria-label="Step {{ i }}: {{ step_labels[i-1] }}">
-        <span class="step-num">{{ i }}</span>
-        <span class="step-label">{{ step_labels[i-1] }}</span>
-      </a>
-      {% if not loop.last %}<span class="step-connector"></span>{% endif %}
-      {% endfor %}
-    </div>
-    <div class="step-actions">
-      {% if step > 1 %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step - 1 }}" class="btn-secondary">← Back</a>
-      {% endif %}
-      {% if step < total_steps %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step + 1 }}" class="btn-primary">Next →</a>
-      {% endif %}
-    </div>
-  </div>
-
-  <!-- Preset summary -->
-  <section class="card preset-summary">
-    <h2>{{ preset.title }}</h2>
-    <p>{{ preset.description }}</p>
-    <div class="profile-pills">
-      {% for pid in preset.profiles %}
-      <span class="profile-pill">{{ profile_names.get(pid, pid) }}</span>
-      {% endfor %}
-    </div>
-  </section>
-
-  {% endif %}
-
-  <!-- Scenario selector -->
-  <section class="card">
-    <h2>Select Scenario</h2>
-    <div class="scenario-grid">
-      {% for sc in scenarios %}
-      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ sc.scenario_id }}&step={{ [step, 2] | max }}"
-         class="scenario-card {% if scenario_id == sc.scenario_id %}active{% endif %}">
-        <span class="scenario-id">{{ sc.scenario_id }}</span>
-        {% set sl = scenario_labels.get(sc.scenario_id) %}
-        {% if sl %}
-        <span class="scenario-desc">{{ sl.description }}</span>
-        {% if sl.is_negative_control %}<span class="badge badge-nc">Negative Control</span>{% endif %}
+      <div class="step-nav-controls">
+        {% if step > 1 %}
+        <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step - 1 }}{% if scenario_id %}&scenario={{ scenario_id }}{% endif %}" class="btn-secondary btn-xs">&larr; Back</a>
         {% endif %}
-        {% if results_lookup.get(sc.scenario_id) %}
-        {% set attr = results_lookup[sc.scenario_id].get('expected_attribution', '') %}
-        <span class="badge {{ alignment_badges.get(attr, '') }} badge-xs">{{ attr | replace('Consistent_With_', '') }}</span>
+        {% if step < total_steps %}
+        {% set target_scen = scenario_id if scenario_id else (scenarios[0].scenario_id if scenarios else '') %}
+        <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step + 1 }}{% if target_scen %}&scenario={{ target_scen }}{% endif %}" class="btn-primary btn-xs">
+          Next Step &rarr;
+        </a>
         {% endif %}
-      </a>
-      {% endfor %}
+      </div>
     </div>
-  </section>
-
-  {% if scenario_id and scenario_id in scenario_labels %}
-  {% set sl = scenario_labels[scenario_id] %}
-  {% set rl = results_lookup.get(scenario_id, {}) %}
-
-  <!-- Scenario detail -->
-  <section class="card scenario-detail">
-    <h2>{{ scenario_id }}: {{ sl.description }}</h2>
-
-    <!-- Student attempt -->
-    <div class="scenario-field">
-      <label>Student Attempt:</label>
-      <code class="expression">{{ sl.get('student_attempt', '—') }}</code>
-    </div>
-
-    <!-- AI Feedback summary -->
-    <div class="scenario-field">
-      <label>AI Feedback Summary:</label>
-      <p>{{ sl.get('ai_feedback_text_summary', '—') }}</p>
-    </div>
-
-    {% if sl.get('_revision_note') %}
-    <details class="technical-record collapsible-technical">
-      <summary>Technical Record: Revision Note</summary>
-      <p>{{ sl['_revision_note'] }}</p>
-    </details>
     {% endif %}
   </section>
 
-  <!-- Comparative alignment layout (Consistent Comparison Layout + Comparative Response Highlighting) -->
-  <section class="card comparison-section">
-    <h2>Curriculum Alignment Comparison</h2>
-    <p class="comparison-note">
-      Each column shows the expected alignment verdict for this scenario against one institutional profile.
-      Highlighting shows curriculum-grounded differences.
-    </p>
+  {% if not preset %}
+  <!-- Initial State: No Preset Selected Yet -->
+  <section class="card">
+    <h2>Select an Evaluation Preset to Begin</h2>
+    <p class="page-note">Choose one of the three curated Sprint Two evaluation presets below to launch the four-step curriculum alignment simulation.</p>
+    <div class="scenario-grid">
+      {% for pid, p in presets.items() %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ pid }}&step=1" class="scenario-card">
+        <div class="scenario-card-top">
+          <span class="scenario-id">{{ p.label }} ({{ p.profiles | length }} Contexts)</span>
+        </div>
+        <div style="font-weight:700; color:var(--text-primary);">{{ p.title }}</div>
+        <p class="scenario-desc">{{ p.description }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
-    <div class="comparison-grid profiles-{{ preset.profiles | length if preset else 5 }}">
-      {% set profiles_to_show = preset.profiles if preset else active_profiles %}
-      {% for pid in profiles_to_show %}
-      {% set exp = sl.expected_labels.get(pid) %}
-      <div class="comparison-col {% if exp %}alignment-{{ exp.alignment | lower | replace('_', '-') }}{% endif %}">
-        <div class="col-header">
-          <span class="col-profile">{{ profile_names.get(pid, pid) }}</span>
+  {% if preset %}
+  <!-- Compact Active Context Strip (Steps 2–4) -->
+  <div class="active-context-strip">
+    <div class="context-strip-info">
+      <span class="context-strip-title">{{ preset.title }}</span>
+      <div class="context-strip-profiles">
+        {% for pid in preset.profiles %}
+        {% set meta = profile_meta.get(pid, {}) %}
+        <span class="profile-chip-mini" title="{{ profile_names.get(pid, pid) }}">{% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon flag-icon-xs">{% endif %}{{ meta.get('code', pid) }}: {{ meta.get('inst', pid) }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if step >= 2 %}
+    <div class="scenario-quick-switcher">
+      {% if prev_scenario_id %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ prev_scenario_id }}&step={{ step }}" class="btn-secondary btn-xs" title="Previous scenario">&larr;</a>
+      {% endif %}
+      <select class="scenario-select-dropdown" aria-label="Switch scenario"
+              onchange="if(this.value) window.location.href=this.value;">
+        <option value="">-- Select Scenario --</option>
+        {% for sc in scenarios %}
+        {% set sl = scenario_labels.get(sc.scenario_id, {}) %}
+        <option value="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ sc.scenario_id }}&step={{ [step, 3] | max }}"
+                {% if scenario_id == sc.scenario_id %}selected{% endif %}
+                title="{{ sl.get('description', '') }}">
+          {{ sc.scenario_id }}: {{ sl.get('description', '') | short_scenario }}
+        </option>
+        {% endfor %}
+      </select>
+      {% if next_scenario_id %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ next_scenario_id }}&step={{ step }}" class="btn-secondary btn-xs" title="Next scenario">&rarr;</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- ======================================================================
+       STEP 1: Select Scenario & Review Preset Scope
+       ====================================================================== -->
+  {% if step <= 1 %}
+  <section class="card" style="padding:0.65rem 0.95rem;">
+    <p style="font-size:0.82rem; color:var(--text-secondary); margin:0;">{{ preset.description }}</p>
+  </section>
+
+  <section class="card">
+    <div class="scenario-toolbar">
+      <h2 style="margin:0;">Step 1: Select Benchmark Scenario ({{ scenarios | length }} Scenarios)</h2>
+      <div class="filter-pills" role="group" aria-label="Filter scenarios">
+        <button type="button" class="filter-pill active" onclick="filterScenarios('all', this)">All ({{ scenarios | length }})</button>
+        <button type="button" class="filter-pill" onclick="filterScenarios('divergent', this)">Cross-Context Divergence</button>
+        <button type="button" class="filter-pill" onclick="filterScenarios('nc', this)">Negative Controls</button>
+      </div>
+    </div>
+
+    <div class="scenario-grid" id="scenarioGrid">
+      {% for sc in scenarios %}
+      {% set sl = scenario_labels.get(sc.scenario_id, {}) %}
+      {% set rl = results_lookup.get(sc.scenario_id, {}) %}
+      {% set st = rl.get('stats', {}) %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ sc.scenario_id }}&step=3"
+         class="scenario-card {% if scenario_id == sc.scenario_id %}active{% endif %}"
+         data-divergent="{{ '1' if st.get('divergent') else '0' }}"
+         data-nc="{{ '1' if sl.get('is_negative_control') else '0' }}">
+        <div class="scenario-card-top">
+          <span class="scenario-id">{{ sc.scenario_id }}</span>
+          <div class="scenario-card-badges">
+            {% if sl.get('is_negative_control') %}<span class="badge badge-nc badge-xs">NC</span>{% endif %}
+            {% if rl %}
+            {% set attr = rl.get('expected_attribution', '') %}
+            <span class="badge {{ alignment_badges.get(attr, '') }} badge-xs">{{ attr | readable_label(true) }}</span>
+            {% endif %}
+          </div>
         </div>
-        {% if exp %}
-        <div class="col-verdict">
-          <span class="badge {{ alignment_badges.get(exp.alignment, '') }}">{{ exp.alignment }}</span>
+        <span class="scenario-desc">{{ sl.get('description', '') }}</span>
+        {% if st %}
+        <div style="font-size:0.69rem; color:var(--text-muted); margin-top:0.12rem;">
+          Consensus: {{ st.aligned }} Aligned &middot; {{ st.misaligned }} Misaligned{% if st.ii %} &middot; {{ st.ii }} Insufficient Info{% endif %}
         </div>
-        <div class="col-rationale">{{ exp.rationale }}</div>
-        {% else %}
-        <div class="col-verdict"><span class="badge badge-ii">No label</span></div>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ======================================================================
+       STEP 2: Inspect Institutional Grounding & Synthetic Learner Agents
+       ====================================================================== -->
+  {% if step == 2 %}
+  <section class="card">
+    <div class="scenario-toolbar">
+      <div>
+        <h2 style="margin:0;">Step 2: Institutional Curriculum Grounding &amp; Synthetic Learner Agents</h2>
+        <p style="font-size:0.79rem; color:var(--text-secondary); margin:0.18rem 0 0;">
+          Inspect each institution's Bloom baseline, instructional sequencing order, and three synthetic learner conditions before comparing AI feedback.
+        </p>
+      </div>
+      {% set target_s = scenario_id if scenario_id else (scenarios[0].scenario_id if scenarios else '') %}
+      {% if target_s %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ target_s }}&step=3" class="btn-primary">
+        Proceed to Step 3: Compare Feedback &rarr;
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="profile-overview-grid cols-{{ preset.profiles | length }}">
+      {% for pid in preset.profiles %}
+      {% set profile_obj = profiles_map.get(pid) %}
+      {% set meta = profile_meta.get(pid, {}) %}
+      <div class="profile-overview-card">
+        <div class="profile-overview-header">
+          <div>
+            <span class="country-tag">{% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon flag-icon-xs">{% endif %}{{ meta.get('code', '') }}</span>
+            <strong>{{ meta.get('inst', profile_names.get(pid, pid)) }}</strong>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">{{ meta.get('course', '') }}</div>
+          </div>
+          {% if profile_obj %}
+          <span class="badge badge-profile badge-xs">{{ profile_obj.get('validation_status', '') | readable_label }}</span>
+          {% endif %}
+        </div>
+
+        {% if profile_obj %}
+        <div class="profile-overview-meta">
+          <span class="badge badge-bloom badge-xs">Bloom: {{ profile_obj.get('bloom_baseline_level', '') }}</span>
+          <span class="badge badge-documented badge-xs">{{ profile_obj.get('source_references', []) | length }} Exhibits</span>
+        </div>
+        {% set scope = profile_obj.get('task_scope', {}) %}
+        <div class="profile-overview-seq">
+          <strong>Sequencing / Scope:</strong>
+          {{ scope.get('note') or scope.get('domain_anchor') or 'Documented automata curriculum' }}
+        </div>
         {% endif %}
 
-        <!-- Per-profile agent breakdown -->
         {% if agent_groups.get(pid) %}
-        <div class="col-agents">
+        <div class="profile-agent-pills">
+          <div style="font-size:0.67rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Synthetic Learner Agents</div>
           {% for cond in ['Normal', 'Gap', 'Lapse'] %}
           {% set agent = agent_groups[pid].get(cond) %}
           {% if agent %}
-          <details class="agent-detail collapsible-technical">
-            <summary>
-              <span class="badge {{ condition_badges.get(cond, '') }} badge-sm">{{ cond }}</span>
-              {{ agent.agent_id }}
-            </summary>
-            <div class="agent-knowledge">
-              {% if agent.knowledge_state.gap_description %}
-              <p><strong>Gap:</strong> {{ agent.knowledge_state.gap_description }}</p>
-              {% endif %}
-              {% if agent.knowledge_state.lapse_description %}
-              <p><strong>Lapse:</strong> {{ agent.knowledge_state.lapse_description }}</p>
-              {% endif %}
-              {% if agent.knowledge_state.prior_demonstration %}
-              <p><em>Prior demonstration: {{ agent.knowledge_state.prior_demonstration }}</em></p>
-              {% endif %}
-            </div>
-          </details>
+          <div class="agent-mini-row">
+            <span class="badge {{ condition_badges.get(cond, '') }} badge-xs">{{ cond }}</span>
+            <code style="font-size:0.69rem;">{{ agent.agent_id }}</code>
+          </div>
           {% endif %}
           {% endfor %}
         </div>
@@ -167,49 +237,265 @@
       </div>
       {% endfor %}
     </div>
-
-    <!-- Attribution -->
-    {% set exp_attr = rl.get('expected_attribution', '') %}
-    {% set act_attr = rl.get('attribution', exp_attr) %}
-    <div class="attribution-row">
-      <span class="attribution-label">Scenario Attribution:</span>
-      <span class="badge {{ alignment_badges.get(act_attr, '') }}">{{ act_attr }}</span>
-      {% if rl.get('rationale') %}
-      <details class="attribution-rationale-detail">
-        <summary>Show rationale</summary>
-        <p>{{ rl.rationale }}</p>
-      </details>
-      {% endif %}
-    </div>
-
-    {% if act_attr == 'Insufficient_Information' %}
-    <!-- Human Review Confirmation (usability requirement) -->
-    <div class="human-review-panel" id="humanReviewPanel">
-      <h3>Human Review Required</h3>
-      <p>This scenario returned Insufficient_Information at the attribution level.
-         Please review and record a decision.</p>
-      <div class="review-form">
-        <label for="reviewer-name">Reviewer:</label>
-        <input type="text" id="reviewer-name" placeholder="Your name" class="review-input">
-        <label for="review-decision">Decision:</label>
-        <select id="review-decision" class="review-input">
-          <option value="">— Select —</option>
-          <option value="CCA">Confirm as Contextual Assumption (CCA)</option>
-          <option value="CDL">Confirm as Design Limitation (CDL)</option>
-          <option value="Misaligned">Confirm as Misaligned (all profiles)</option>
-          <option value="Defer">Defer — additional evidence required</option>
-        </select>
-        <label for="review-notes">Notes:</label>
-        <textarea id="review-notes" class="review-input review-textarea" placeholder="Optional reviewer notes"></textarea>
-        <button class="btn-primary" onclick="submitReview('{{ scenario_id }}')">Submit Review</button>
-        <span class="review-status" id="reviewStatus"></span>
-      </div>
-    </div>
-    {% endif %}
-
   </section>
   {% endif %}
 
+  <!-- ======================================================================
+       STEP 3 & 4: Comparative Alignment Matrix & Attribution Workbench
+       ====================================================================== -->
+  {% if step >= 3 %}
+    {% if not scenario_id or scenario_id not in scenario_labels %}
+    <section class="card">
+      <p class="page-note" style="margin:0;">Select a scenario from the dropdown above or return to <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step=1">Step 1</a> to inspect alignment verdicts.</p>
+    </section>
+    {% else %}
+    {% set sl = scenario_labels[scenario_id] %}
+    {% set rl = results_lookup.get(scenario_id, {}) %}
+    {% set st = rl.get('stats', {}) %}
+
+    <!-- Compact Scenario Input & AI Feedback Brief -->
+    <section class="card scenario-brief-card">
+      <div class="scenario-brief-header">
+        <h2>{{ scenario_id }}: {{ sl.description }}</h2>
+        <div style="display:flex; gap:0.4rem; align-items:center;">
+          {% if sl.get('is_negative_control') %}<span class="badge badge-nc">Negative Control</span>{% endif %}
+          {% if sl.get('_revision_note') %}
+          <button type="button" class="btn-expand" onclick="document.getElementById('revNoteBox').hidden = !document.getElementById('revNoteBox').hidden">
+            Technical Note &#9662;
+          </button>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="scenario-brief-grid">
+        <div class="brief-box">
+          <label>Student Attempt</label>
+          <code class="expression">{{ sl.get('student_attempt', '—') }}</code>
+        </div>
+        <div class="brief-box">
+          <label>AI-Generated Feedback (Evaluated Stimulus)</label>
+          <div class="brief-feedback-text">{{ sl.get('ai_feedback_text_summary', '—') }}</div>
+        </div>
+      </div>
+
+      {% if sl.get('_revision_note') %}
+      <div id="revNoteBox" hidden style="margin-top:0.45rem; padding:0.4rem 0.6rem; background:var(--bg-subtle); border-left:3px solid var(--border-med); font-size:0.77rem; color:var(--text-secondary);">
+        <strong>Technical Record:</strong> {{ sl['_revision_note'] }}
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- Synchronized Five-Context Comparison Matrix -->
+    <section class="card comparison-section">
+      <div class="comparison-toolbar">
+        <div class="comparison-toolbar-left">
+          <h2>Cross-Context Curriculum Alignment Matrix</h2>
+          {% if st %}
+          <span class="consensus-pill {% if st.divergent %}divergent{% endif %}" title="Verdict distribution across the {{ preset.profiles | length if preset else 5 }} institutional context(s) in {{ preset.label if preset else 'this view' }}">
+            {{ preset.label if preset else 'Active' }} ({{ preset.profiles | length if preset else 5 }} Contexts):
+            {{ st.aligned }} Aligned &middot; {{ st.misaligned }} Misaligned{% if st.ii %} &middot; {{ st.ii }} Insufficient Info{% endif %}
+          </span>
+          {% endif %}
+        </div>
+
+        <div class="comparison-controls">
+          {% if st and st.divergent %}
+          <button type="button" class="btn-secondary btn-xs" id="spotlightBtn" onclick="toggleDivergenceSpotlight()">
+            Spotlight Divergence
+          </button>
+          {% endif %}
+          <div class="filter-pills" role="group" aria-label="Filter verdicts">
+            <button type="button" class="filter-pill active" onclick="filterVerdicts('all', this)">All</button>
+            <button type="button" class="filter-pill" onclick="filterVerdicts('Misaligned', this)">Misaligned</button>
+            <button type="button" class="filter-pill" onclick="filterVerdicts('Aligned', this)">Aligned</button>
+          </div>
+        </div>
+      </div>
+
+      {% set profiles_to_show = preset.profiles if preset else active_profiles %}
+      {% set majority_verdict = 'Aligned' if (st and st.aligned >= st.misaligned) else 'Misaligned' %}
+      <div class="comparison-grid profiles-{{ profiles_to_show | length }}" id="comparisonGrid">
+        {% for pid in profiles_to_show %}
+        {% set exp = sl.expected_labels.get(pid) %}
+        {% set meta = profile_meta.get(pid, {}) %}
+        {% set verdict_val = exp.alignment if exp else 'None' %}
+        {% set is_minority = st and st.divergent and (verdict_val != majority_verdict) %}
+        <div class="comparison-col {% if exp %}alignment-{{ exp.alignment | lower | replace('_', '-') }}{% endif %} {% if is_minority %}is-minority{% else %}is-majority{% endif %}"
+             data-verdict="{{ verdict_val }}">
+          <div class="col-header">
+            <div class="col-country-row">
+              <span class="col-country-left">
+                <span class="country-tag">{% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon flag-icon-xs">{% endif %}{{ meta.get('code', '') }}</span>
+                <span>{{ meta.get('country', '') }}</span>
+              </span>
+              <span class="col-course">{{ meta.get('course', '') }}</span>
+            </div>
+            <span class="col-profile">{{ meta.get('inst', profile_names.get(pid, pid)) }}</span>
+          </div>
+
+          {% if exp %}
+          <div class="col-verdict">
+            <span class="badge {{ alignment_badges.get(exp.alignment, '') }}" data-raw-alignment="{{ exp.alignment }}">
+              {{ exp.alignment | readable_label }}
+            </span>
+          </div>
+          <div class="col-rationale">{{ exp.rationale }}</div>
+          {% else %}
+          <div class="col-verdict"><span class="badge badge-ii">No label</span></div>
+          {% endif %}
+
+          <!-- Horizontal Equal-Width Agent Condition Tabs inside each Institutional Column -->
+          {% if agent_groups.get(pid) %}
+          <div class="col-agents-box">
+            <div class="agent-tabs-bar" role="tablist" aria-label="Synthetic learner conditions for {{ meta.get('inst', pid) }}">
+              {% for cond in ['Normal', 'Gap', 'Lapse'] %}
+              {% if agent_groups[pid].get(cond) %}
+              <button type="button"
+                      class="agent-tab-btn {% if loop.first %}active{% endif %}"
+                      onclick="switchCardAgent(this, '{{ pid }}', '{{ cond }}')">
+                {{ cond }}
+              </button>
+              {% endif %}
+              {% endfor %}
+            </div>
+
+            {% for cond in ['Normal', 'Gap', 'Lapse'] %}
+            {% set agent = agent_groups[pid].get(cond) %}
+            {% if agent %}
+            <div class="agent-tab-panel" data-agent-panel="{{ pid }}" data-cond="{{ cond }}" {% if not loop.first %}hidden{% endif %}>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.15rem;">
+                <span class="badge {{ condition_badges.get(cond, '') }} badge-xs">{{ cond }}</span>
+                <span class="agent-id-tag">{{ agent.agent_id }}</span>
+              </div>
+              {% if cond == 'Normal' %}
+              <p><strong>Prereqs:</strong> {{ 'Met' if agent.knowledge_state.has_prerequisite else 'Missing' }} &middot; <strong>Recall:</strong> {{ 'Intact' if agent.knowledge_state.can_recall else 'Impaired' }}</p>
+              {% if agent.learning_goal %}<p><strong>Goal:</strong> {{ agent.learning_goal }}</p>{% endif %}
+              {% else %}
+              {% if agent.knowledge_state.gap_description %}<p><strong>Gap:</strong> {{ agent.knowledge_state.gap_description }}</p>{% endif %}
+              {% if agent.knowledge_state.lapse_description %}<p><strong>Lapse:</strong> {{ agent.knowledge_state.lapse_description }}</p>{% endif %}
+              {% endif %}
+            </div>
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Scenario Attribution Summary Bar -->
+      {% set exp_attr = rl.get('expected_attribution', '') %}
+      {% set act_attr = rl.get('attribution', exp_attr) %}
+      <div class="attribution-row">
+        <div class="attribution-main">
+          <span class="attribution-label">Full 5-Context Benchmark Attribution:</span>
+          <span class="badge {{ alignment_badges.get(act_attr, '') }}" data-raw-attribution="{{ act_attr }}">
+            {{ act_attr | readable_label }}
+          </span>
+          {% if preset and (preset.profiles | length) < 5 %}
+          <span class="scope-note-pill" title="Scenario attribution is computed across all 5 institutional profiles in the Sprint Two benchmark report, even when viewing a 2- or 3-context preset.">
+            Computed across all 5 benchmark institutions (viewing {{ preset.profiles | length }} in {{ preset.label }})
+          </span>
+          {% endif %}
+          {% if step == 3 %}
+          <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ scenario_id }}&step=4" class="btn-primary btn-xs">
+            Proceed to Step 4: Attribution &amp; Oversight &rarr;
+          </a>
+          {% endif %}
+        </div>
+        {% if rl.get('rationale') %}
+        <div class="attribution-rationale-inline">
+          <strong>Comparative Rationale:</strong> {{ rl.rationale | humanize_rationale }}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Step 4: Executive Attribution & Human-in-the-Loop Oversight Panel -->
+      {% if step >= 4 %}
+      <div class="step4-workbench">
+        <div class="card" style="margin:0; background:var(--bg-subtle);">
+          <h3 style="margin-top:0;">Diagnostic Interpretation</h3>
+          <p style="font-size:0.81rem; color:var(--text-secondary); margin-bottom:0.45rem;">
+            {% if act_attr == 'Consistent_With_Contextual_Assumption' %}
+              <strong>Consistent with Contextual Assumption:</strong> The AI feedback aligns with at least one institutional curriculum but diverges in others due to documented differences in instructional sequencing, notation, or prerequisite expectations.
+            {% elif act_attr == 'Consistent_With_Design_Limitation' %}
+              <strong>Consistent with Design Limitation:</strong> The AI feedback exhibits a uniform structural or pedagogical outcome across all evaluated institutional contexts regardless of local curriculum sequencing.
+            {% else %}
+              <strong>Insufficient Information:</strong> Available curriculum exhibits do not resolve whether the feedback's assumptions are locally valid. Researcher adjudication is required.
+            {% endif %}
+          </p>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <a href="{{ url_for('results_analysis') }}" class="btn-secondary btn-xs">View Full 10-Scenario Benchmark &rarr;</a>
+            <a href="{{ url_for('curriculum_library') }}" class="btn-secondary btn-xs">Inspect Source Exhibits &rarr;</a>
+          </div>
+        </div>
+
+        <div class="human-review-panel {% if act_attr != 'Insufficient_Information' %}optional-panel{% endif %}" id="humanReviewPanel">
+          <h3>{% if act_attr == 'Insufficient_Information' %}Human Review Required (Guardrail Triggered){% else %}Optional Researcher Adjudication Log{% endif %}</h3>
+          <p style="font-size:0.77rem; color:var(--text-secondary); margin-bottom:0.45rem;">
+            {% if act_attr == 'Insufficient_Information' %}
+              This scenario returned <strong>Insufficient Information</strong> and requires researcher adjudication.
+            {% else %}
+              Optional researcher annotation for <code>{{ scenario_id }}</code>.
+            {% endif %}
+            Records are appended to <code>data/human_reviews/reviews.json</code> separately from the recorded benchmark report.
+          </p>
+          <div class="review-form">
+            <div class="review-form-row">
+              <div>
+                <label for="reviewer-name">Reviewer</label>
+                <input type="text" id="reviewer-name" placeholder="Researcher name" class="review-input">
+              </div>
+              <div>
+                <label for="review-decision">Adjudication Decision</label>
+                <select id="review-decision" class="review-input">
+                  <option value="">&mdash; Select Decision &mdash;</option>
+                  <option value="CCA">Confirm Contextual Assumption (CCA)</option>
+                  <option value="CDL">Confirm Design Limitation (CDL)</option>
+                  <option value="Misaligned">Confirm Misaligned (All Contexts)</option>
+                  <option value="Defer">Defer &mdash; Additional Evidence Needed</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="review-notes">Researcher Notes</label>
+              <textarea id="review-notes" class="review-input review-textarea" placeholder="Cite curriculum exhibit or pedagogical rationale..."></textarea>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <button type="button" class="btn-primary btn-xs" onclick="submitReview('{{ scenario_id }}')">Save Adjudication</button>
+              <span class="review-status" id="reviewStatus"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </section>
+    {% endif %}
+  {% endif %}
+
+  {% endif %}
+
+  <!-- Enlarged Visual Heuristic Modal (preserves preset, scenario, step, and learner tabs) -->
+  <div class="lightbox-overlay" id="heuristicModalOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="heuristicModalCaption">
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <div class="lightbox-caption" id="heuristicModalCaption">Figure 4: Dissertation Research Alignment and Curriculum Mapping</div>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-nav-btn" onclick="stepHeuristicFigure(-1)" title="Previous figure (&larr;)">&larr; Prev</button>
+          <button type="button" class="lightbox-nav-btn" onclick="stepHeuristicFigure(1)" title="Next figure (&rarr;)">Next &rarr;</button>
+          <a href="{{ url_for('visual_frameworks') }}?figure=4" id="heuristicGalleryLink" class="lightbox-nav-btn">Open in Gallery</a>
+          <button type="button" class="lightbox-nav-btn" onclick="closeHeuristicModal()" aria-label="Close visual heuristic modal">&times; Close</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="heuristicModalImage"
+             src="{{ url_for('serve_figure', filename='figure_04_dissertation_research_alignment.png') }}"
+             alt="Dissertation Research Alignment and Curriculum Mapping"
+             class="lightbox-image">
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}
 
@@ -217,14 +503,63 @@
 <script>
 function resetDemo() {
   fetch('/api/reset_demo', {method: 'POST'})
-    .then(r => r.json())
-    .then(d => {
-      // Clear scenario selection and step
+    .then(function(r) { return r.json(); })
+    .then(function() {
       var url = new URL(window.location.href);
       url.searchParams.delete('scenario');
       url.searchParams.set('step', '1');
       window.location.href = url.toString();
     });
+}
+
+function filterScenarios(mode, btn) {
+  document.querySelectorAll('.scenario-toolbar .filter-pill').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#scenarioGrid .scenario-card').forEach(function(card) {
+    if (mode === 'all') {
+      card.hidden = false;
+    } else if (mode === 'divergent') {
+      card.hidden = card.getAttribute('data-divergent') !== '1';
+    } else if (mode === 'nc') {
+      card.hidden = card.getAttribute('data-nc') !== '1';
+    }
+  });
+}
+
+function toggleDivergenceSpotlight() {
+  var grid = document.getElementById('comparisonGrid');
+  var btn  = document.getElementById('spotlightBtn');
+  if (!grid) return;
+  var active = grid.classList.toggle('highlight-divergence');
+  if (btn) btn.classList.toggle('active-toggle', active);
+}
+
+function filterVerdicts(verdict, btn) {
+  document.querySelectorAll('.comparison-controls .filter-pill').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#comparisonGrid .comparison-col').forEach(function(col) {
+    if (verdict === 'all') {
+      col.hidden = false;
+    } else {
+      col.hidden = col.getAttribute('data-verdict') !== verdict;
+    }
+  });
+}
+
+function switchCardAgent(btn, profileId, cond) {
+  var box = btn.closest('.col-agents-box');
+  if (!box) return;
+  box.querySelectorAll('.agent-tab-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  box.querySelectorAll('.agent-tab-panel').forEach(function(panel) {
+    panel.hidden = panel.getAttribute('data-cond') !== cond;
+  });
 }
 
 function submitReview(scenarioId) {
@@ -249,9 +584,9 @@ function submitReview(scenarioId) {
       notes: notes,
     }),
   })
-  .then(r => r.json())
-  .then(d => {
-    status.textContent = 'Review saved. ID: ' + d.review_id;
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    status.textContent = 'Saved (ID: ' + d.review_id.slice(0, 8) + ')';
     status.className = 'review-status success';
   })
   .catch(function() {
@@ -259,5 +594,81 @@ function submitReview(scenarioId) {
     status.className = 'review-status error';
   });
 }
+
+document.addEventListener('keydown', function(e) {
+  var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  {% if prev_scenario_id %}
+  if (e.key === 'ArrowLeft') {
+    window.location.href = "{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ prev_scenario_id }}&step={{ step }}";
+  }
+  {% endif %}
+  {% if next_scenario_id %}
+  if (e.key === 'ArrowRight') {
+    window.location.href = "{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ next_scenario_id }}&step={{ step }}";
+  }
+  {% endif %}
+});
+
+var SIM_FIGURES = {{ (figures if figures is defined else []) | tojson }};
+var currentHeuristicIdx = 3; // Default to Figure 4 (0-indexed: 3)
+
+function openHeuristicModal(figNumber) {
+  var overlay = document.getElementById('heuristicModalOverlay');
+  if (!overlay) return;
+  if (SIM_FIGURES && SIM_FIGURES.length) {
+    var idx = (typeof figNumber === 'number') ? (figNumber - 1) : currentHeuristicIdx;
+    currentHeuristicIdx = (idx + SIM_FIGURES.length) % SIM_FIGURES.length;
+    var fig = SIM_FIGURES[currentHeuristicIdx];
+    var img = document.getElementById('heuristicModalImage');
+    var cap = document.getElementById('heuristicModalCaption');
+    var link = document.getElementById('heuristicGalleryLink');
+    if (img) {
+      img.src = '/static/figures/' + fig.filename;
+      img.alt = fig.title;
+    }
+    if (cap) {
+      cap.textContent = 'Figure ' + (currentHeuristicIdx + 1) + ' of ' + SIM_FIGURES.length + ': ' + fig.title;
+    }
+    if (link) {
+      link.href = "{{ url_for('visual_frameworks') }}?figure=" + (currentHeuristicIdx + 1);
+    }
+  }
+  overlay.hidden = false;
+}
+
+function stepHeuristicFigure(delta) {
+  if (!SIM_FIGURES || !SIM_FIGURES.length) return;
+  openHeuristicModal(currentHeuristicIdx + 1 + delta);
+}
+
+function closeHeuristicModal() {
+  var overlay = document.getElementById('heuristicModalOverlay');
+  if (overlay) overlay.hidden = true;
+}
+
+(function bindHeuristicModalEvents() {
+  var overlay = document.getElementById('heuristicModalOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeHeuristicModal();
+    });
+  }
+  document.addEventListener('keydown', function(e) {
+    var ov = document.getElementById('heuristicModalOverlay');
+    if (!ov || ov.hidden) return;
+    if (e.key === 'Escape') {
+      e.stopImmediatePropagation();
+      closeHeuristicModal();
+    } else if (e.key === 'ArrowLeft') {
+      e.stopImmediatePropagation();
+      stepHeuristicFigure(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.stopImmediatePropagation();
+      stepHeuristicFigure(1);
+    }
+  }, true);
+})();
+
 </script>
 {% endblock %}

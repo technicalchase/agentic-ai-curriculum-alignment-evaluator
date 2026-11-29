@@ -5,27 +5,136 @@
 {% block content %}
 <div class="tab-page">
   <div class="page-header">
-    <h1>Research Overview</h1>
-    <p class="page-subtitle">IBM SkillsBuild AI Experiential Learning Lab — Sprint Two</p>
+    <div class="page-header-text">
+      <h1>Research Overview</h1>
+      <a href="{{ url_for('visual_frameworks') }}?figure=1" class="btn-secondary btn-xs">&#x26F6; Research Overview (Visual Heuristic)</a>
+      <span class="page-subtitle">IBM SkillsBuild AI Experiential Learning Lab &mdash; Sprint Two</span>
+    </div>
   </div>
 
-  <!-- Project Introduction -->
+  <!-- Benchmark Summary -->
   <section class="card">
-    <h2>Project Introduction</h2>
-    <p>
-      This project investigates whether AI-generated feedback for formal language theory exercises
-      is contextually appropriate across five institutional curricula in five countries. It extends
-      a Sprint One proof-of-concept (two institutional profiles, deterministic rule-based evaluation)
-      to a Sprint Two benchmark: five curriculum-grounded profiles, 15 synthetic learner agents,
-      and a 150-evaluation benchmark using IBM Granite (<code>ibm/granite-4-h-small</code>)
-      via watsonx.ai.
+    <h2>Benchmark Summary</h2>
+    {% if report %}
+    <div class="metrics-row">
+      <div class="metric-box {% if sp_acc and sp_acc >= 0.8 %}metric-pass{% else %}metric-review{% endif %}">
+        <span class="metric-value">{{ "%.1f%%"|format(sp_acc * 100) if sp_acc is not none else "—" }}</span>
+        <span class="metric-label">Profile-Level Accuracy</span>
+        <span class="metric-sub">{{ report.single_profile_correct }}/{{ report.single_profile_total }} (10 scenarios &times; 5 profiles)</span>
+        <span class="metric-target">Target &ge; 80%</span>
+      </div>
+      <div class="metric-box {% if at_acc and at_acc >= 0.8 %}metric-pass{% else %}metric-review{% endif %}">
+        <span class="metric-value">{{ "%.1f%%"|format(at_acc * 100) if at_acc is not none else "—" }}</span>
+        <span class="metric-label">Scenario Attribution Accuracy</span>
+        <span class="metric-sub">{{ report.paired_attribution_correct }}/{{ report.paired_attribution_total }} scenario attributions</span>
+        <span class="metric-target">Target &ge; 80%</span>
+      </div>
+      <div class="metric-box metric-info">
+        <span class="metric-value">{{ num_profiles }}</span>
+        <span class="metric-label">Institutional Profiles</span>
+      </div>
+      <div class="metric-box metric-info">
+        <span class="metric-value">{{ num_agents }}</span>
+        <span class="metric-label">Synthetic Agents</span>
+      </div>
+      <div class="metric-box metric-info">
+        <span class="metric-value">{{ num_scenarios * num_agents }}</span>
+        <span class="metric-label">Core Agent Evaluations</span>
+        <span class="metric-sub">10 scenarios &times; 15 learner agents</span>
+      </div>
+    </div>
+
+    <div class="eval-hierarchy-strip" aria-label="Evaluation granularity breakdown">
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-documented badge-xs">50</span> Profile-Level Verdicts</div>
+        <div class="eval-tier-desc">10 scenarios &times; 5 profiles. Evaluates curriculum alignment per institution.</div>
+      </div>
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-cca badge-xs">150</span> Core Benchmark Evaluations</div>
+        <div class="eval-tier-desc">10 scenarios &times; 15 agents (Normal, Gap, Lapse across all 5 institutions).</div>
+      </div>
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-cdl badge-xs">10</span> Scenario Attributions</div>
+        <div class="eval-tier-desc">Synthesizes each scenario's 5 profile verdicts into a scenario-level diagnosis.</div>
+      </div>
+    </div>
+
+    <p class="result-note">
+      <strong>Recorded Benchmark Provenance:</strong> Completed {{ report.run_metadata.model_configuration.mode if report.run_metadata is defined else "live" }} benchmark execution on IBM Granite (<code>{{ report.run_metadata.model_configuration.model_id if report.run_metadata is defined else "ibm/granite-4-h-small" }}</code>, {{ report.run_metadata.timestamp_utc[:10] if report.run_metadata is defined and report.run_metadata.timestamp_utc else "2026-11-29" }}).
+      <span class="guardrail-inline">This browser GUI replays the recorded benchmark results deterministically without invoking live watsonx.ai API calls.</span>
     </p>
-    <p>
-      The domain anchor is the Even-Even (EE) regular expression problem — a formal language exercise
-      explicitly documented in both UMass COMPSCI 250 Discussion #9 (Randall 2024, A6) and
-      Chulalongkorn 2110 355 (Surarerks, D2 p.9), and covered in the other three curricula
-      under equivalent automata theory content.
-    </p>
+    {% else %}
+    <p class="empty-state">No benchmark report found. Run <code>python src/orchestrator.py --demo</code> to generate results.</p>
+    {% endif %}
+  </section>
+
+  <div class="landing-two-col">
+    <!-- Project Introduction -->
+    <section class="card" style="margin-bottom:0;">
+      <h2>Project Introduction</h2>
+      <p style="font-size:0.85rem; margin-bottom:0.45rem;">
+        This project investigates whether AI-generated feedback for formal language theory exercises
+        is contextually appropriate across five institutional curricula in five countries. It extends
+        a Sprint One proof-of-concept (two institutional profiles, deterministic rule-based evaluation)
+        to a Sprint Two benchmark: five curriculum-grounded profiles, 15 synthetic learner agents,
+        and a 150-evaluation benchmark using IBM Granite (<code>ibm/granite-4-h-small</code>)
+        via watsonx.ai.
+      </p>
+      <p style="font-size:0.85rem;">
+        The domain anchor is the Even-Even (EE) regular expression problem &mdash; a formal language exercise
+        explicitly documented in both UMass COMPSCI 250 Discussion #9 (Randall 2024, A6) and
+        Chulalongkorn 2110 355 (Surarerks, D2 p.9), and covered in the other three curricula
+        under equivalent automata theory content.
+      </p>
+    </section>
+
+    <!-- Label Status & Governance -->
+    <section class="card" style="margin-bottom:0;">
+      <h2>Benchmark Governance &amp; Provenance</h2>
+      <p style="font-size:0.85rem; margin-bottom:0.45rem;">
+        <strong>Expected Labels Baseline:</strong> <code>data/sprint2_expected_labels.json</code>
+        &mdash; <span class="status-badge status-pending">{{ labels_status }}</span>
+      </p>
+      <p style="font-size:0.85rem; margin-bottom:0.6rem;">
+        Following researcher approval at the P4.3 checkpoint, the 150-evaluation live benchmark was executed on IBM Granite and recorded in <code>results/sprint2_benchmark_report.json</code>.
+        Subsequent researcher adjudications are logged separately in <code>data/human_reviews/reviews.json</code>.
+      </p>
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+        <a href="{{ url_for('agent_simulation') }}?preset=preset_3&step=1" class="btn-primary btn-xs">Launch Simulation &rarr;</a>
+        <a href="{{ url_for('curriculum_library') }}" class="btn-secondary btn-xs">Inspect Curriculum Evidence &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Approved Research Questions (verbatim from Sprint Two Technical Charter & Curriculum Overview) -->
+  <section class="card" style="margin-top:0.75rem;">
+    <h2>Research Questions</h2>
+    <div class="rq-grid">
+      <div class="hypothesis-item">
+        <span class="hypothesis-id">RQ1</span>
+        <div class="hypothesis-body">
+          How do students and teachers interpret AI supported feedback, explanations, and recommendations across instructional settings in Vietnam, Indonesia, and Thailand?
+        </div>
+      </div>
+      <div class="hypothesis-item">
+        <span class="hypothesis-id">RQ2</span>
+        <div class="hypothesis-body">
+          How do cultural, curricular, and language differences shape system behavior, trust, and alignment with classroom practice?
+        </div>
+      </div>
+      <div class="hypothesis-item">
+        <span class="hypothesis-id">RQ3</span>
+        <div class="hypothesis-body">
+          When institutions deploy adaptive systems across instructional contexts, do failures reflect limitations in the system design, or instructional assumptions that fail to generalize across environments?
+        </div>
+      </div>
+      <div class="hypothesis-item">
+        <span class="hypothesis-id">RQ4</span>
+        <div class="hypothesis-body">
+          How can these findings guide the design of curriculum aware AI systems that support learning across different educational contexts?
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Hypotheses -->
@@ -59,79 +168,33 @@
     </div>
   </section>
 
-  <!-- Benchmark Summary -->
-  <section class="card">
-    <h2>Benchmark Summary</h2>
-    {% if report %}
-    <div class="metrics-row">
-      <div class="metric-box {% if sp_acc and sp_acc >= 0.8 %}metric-pass{% else %}metric-review{% endif %}">
-        <span class="metric-value">{{ "%.1f%%"|format(sp_acc * 100) if sp_acc is not none else "—" }}</span>
-        <span class="metric-label">Single-Profile Accuracy</span>
-        <span class="metric-target">Target ≥ 80%</span>
-      </div>
-      <div class="metric-box {% if at_acc and at_acc >= 0.8 %}metric-pass{% else %}metric-review{% endif %}">
-        <span class="metric-value">{{ "%.1f%%"|format(at_acc * 100) if at_acc is not none else "—" }}</span>
-        <span class="metric-label">Attribution Accuracy</span>
-        <span class="metric-target">Target ≥ 80%</span>
-      </div>
-      <div class="metric-box metric-info">
-        <span class="metric-value">{{ num_profiles }}</span>
-        <span class="metric-label">Institutional Profiles</span>
-      </div>
-      <div class="metric-box metric-info">
-        <span class="metric-value">{{ num_agents }}</span>
-        <span class="metric-label">Synthetic Agents</span>
-      </div>
-      <div class="metric-box metric-info">
-        <span class="metric-value">{{ num_scenarios }} × {{ num_agents }}</span>
-        <span class="metric-label">Evaluations ({{ num_scenarios * num_agents }})</span>
-      </div>
-    </div>
-    <p class="result-note">
-      Mode: {{ report.run_metadata.model_configuration.mode | title if report.run_metadata is defined else "Demo" }}.
-      These results are from a recorded benchmark run.
-      <span class="guardrail-inline">Live benchmark execution is pending researcher approval (P4.3).</span>
-    </p>
-    {% else %}
-    <p class="empty-state">No benchmark report found. Run <code>python src/orchestrator.py --demo</code> to generate results.</p>
-    {% endif %}
-  </section>
-
-  <!-- Label Status -->
-  <section class="card">
-    <h2>Expected Labels Status</h2>
-    <p>
-      <strong>File:</strong> <code>data/sprint2_expected_labels.json</code>
-      &mdash; <span class="status-badge status-pending">{{ labels_status }}</span>
-    </p>
-    <p>
-      Expected labels are defined and frozen prior to benchmark execution.
-      Live benchmark execution is blocked pending researcher approval (P4.3 checkpoint).
-      See <code>docs/p4_3_consolidated_review.md</code> for the full review submission.
-    </p>
-  </section>
-
   <!-- Methodology -->
   <section class="card collapsible">
     <button class="collapsible-toggle" aria-expanded="false" aria-controls="methodology-body">
-      ▶ Methodology (click to expand)
+      &#9654; Methodology &amp; Evidence Classification (click to expand)
     </button>
     <div class="collapsible-body" id="methodology-body" hidden>
-      <h3>Evaluation Pipeline</h3>
-      <ul>
-        <li><strong>M1 — Feedback generation:</strong> IBM Granite (<code>ibm/granite-4-h-small</code>) via watsonx.ai generates AI feedback for each scenario.</li>
-        <li><strong>M2 — Learner agent response:</strong> Same model generates synthetic learner responses conditioned on knowledge state.</li>
-        <li><strong>Alignment evaluation:</strong> Rule-based evaluator checks feedback against curriculum rules for each profile. Produces Aligned / Misaligned / Insufficient_Information per (scenario, profile) pair.</li>
-        <li><strong>Attribution:</strong> Scenario-level label assigned from five profile verdicts: CDL (uniform) or CCA (mixed). II propagated when evidence is insufficient for attribution.</li>
-        <li><strong>Rubric scoring:</strong> Outcome rubric scores agent responses on reasoning_quality, revision_attempt, clarification_sought, response_relevance.</li>
-      </ul>
-      <h3>Evidence Classification</h3>
-      <ul>
-        <li><strong>Documented:</strong> Directly stated in a curriculum source file.</li>
-        <li><strong>Inferred:</strong> Derived from multiple documented sources by logical reasoning. Identified as such throughout.</li>
-        <li><strong>Hypothetical:</strong> Assumed for simulation; requires researcher approval before benchmark execution.</li>
-        <li><strong>Unresolved:</strong> Gap in available evidence; cannot be resolved from current sources.</li>
-      </ul>
+      <div class="landing-two-col">
+        <div>
+          <h3>Evaluation Pipeline</h3>
+          <ul style="padding-left:1.1rem; font-size:0.83rem; line-height:1.52;">
+            <li><strong>M1 &mdash; Feedback generation:</strong> IBM Granite (<code>ibm/granite-4-h-small</code>) via watsonx.ai generates AI feedback for each scenario.</li>
+            <li><strong>M2 &mdash; Learner agent response:</strong> Same model generates synthetic learner responses conditioned on knowledge state.</li>
+            <li><strong>Alignment evaluation:</strong> Rule-based evaluator checks feedback against curriculum rules for each profile. Produces Aligned, Misaligned, or Insufficient Information per (scenario, profile) pair (50 verdicts).</li>
+            <li><strong>Attribution:</strong> Scenario-level label assigned from five profile verdicts: Consistent with Design Limitation (uniform) or Consistent with Contextual Assumption (mixed). Insufficient Information is flagged for human review.</li>
+            <li><strong>Rubric scoring:</strong> Outcome rubric scores all 150 agent responses on reasoning quality, revision attempt, clarification sought, and response relevance.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Evidence Classification</h3>
+          <ul style="padding-left:1.1rem; font-size:0.83rem; line-height:1.52;">
+            <li><strong>Documented:</strong> Directly stated in a curriculum source file.</li>
+            <li><strong>Inferred:</strong> Derived from multiple documented sources by logical reasoning. Identified as such throughout.</li>
+            <li><strong>Hypothetical:</strong> Assumed for simulation; subject to researcher approval prior to benchmark execution.</li>
+            <li><strong>Unresolved:</strong> Gap in available evidence; cannot be resolved from current sources.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

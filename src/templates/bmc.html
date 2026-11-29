@@ -3,17 +3,18 @@
 {% block title %}Business Model Canvas — IBM SkillsBuild{% endblock %}
 
 {% block content %}
-<div class="tab-page">
+<div class="tab-page bmc-page">
   <div class="page-header">
-    <h1>Business Model Canvas</h1>
-    <p class="page-subtitle">IBM SkillsBuild AI Experiential Learning Lab — Sprint Two POC</p>
+    <div class="page-header-text">
+      <h1>Business Model Canvas</h1>
+      <span class="page-subtitle">IBM SkillsBuild AI Experiential Learning Lab &mdash; Sprint Two POC</span>
+    </div>
     <div class="page-actions">
-      <button class="btn-secondary" onclick="togglePresentation()">⛶ Presentation View</button>
+      <a href="{{ url_for('visual_frameworks') }}?figure=3" class="btn-secondary btn-xs">Inspect Approved Figure 3 &rarr;</a>
     </div>
   </div>
 
   <div class="bmc-full-wrap">
-    <!-- Top row: Key Partners | Key Activities | Value Proposition | Customer Relationships | Customer Segments -->
     <div class="bmc-full-grid">
 
       <div class="bmc-full-cell bmc-full-kp">
@@ -70,12 +71,12 @@
         </ul>
       </div>
 
-      <!-- Bottom row: Key Resources | Channels | Cost Structure | Revenue Streams -->
+      <!-- Bottom row -->
       <div class="bmc-full-cell bmc-full-kr">
         <div class="bmc-cell-title">&#128274; Key Resources</div>
         <ul class="bmc-cell-list">
           <li>IBM Granite model (<code>ibm/granite-4-h-small</code>)</li>
-          <li>Five curriculum document sets (Exhibits A–E)</li>
+          <li>Five curriculum document sets (Exhibits A&ndash;E)</li>
           <li>Sprint One evaluation engine</li>
           <li>IBM watsonx.ai WML space</li>
           <li>Sprint Two benchmark pipeline</li>
@@ -115,7 +116,7 @@
     </div>
   </div>
 
-  <p class="page-note" style="margin-top:0.75rem;">
+  <p class="page-note" style="margin-top:0.65rem;">
     This Business Model Canvas was developed as part of the IBM SkillsBuild AI Experiential Learning Lab Sprint Two POC.
     It describes the value creation framework for the Agentic AI Curriculum Alignment Evaluator.
   </p>

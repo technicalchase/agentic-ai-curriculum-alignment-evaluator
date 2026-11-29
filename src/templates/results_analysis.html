@@ -5,10 +5,9 @@
 {% block content %}
 <div class="tab-page">
   <div class="page-header">
-    <h1>Results &amp; Analysis</h1>
-    <p class="page-subtitle">Benchmark outcomes, attribution analysis, and human review queue</p>
-    <div class="page-actions">
-      <button class="btn-secondary" onclick="togglePresentation()">⛶ Presentation View</button>
+    <div class="page-header-text">
+      <h1>Results &amp; Analysis</h1>
+      <span class="page-subtitle">Recorded live benchmark outcomes, attribution analysis, and human review log</span>
     </div>
   </div>
 
@@ -21,19 +20,24 @@
       {% set at_acc = report.paired_attribution_accuracy %}
       <div class="metric-box {% if sp_acc and sp_acc >= 0.8 %}metric-pass{% else %}metric-fail{% endif %}">
         <span class="metric-value">{{ "%.1f%%"|format(sp_acc * 100) if sp_acc is not none else "—" }}</span>
-        <span class="metric-label">Single-Profile Accuracy</span>
-        <span class="metric-sub">{{ report.single_profile_correct }}/{{ report.single_profile_total }}</span>
-        <span class="metric-target">Target ≥ 80%</span>
+        <span class="metric-label">Profile-Level Accuracy</span>
+        <span class="metric-sub">{{ report.single_profile_correct }}/{{ report.single_profile_total }} (10 scenarios &times; 5 profiles)</span>
+        <span class="metric-target">Target &ge; 80%</span>
       </div>
       <div class="metric-box {% if at_acc and at_acc >= 0.8 %}metric-pass{% else %}metric-fail{% endif %}">
         <span class="metric-value">{{ "%.1f%%"|format(at_acc * 100) if at_acc is not none else "—" }}</span>
-        <span class="metric-label">Attribution Accuracy</span>
-        <span class="metric-sub">{{ report.paired_attribution_correct }}/{{ report.paired_attribution_total }}</span>
-        <span class="metric-target">Target ≥ 80%</span>
+        <span class="metric-label">Scenario Attribution Accuracy</span>
+        <span class="metric-sub">{{ report.paired_attribution_correct }}/{{ report.paired_attribution_total }} scenario attributions</span>
+        <span class="metric-target">Target &ge; 80%</span>
+      </div>
+      <div class="metric-box metric-info">
+        <span class="metric-value">{{ report.run_metadata.total_evaluations if report.run_metadata is defined else 150 }}</span>
+        <span class="metric-label">Core Agent Evaluations</span>
+        <span class="metric-sub">10 scenarios &times; 15 learner agents</span>
       </div>
       <div class="metric-box {% if report.cross_profile_difference_found %}metric-pass{% else %}metric-review{% endif %}">
         <span class="metric-value">{{ 'Yes' if report.cross_profile_difference_found else 'No' }}</span>
-        <span class="metric-label">Cross-Context Difference Found</span>
+        <span class="metric-label">Cross-Context Difference</span>
       </div>
       <div class="metric-box {% if report.all_citations_valid %}metric-pass{% else %}metric-fail{% endif %}">
         <span class="metric-value">{{ 'Yes' if report.all_citations_valid else 'No' }}</span>
@@ -42,91 +46,135 @@
       {% if human_review_pending > 0 %}
       <div class="metric-box metric-review">
         <span class="metric-value">{{ human_review_pending }}</span>
-        <span class="metric-label">Human Reviews Pending</span>
+        <span class="metric-label">Required Reviews Pending</span>
       </div>
       {% endif %}
     </div>
+
+    <!-- Explicit Evaluation Hierarchy Clarification -->
+    <div class="eval-hierarchy-strip" aria-label="Evaluation granularity breakdown">
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-documented badge-xs">50</span> Profile-Level Verdicts</div>
+        <div class="eval-tier-desc">10 scenarios &times; 5 institutional profiles. Determines whether the AI feedback aligns with each institution's documented curriculum rules.</div>
+      </div>
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-cca badge-xs">150</span> Core Benchmark Evaluations</div>
+        <div class="eval-tier-desc">10 scenarios &times; 15 synthetic learner agents (3 conditions &times; 5 profiles). Each profile's alignment verdict applies across its Normal, Gap, and Lapse agents.</div>
+      </div>
+      <div class="eval-tier">
+        <div class="eval-tier-head"><span class="badge badge-cdl badge-xs">10</span> Scenario-Level Attributions</div>
+        <div class="eval-tier-desc">Synthesizes each scenario's 5 profile verdicts into a diagnostic attribution (Contextual Assumption, Design Limitation, or Insufficient Information).</div>
+      </div>
+    </div>
+
+    {% if attribution_counts %}
+    <!-- Vector Attribution Distribution Bar -->
+    <div style="margin-top:0.55rem; padding-top:0.5rem; border-top:1px solid var(--border-light);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.3rem;">
+        <span style="font-size:0.77rem; font-weight:700; color:var(--text-secondary);">Scenario Attribution Distribution ({{ scenario_summary | length }} Scenarios)</span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          {% for label, count in attribution_counts.items() %}
+          <span class="badge {{ alignment_badges.get(label, '') }} badge-xs">{{ label | readable_label(true) }}: {{ count }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <svg width="100%" height="12" role="img" aria-label="Attribution distribution bar" style="border-radius:4px; overflow:hidden; display:block;">
+        {% set total_s = scenario_summary | length %}
+        {% set ns = namespace(offset=0) %}
+        {% set color_map = {
+          'Consistent_With_Contextual_Assumption': '#7c3aed',
+          'Consistent_With_Design_Limitation': '#2563eb',
+          'Insufficient_Information': '#d97706',
+          'Aligned': '#059669',
+          'Misaligned': '#dc2626'
+        } %}
+        {% for label, count in attribution_counts.items() %}
+          {% set pct = (count / total_s * 100) if total_s > 0 else 0 %}
+          <rect x="{{ ns.offset }}%" y="0" width="{{ pct }}%" height="12" fill="{{ color_map.get(label, '#64748b') }}"></rect>
+          {% set ns.offset = ns.offset + pct %}
+        {% endfor %}
+      </svg>
+    </div>
+    {% endif %}
+
     <p class="result-note">
-      <strong>Negative Controls:</strong> {{ report.negative_control_summary }}<br>
-      <span class="guardrail-inline">Mode: Demo Replay. Live benchmark execution is pending researcher approval (P4.3).</span>
+      <strong>Negative Controls:</strong> {{ report.negative_control_summary | humanize_rationale }} &middot;
+      <span class="guardrail-inline">Recorded Live Benchmark ({{ report.run_metadata.model_configuration.model_id if report.run_metadata is defined else 'ibm/granite-4-h-small' }}, {{ report.run_metadata.timestamp_utc[:10] if report.run_metadata is defined and report.run_metadata.timestamp_utc else '2026-11-29' }}) &mdash; replayed deterministically in Demo Replay mode without making live API calls.</span>
     </p>
   </section>
 
   <!-- Per-scenario attribution table -->
   <section class="card">
-    <h2>Scenario Attribution Results</h2>
-    <table class="results-table">
-      <thead>
-        <tr>
-          <th>Scenario</th>
-          <th>Description</th>
-          <th>Expected</th>
-          <th>Actual</th>
-          <th>Match</th>
-          <th>Rationale</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for s in scenario_summary %}
-        <tr class="{% if s.match %}row-match{% else %}row-mismatch{% endif %}">
-          <td>
-            <a href="{{ url_for('agent_simulation') }}?preset=preset_3&scenario={{ s.scenario_id }}&step=3">
-              <code>{{ s.scenario_id }}</code>
-            </a>
-            {% if s.is_nc %}<span class="badge badge-nc badge-xs">NC</span>{% endif %}
-          </td>
-          <td class="desc-cell">{{ s.description }}</td>
-          <td>
-            <span class="badge {{ alignment_badges.get(s.expected_attr, '') }} badge-sm">
-              {{ s.expected_attr | replace('Consistent_With_', '') }}
-            </span>
-          </td>
-          <td>
-            <span class="badge {{ alignment_badges.get(s.actual_attr, '') }} badge-sm">
-              {{ s.actual_attr | replace('Consistent_With_', '') }}
-            </span>
-          </td>
-          <td class="match-cell">
-            {% if s.match %}
-            <span class="match-yes" title="Match">✓</span>
-            {% else %}
-            <span class="match-no" title="Mismatch">✗</span>
-            {% endif %}
-          </td>
-          <td class="rationale-cell">
-            <details>
-              <summary>Show</summary>
-              <p>{{ s.rationale }}</p>
-            </details>
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </section>
-
-  <!-- Attribution distribution -->
-  <section class="card collapsible">
-    <button class="collapsible-toggle" aria-expanded="false" aria-controls="attr-dist">
-      ▶ Attribution Distribution
-    </button>
-    <div class="collapsible-body" id="attr-dist" hidden>
-      {% set counts = {} %}
-      {% for s in scenario_summary %}
-        {% if s.actual_attr in counts %}
-          {% set _ = counts.update({s.actual_attr: counts[s.actual_attr] + 1}) %}
-        {% else %}
-          {% set _ = counts.update({s.actual_attr: 1}) %}
-        {% endif %}
-      {% endfor %}
-      <div class="attr-dist-grid">
-        {% for label, count in counts.items() %}
-        <div class="attr-dist-item">
-          <span class="badge {{ alignment_badges.get(label, '') }}">{{ label | replace('Consistent_With_', '') }}</span>
-          <span class="attr-count">{{ count }} scenario{{ 's' if count != 1 else '' }}</span>
-        </div>
-        {% endfor %}
+    <div class="scenario-toolbar">
+      <h2 style="margin:0;">Scenario Attribution Results</h2>
+      <div class="filter-pills" role="group" aria-label="Filter results">
+        <button type="button" class="filter-pill active" onclick="filterResults('all', this)">All ({{ scenario_summary | length }})</button>
+        <button type="button" class="filter-pill" onclick="filterResults('cca', this)">Contextual Assumption</button>
+        <button type="button" class="filter-pill" onclick="filterResults('cdl', this)">Design Limitation</button>
+        <button type="button" class="filter-pill" onclick="filterResults('nc', this)">Negative Controls</button>
       </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="results-table" id="resultsTable">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Description</th>
+            <th>5-Context Pattern</th>
+            <th>Expected</th>
+            <th>Actual</th>
+            <th>Match</th>
+            <th>Comparative Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in scenario_summary %}
+          <tr class="{% if s.match %}row-match{% else %}row-mismatch{% endif %}"
+              data-attr="{{ s.actual_attr }}"
+              data-nc="{{ '1' if s.is_nc else '0' }}">
+            <td style="white-space:nowrap;">
+              <a href="{{ url_for('agent_simulation') }}?preset=preset_3&scenario={{ s.scenario_id }}&step=3" style="font-weight:700; text-decoration:none;">
+                <code>{{ s.scenario_id }}</code>
+              </a>
+              {% if s.is_nc %}<span class="badge badge-nc badge-xs">NC</span>{% endif %}
+            </td>
+            <td class="desc-cell">{{ s.description }}</td>
+            <td style="white-space:nowrap;">
+              {% for pid in ['umass_cs250_sprint2', 'japan_mcs_t214', 'vietnam_hcmus', 'thailand_chula', 'indonesia_uwh'] %}
+                {% set lbl = s.expected_labels.get(pid, {}).get('alignment', '') %}
+                {% set meta = profile_meta.get(pid, {}) %}
+                {% set code = meta.get('code', pid[:2]) %}
+                <span class="badge {{ alignment_badges.get(lbl, '') }} badge-xs" title="{{ code }}: {{ lbl | readable_label }}">{% if meta.get('flag') %}<img src="{{ url_for('static', filename=meta.flag) }}" alt="" class="flag-icon flag-icon-xs">{% endif %}{{ code }}</span>
+              {% endfor %}
+            </td>
+            <td>
+              <span class="badge {{ alignment_badges.get(s.expected_attr, '') }} badge-sm" data-raw-attribution="{{ s.expected_attr }}">
+                {{ s.expected_attr | readable_label(true) }}
+              </span>
+            </td>
+            <td>
+              <span class="badge {{ alignment_badges.get(s.actual_attr, '') }} badge-sm" data-raw-attribution="{{ s.actual_attr }}">
+                {{ s.actual_attr | readable_label(true) }}
+              </span>
+            </td>
+            <td class="match-cell">
+              {% if s.match %}
+              <span class="match-yes" title="Match">&#10003;</span>
+              {% else %}
+              <span class="match-no" title="Mismatch">&#10007;</span>
+              {% endif %}
+            </td>
+            <td class="rationale-cell">
+              <details>
+                <summary style="cursor:pointer; font-weight:600; color:var(--ibm-blue-mid);">Inspect</summary>
+                <p style="margin-top:0.25rem;">{{ s.rationale | humanize_rationale }}</p>
+              </details>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -134,28 +182,29 @@
   {% if reviews %}
   <section class="card collapsible">
     <button class="collapsible-toggle" aria-expanded="false" aria-controls="review-log">
-      ▶ Human Review Log ({{ reviews | length }} review{{ 's' if reviews | length != 1 else '' }})
+      &#9654; Researcher Adjudication &amp; Human Review Log ({{ reviews | length }} record{{ 's' if reviews | length != 1 else '' }})
     </button>
     <div class="collapsible-body" id="review-log" hidden>
-      <table class="results-table">
-        <thead>
-          <tr><th>Review ID</th><th>Scenario</th><th>Reviewer</th><th>Decision</th><th>Notes</th><th>Timestamp</th></tr>
-        </thead>
-        <tbody>
-          {% for rv in reviews %}
-          <tr>
-            <td><code>{{ rv.review_id[:8] }}…</code></td>
-            <td><code>{{ rv.scenario_id }}</code></td>
-            <td>{{ rv.reviewer }}</td>
-            <td><strong>{{ rv.decision }}</strong></td>
-            <td>{{ rv.notes or '—' }}</td>
-            <td>{{ rv.timestamp }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      <p class="review-note">Human reviews are saved to <code>data/human_reviews/reviews.json</code>.
-         They do not modify any benchmark data files.</p>
+      <div class="table-responsive">
+        <table class="results-table">
+          <thead>
+            <tr><th>Review ID</th><th>Scenario</th><th>Reviewer</th><th>Decision</th><th>Notes</th><th>Timestamp</th></tr>
+          </thead>
+          <tbody>
+            {% for rv in reviews %}
+            <tr>
+              <td><code>{{ rv.review_id[:8] }}&hellip;</code></td>
+              <td><code>{{ rv.scenario_id }}</code></td>
+              <td>{{ rv.reviewer }}</td>
+              <td><strong>{{ rv.decision }}</strong></td>
+              <td>{{ rv.notes or '—' }}</td>
+              <td>{{ rv.timestamp }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="review-note">Adjudication records are stored separately in <code>data/human_reviews/reviews.json</code> and never alter the recorded benchmark report or displayed accuracy metrics.</p>
     </div>
   </section>
   {% endif %}
@@ -167,4 +216,28 @@
   {% endif %}
 
 </div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+function filterResults(mode, btn) {
+  document.querySelectorAll('.scenario-toolbar .filter-pill').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#resultsTable tbody tr').forEach(function(row) {
+    var attr = row.getAttribute('data-attr') || '';
+    var isNc = row.getAttribute('data-nc') === '1';
+    if (mode === 'all') {
+      row.hidden = false;
+    } else if (mode === 'cca') {
+      row.hidden = attr !== 'Consistent_With_Contextual_Assumption';
+    } else if (mode === 'cdl') {
+      row.hidden = attr !== 'Consistent_With_Design_Limitation';
+    } else if (mode === 'nc') {
+      row.hidden = !isNc;
+    }
+  });
+}
+</script>
 {% endblock %}
