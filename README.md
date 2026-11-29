@@ -123,7 +123,7 @@ For a detailed account of how the checkpoint's research problem, proposed soluti
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - `pydantic`, `pytest`, `flask`, and `ibm-watsonx-ai`
 
 ```bash
