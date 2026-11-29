@@ -1,0 +1,14 @@
+# docs/visuals/
+#
+# Place finalized research visuals here (Figures 1–7).
+# Required filenames:
+#   figure_01_overall_framework.png
+#   figure_02_sprint1_framework.png
+#   figure_03_business_model_canvas.png
+#   figure_04_dissertation_alignment.png
+#   figure_05_learner_agent_classification.png
+#   figure_06_experimental_design.png
+#   figure_07_gui_workflow.png
+#
+# PNG or SVG, minimum 1200px wide recommended.
+# These files are served directly by the GUI (Tab 2 — Visual Frameworks).

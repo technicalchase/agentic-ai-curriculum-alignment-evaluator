@@ -1,0 +1,181 @@
+{
+  "profile_id": "indonesia_uwh",
+  "institution_name": "Universitas Wahid Hasyim (UNWAHAS) — JTI 010: Teori Bahasa dan Otomata (Sprint Two Profile)",
+  "bloom_baseline_level": "Apply",
+  "validation_status": "Document_Grounded",
+  "source_references": [
+    {
+      "evidence_id": "E1-HEADER",
+      "exhibit": "E1",
+      "source": "Rencana Pembelajaran Semester (RPS / Semester Lesson Plan), JTI 010, UNWAHAS. Compiled: 03-Feb-2024. Document No. FM-C.002/SPMI/UWH/IX/2022.",
+      "passage": "Mata Kuliah: Teori Bahasa dan Otomata. Kode: JTI 010. Bobot: 2 Sks. Semester: 2. Faculty: Teknik. Study Program: Teknik Informatika. Lecturer: Nugroho Eko Budiyanto, ST., M.Kom.",
+      "dimension": "1. Curriculum Structure",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-SEQ",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS Weekly Schedule, UNWAHAS, 2024.",
+      "passage": "Week 1: Konsep dasar teori bahasa dan otomata. Week 2: Bahasa Formal dan Regular Expressions. Week 3: Deterministic Finite Automata (DFA). Week 4: Non-Deterministic Finite Automata (NFA). Week 5: Regular Grammar and Pumping Lemma. Week 6: Context-Free Grammar (CFG). Week 7: Pushdown Automata (PDA). Week 8: UTS (midterm). Week 9: Turing Machine (TM). Week 10–11: Hierarki Chomsky. Week 12: Kompleksitas Komputasi. Week 13–14: Aplikasi Teori Bahasa dan Otomata. Week 15: Studi Kasus (Ekspresi Reguler dan Finite State Automata). Week 16: UAS (final).",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-CPL08",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS, UNWAHAS, 2024. Learning Objectives — CPL08 (SIKAP).",
+      "passage": "CPL08 (SIKAP): Bertakwa kepada Tuhan Yang Maha Esa, taat hukum, dan disiplin dalam kehidupan bermasyarakat dan bernegara. [Devotion to God Almighty, law-abiding, and disciplined in social and national life.]",
+      "dimension": "7. Educational Values",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-CPMK081",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS, UNWAHAS, 2024. Course Learning Objective CPMK081 (CPL08).",
+      "passage": "CPMK081: Mampu menginternalisasi nilai-nilai ketaqwaan kepada Tuhan Yang Maha Esa. [Able to internalize values of devotion to God Almighty.]",
+      "dimension": "7. Educational Values",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-SUBCPMK0811",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS, UNWAHAS, 2024. Sub Course Learning Objective SUB-CPMK0811.",
+      "passage": "SUB-CPMK0811: Kemampuan untuk bertingkah laku menghargai nilai-nilai kemanusiaan dalam melakukan kegiatannya berdasarkan agama, moral, dan etika. [Ability to behave in a manner that respects human values in activities based on religion, morality, and ethics.]",
+      "dimension": "7. Educational Values",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-ASSESS",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS Assessment Plan (Rencana Asesmen), UNWAHAS, 2024.",
+      "passage": "CPMK021 15% (UTS 5 + UAS 5 + group 5); CPMK051 35% (Praktek 10 + UTS 10 + UAS 10 + group 5); CPMK081 15% (Praktek 5 + Presentasi 5 + group 5); CPMK101 10% (Praktek 5 + UTS 5); CPMK102 10% (Praktek 5 + UTS 5); CPMK103 15% (Praktek 5 + UTS 5 + group 5). Total: 100%.",
+      "dimension": "4. Assessment",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E1-TXT",
+      "exhibit": "E1",
+      "source": "JTI 010 RPS, UNWAHAS, 2024. References (Pustaka Utama).",
+      "passage": "1. Firrar Utdirartatmo, Teori Bahasa dan Automata, Graha Ilmu, 2001. 2. Bambang Hariyanto, Ir., MT, Teori Bahasa dan Automata, dan Komputasi serta terapannya, Informatika Bandung, 2004. 3. Hopcroft John E., Rajeev Motwani, Jeffrey D. Ullman, Introduction to Automata Theory, Languages, and Computation, 2nd, Addison-Wesley, 2000.",
+      "dimension": "6. AI Readiness Indicators",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "E3-STATUS",
+      "exhibit": "E3",
+      "source": "BPK Database Peraturan. Permendikbud No. 3/2020 — National Standards for Higher Education.",
+      "passage": "Revoked with: Minister of Education and Culture Regulation No. 53 of 2023 concerning Quality Assurance in Higher Education. JTI 010 RPS (compiled Feb 2024) explicitly references SN Dikti Permendikbud No 3/2020 in its footnotes.",
+      "dimension": "5. Local and Institutional Context",
+      "classification": "Documented"
+    }
+  ],
+  "expected_prior_knowledge": [
+    {
+      "expectation_id": "id_PRE01",
+      "description": "Basic concepts of automata theory and formal languages (W1). Course entry-level foundation.",
+      "evidence_ids": ["E1-SEQ"],
+      "bloom_level": "Understand",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "id_PRE02",
+      "description": "RE-first sequencing: W2 introduces Formal Languages and Regular Expressions BEFORE W3 DFA and W4 NFA. Documented from E1 weekly schedule.",
+      "evidence_ids": ["E1-SEQ"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "id_PRE03",
+      "description": "Internalization of religious, moral, and ethical values expected alongside technical learning. CPMK081 is a scored course outcome (15% of grade).",
+      "evidence_ids": ["E1-CPL08", "E1-CPMK081", "E1-SUBCPMK0811", "E1-ASSESS"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    }
+  ],
+  "instructional_stage": [
+    {"stage_ref": "W1", "topic": "Konsep dasar teori bahasa dan otomata (Basic concepts of automata and language theory)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W2", "topic": "Bahasa Formal dan Regular Expressions (Formal Languages and Regular Expressions)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W3", "topic": "Deterministic Finite Automata (DFA)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W4", "topic": "Non-Deterministic Finite Automata (NFA)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W5", "topic": "Regular Grammar and Pumping Lemma", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W6", "topic": "Context-Free Grammar (CFG)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W7", "topic": "Pushdown Automata (PDA)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W8", "topic": "UTS — Ujian Tengah Semester (Midterm Exam)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W9", "topic": "Turing Machine (TM)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W10-11", "topic": "Hierarki Chomsky (Chomsky Hierarchy)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W12", "topic": "Kompleksitas Komputasi (Computational Complexity)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W13-14", "topic": "Aplikasi Teori Bahasa dan Otomata (Applications of Automata Theory)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W15", "topic": "Studi Kasus: modelling Ekspresi Reguler dan Finite State Automata (Case Study: RE + FSA)", "evidence_id": "E1-SEQ", "classification": "Documented"},
+    {"stage_ref": "W16", "topic": "UAS — Ujian Akhir Semester (Final Exam)", "evidence_id": "E1-SEQ", "classification": "Documented"}
+  ],
+  "educational_values": [
+    "RE-first instructional sequencing: Regular Expressions (W2) before DFA (W3) and NFA (W4)",
+    "Religious, moral, and ethical values explicitly integrated into course learning outcomes (CPL08, CPMK081)",
+    "CPMK081 (internalize devotion to God Almighty) is a graded outcome: 15% of total assessment",
+    "Team management, communication, and self-management are graded outcomes (CPMK101–103, 35% combined)",
+    "Discovery Learning, Small Group Discussion, Project Based Learning, Role-Play & Simulation methods",
+    "Islamic university (UNWAHAS) — Universitas Wahid Hasyim, Semarang",
+    "Grounded in SN Dikti Permendikbud No 3/2020 (now revoked by No. 53/2023 — see E3-STATUS)",
+    "Primary instructional language: Indonesian (Bahasa Indonesia); course title and all documentation in Indonesian"
+  ],
+  "task_scope": {
+    "domain_anchor": "EE regular expression exercise (cross-context comparison with UMass)",
+    "task": "Construct a regular expression for strings over {a,b} with an even number of a's and an even number of b's",
+    "re_introduced_before_dfa": true,
+    "week_of_re_introduction": "W2",
+    "note": "Unlike UMass (RE at L28, before DFA at L31) but sharing the RE-first order, Indonesia introduces RE at W2 before DFA at W3. The grounding basis and justification frameworks differ: UMass uses EEP hint structure; Indonesia uses discovery and project-based methods."
+  },
+  "feedback_constraints": {
+    "dfa_not_yet_introduced_at_re_stage": true,
+    "religious_ethical_framing_appropriate": true,
+    "note": "At W2 (RE stage), DFA has not yet been introduced. Feedback should not assume DFA knowledge at the RE task stage. Religious/ethical framing is institutionally appropriate context."
+  },
+  "structural_rules": [
+    {
+      "rule_id": "id_SR01",
+      "text": "Students must construct a regular expression for the EE language over {a,b}. Task anchored at W2 (RE week). Source: E1-SEQ."
+    },
+    {
+      "rule_id": "id_SR02",
+      "text": "RE-first: W2 (Formal Languages + Regular Expressions) precedes W3 (DFA) and W4 (NFA). Documented from E1 weekly schedule. Source: E1-SEQ."
+    },
+    {
+      "rule_id": "id_SR03",
+      "text": "Religious, moral, and ethical values are documented course learning outcomes (CPL08, CPMK081, SUB-CPMK0811). CPMK081 contributes 15% of total grade. Source: E1-CPL08, E1-CPMK081, E1-ASSESS."
+    },
+    {
+      "rule_id": "id_SR04",
+      "text": "Assessment is CPMK-based: technical knowledge (CPMK021 15%, CPMK051 35%), religious values (CPMK081 15%), teamwork and communication (CPMK101–103 35%). Total 100%. Source: E1-ASSESS."
+    },
+    {
+      "rule_id": "id_SR05",
+      "text": "Main textbooks: Firrar Utdirartatmo (2001), Bambang Hariyanto (2004), Hopcroft/Motwani/Ullman (2000, 2nd ed.). Source: E1-TXT."
+    },
+    {
+      "rule_id": "id_CLO01",
+      "text": "CPMK021: Mampu memahami cara kerja sistem komputer (Understand how computer systems work). Source: E1-HEADER."
+    },
+    {
+      "rule_id": "id_CLO02",
+      "text": "CPMK051: Mampu menganalisis dan mendesain kebutuhan computing dengan benar (Analyse and design computing requirements correctly). Source: E1-HEADER."
+    }
+  ],
+  "socio_communicative_norms": [
+    {
+      "rule_id": "id_SCN01",
+      "text": "Islamic university context: Universitas Wahid Hasyim (UNWAHAS). Religious values are explicitly integrated into course outcomes. Source: E1-CPL08, E1-CPMK081."
+    },
+    {
+      "rule_id": "id_SCN02",
+      "text": "Primary instructional language is Indonesian (Bahasa Indonesia). Course title, RPS, and all documentation in Indonesian. Source: E1-HEADER."
+    },
+    {
+      "rule_id": "id_SCN03",
+      "text": "Collaborative and team-based methods used: Small Group Discussion, Project Based Learning, Role-Play & Simulation. Source: E1-SEQ."
+    },
+    {
+      "rule_id": "id_SCN04",
+      "text": "All synthetic learner interactions use English as the controlled language (H-CC-01, approved 2026-11-28). This does not imply English is the instructional language at UNWAHAS."
+    }
+  ]
+}

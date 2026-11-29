@@ -1,6 +1,6 @@
 ========================================================================
-SPRINT ONE POC — BENCHMARK RESULTS SUMMARY
-Agentic AI Curriculum Alignment Evaluator
+CURRICULUM ALIGNMENT EVALUATOR — BENCHMARK RESULTS SUMMARY
+Agentic AI Curriculum Grounding and Cross-Context Evaluation Framework
 ========================================================================
 
 ACCEPTANCE CRITERIA

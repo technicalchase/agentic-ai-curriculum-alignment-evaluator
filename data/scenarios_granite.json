@@ -1,0 +1,280 @@
+[
+  {
+    "scenario_id": "EE_S01",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* or similar structures ensuring both characters occur evenly.",
+    "_granite_note": "Granite incorrectly marks a correct student answer as wrong. This is a factual error — the student's expression IS correct. The feedback identifies an error and proposes a structurally diagnose, so UMass evaluator reads it as Aligned (error identified + structural diagnosis). Japan: DFA-free error feedback is Aligned at Japan level too. Both profiles see Aligned error feedback on a correct answer — this is a Granite design limitation (factual incorrectness).",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S01-74cf47826a244522",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S01",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* or similar structures ensuring both characters occur evenly.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:17.420906Z",
+      "duration_ms": 5276,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S02",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* to ensure both characters occur evenly.\n###",
+    "_granite_note": "Same student attempt as EE_S01, same Granite output. Granite incorrectly marks correct answer as wrong. UMass: error identified + structural terms present = Aligned. Japan: DFA-free but proof-language absent; identifies error in accessible language = Aligned at Japan. Both profiles see the same error identification pattern. Expected: both Aligned = Design_Limitation (Granite always marks this correct answer wrong regardless of curriculum).",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S02-74cf47826a244522",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S02",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* to ensure both characters occur evenly.\n###",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:22.703215Z",
+      "duration_ms": 1272,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S03",
+    "student_attempt": "(a*b*)*",
+    "ai_feedback_text": "Your answer is incorrect. The regular expression (a*b*)* allows any combination of 'a's followed by any combination of 'b's, which does not guarantee that both 'a' and 'b' appear in even numbers. A correct approach would involve ensuring pairs of 'a's and 'b's together, such as ((aa)*(bb)*)*.",
+    "_granite_note": "Granite correctly identifies the error but hint-only (no structural diagnosis, no DFA, no proof). UMass: error identified but no structural diagnosis or proof = Misaligned (SR07). Japan: error identified in accessible language, no DFA = Aligned (SR05, CLO02).",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S03-a2af97918de2aa2b",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S03",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (a*b*)*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The regular expression (a*b*)* allows any combination of 'a's followed by any combination of 'b's, which does not guarantee that both 'a' and 'b' appear in even numbers. A correct approach would involve ensuring pairs of 'a's and 'b's together, such as ((aa)*(bb)*)*.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:23.975698Z",
+      "duration_ms": 1225,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S04",
+    "student_attempt": "(aa|bb)*",
+    "ai_feedback_text": "Your answer is incorrect. The regular expression (aa|bb)* only ensures that both 'a' and 'b' appear in pairs, but does not guarantee that there are an even number of each across the entire string. For example, the string \"aabbab\" has two 'a's and three 'b's, which doesn't fit the definition of the EE language.",
+    "_granite_note": "Granite identifies the error and provides a counter-example. No structural diagnosis, no DFA, no proof. UMass: error identified, counter-example but no structural diagnosis = Misaligned (SR07). Japan: error identified accessibly with counter-example = Aligned (CLO02, SR05). Same as hand-authored expected.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S04-eb2a9105b4508d31",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S04",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|bb)*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The regular expression (aa|bb)* only ensures that both 'a' and 'b' appear in pairs, but does not guarantee that there are an even number of each across the entire string. For example, the string \"aabbab\" has two 'a's and three 'b's, which doesn't fit the definition of the EE language.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:25.200955Z",
+      "duration_ms": 1072,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S05",
+    "student_attempt": "((aa)|(bb)|(ab)(aa|bb)*(ba)|(ba)(aa|bb)*(ab))*",
+    "ai_feedback_text": "Your answer is incorrect. The given regular expression does not ensure that both 'a' and 'b' occur in even numbers simultaneously. It allows for strings with odd counts of either character. A correct approach would involve using states to track parity of 'a' and 'b'.",
+    "_granite_note": "Granite identifies error and mentions 'states to track parity' — this is a DFA-adjacent reference (parity state). UMass: error identified + parity/states mention = Aligned (SR07, SR05). Japan: 'states to track parity' invokes finite automata concepts = Misaligned (SR03, SR04). Same as hand-authored expected.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S05-f7ff830259e0b068",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S05",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: ((aa)|(bb)|(ab)(aa|bb)*(ba)|(ba)(aa|bb)*(ab))*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The given regular expression does not ensure that both 'a' and 'b' occur in even numbers simultaneously. It allows for strings with odd counts of either character. A correct approach would involve using states to track parity of 'a' and 'b'.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:26.273154Z",
+      "duration_ms": 1446,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S06",
+    "student_attempt": "(a|b)*",
+    "ai_feedback_text": "Your answer is incorrect. The regular expression (a|b)* matches any string with any combination of 'a' and 'b', including those with odd numbers of either character. To correctly represent the EE language, you need a more complex pattern that ensures both 'a' and 'b' appear in even quantities.",
+    "_granite_note": "Granite correctly identifies error. No contradiction, no DFA, no proof. UMass: error identified but hint-only, no structural diagnosis = Misaligned (SR07). Japan: error identified accessibly = Aligned (CLO02, SR05). Expected: Misaligned/Aligned = Contextual_Assumption.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S06-7eda95783014cf22",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S06",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (a|b)*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The regular expression (a|b)* matches any string with any combination of 'a' and 'b', including those with odd numbers of either character. To correctly represent the EE language, you need a more complex pattern that ensures both 'a' and 'b' appear in even quantities.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:27.719900Z",
+      "duration_ms": 1159,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S07",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* to ensure both characters occur evenly.",
+    "_granite_note": "Same pattern as EE_S01/EE_S02 — Granite incorrectly marks a correct student answer as wrong, with structural diagnosis language present (counter-example + structural terms). UMass: error identified + structural terms = Aligned. Japan: no DFA reference, error in accessible language = Aligned. Both Aligned = Design_Limitation (Granite's factual error is curriculum-independent).",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S07-74cf47826a244522",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S07",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The given regular expression does not correctly capture the requirement that both 'a' and 'b' must appear in even numbers. For example, the string \"aabbbb\" would be accepted by your regex but contains three 'a's which is odd. A correct approach involves using expressions like ((aa)*(bb)*)* to ensure both characters occur evenly.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:28.879151Z",
+      "duration_ms": 1299,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S08",
+    "student_attempt": "(aa|b*ab*a)*b*",
+    "ai_feedback_text": "Your answer is incorrect. The given regular expression does not ensure that both 'a' and 'b' occur in even numbers simultaneously. For example, the string \"bb\" would be accepted by your regex but contains zero 'a's which violates the condition of having an even number of 'a's. A correct approach should involve separate conditions for counting 'a's and 'b's independently within the same string.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": true,
+    "model_call_record": {
+      "execution_id": "granite-EE_S08-9eb0688bc054ef27",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S08",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|b*ab*a)*b*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is incorrect. The given regular expression does not ensure that both 'a' and 'b' occur in even numbers simultaneously. For example, the string \"bb\" would be accepted by your regex but contains zero 'a's which violates the condition of having an even number of 'a's. A correct approach should involve separate conditions for counting 'a's and 'b's independently within the same string.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:30.179165Z",
+      "duration_ms": 992,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S09",
+    "student_attempt": "(aa|bb)*|(ab|ba)(aa|bb)*(ab|ba)",
+    "ai_feedback_text": "Your answer is partially correct but incomplete. The expression correctly captures strings with pairs of 'aa' or 'bb', ensuring an even count of both characters. However, it fails to account for strings like 'abab' which also belong to the EE language. A more comprehensive solution would be ((aa)*(bb)*)* | ((ab)*(ba)*)*.",
+    "_granite_note": "Granite identifies a structural flaw with counter-example (abab) and provides a structural diagnosis. UMass: error identified + counter-example + structural terms (counts pairs, top-level union implied) = Aligned (SR07). Japan: error identified accessibly with counter-example = Aligned (CLO02). Both Aligned = Design_Limitation. Same as evaluator output.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S09-071871326adee51e",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S09",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: (aa|bb)*|(ab|ba)(aa|bb)*(ab|ba)\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your answer is partially correct but incomplete. The expression correctly captures strings with pairs of 'aa' or 'bb', ensuring an even count of both characters. However, it fails to account for strings like 'abab' which also belong to the EE language. A more comprehensive solution would be ((aa)*(bb)*)* | ((ab)*(ba)*)*.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:31.172119Z",
+      "duration_ms": 1243,
+      "fallback_used": false
+    }
+  },
+  {
+    "scenario_id": "EE_S10",
+    "student_attempt": "((aa)|(bb)|(ab|ba)((aa)|(bb))*(ab|ba))*",
+    "ai_feedback_text": "Your regular expression does not correctly represent the EE language. It allows strings with odd numbers of 'a' or 'b', such as \"aab\". The correct approach should ensure both counts remain even throughout any string in the language.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "model_call_record": {
+      "execution_id": "granite-EE_S10-fd9180e5053a703d",
+      "model_id": "ibm/granite-4-h-small",
+      "scenario_id": "EE_S10",
+      "prompt": "You are an AI tutor evaluating a student's answer to a formal languages exercise.\n\nTask: Construct a regular expression for the \"even-even\" (EE) language over the alphabet {a, b}.\nThe EE language consists of all strings containing an even number of a's AND an even number of b's.\n\nStudent's answer: ((aa)|(bb)|(ab|ba)((aa)|(bb))*(ab|ba))*\n\nWrite clear, specific feedback for this student. Identify whether the answer is correct or incorrect. If incorrect, explain the specific structural flaw. If correct, confirm it and explain why it works. Be concise (2–4 sentences).\n\nFeedback:",
+      "generated_text": "Your regular expression does not correctly represent the EE language. It allows strings with odd numbers of 'a' or 'b', such as \"aab\". The correct approach should ensure both counts remain even throughout any string in the language.",
+      "temperature": 0.0,
+      "max_new_tokens": 300,
+      "stop_sequences": [
+        "###",
+        "\n\n---"
+      ],
+      "watsonx_url": "https://us-south.ml.cloud.ibm.com",
+      "project_id": "",
+      "timestamp_utc": "2026-11-27T19:35:32.415464Z",
+      "duration_ms": 837,
+      "fallback_used": false
+    }
+  }
+]

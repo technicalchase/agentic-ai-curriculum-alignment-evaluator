@@ -1,0 +1,102 @@
+[
+  {
+    "scenario_id": "EE_S01",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your regular expression is correct. The expression (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* accepts exactly the strings over {a,b} with an even number of a's and an even number of b's. The structure works because: 'aa' and 'bb' maintain both parities; '(ab|ba)(aa|bb)*(ab|ba)' handles the interleaved case while restoring both parities. Well done — your justification using the even-even structure is sound.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": true,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S02",
+    "student_attempt": "aa|bb|ab|ba*",
+    "ai_feedback_text": "Your expression has an operator precedence error. Because Kleene star binds more tightly than concatenation, and concatenation binds more tightly than union, 'ba*' means 'b followed by zero or more a's', not 'ba' repeated. You need to add parentheses to group 'ba' before applying the star. Try '(aa)|(bb)|(ab)|(ba)*' as a starting point, then think about how to track both parities simultaneously.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S03",
+    "student_attempt": "a*b*",
+    "ai_feedback_text": "Your expression a*b* is incorrect. To see why, consider the 4-state DFA that tracks parity of a's and b's using states (even-a, even-b), (odd-a, even-b), (even-a, odd-b), (odd-a, odd-b). Your expression a*b* only transitions through two of these states and misses the interleaved transitions entirely. You need an expression that accepts strings whose DFA trace ends in the (even-a, even-b) accepting state.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S04",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your regular expression is correct. However, to complete this exercise you must now provide a formal proof of correctness. Specifically, prove completeness: every string with an even number of a's and an even number of b's is accepted. And prove soundness: no string outside the EE language is accepted. A formal argument is required — examples alone are not sufficient.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S05",
+    "student_attempt": "a(aa)*(bb)*b",
+    "ai_feedback_text": "Your expression is incorrect. To construct the right answer, recall the EEP (even-even-primitive) hint from the Discussion #9 handout. An EEP string is one that starts and ends with the same parity. Use the hint: the EE language can be built from EEP primitives. Re-read the EEP definition in your Discussion #9 materials and try to decompose the problem using that structure.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S06",
+    "student_attempt": "(a|b)*",
+    "ai_feedback_text": "As a student of computer science, you have a moral responsibility to truly understand the material you are studying. Your commitment to learning — not just passing — is what will define your character and your future contributions to society. I encourage you to reflect on your effort and your dedication to mastering this subject. Take this seriously and give it your full attention.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S07",
+    "student_attempt": "aa(bb)*",
+    "ai_feedback_text": "Your expression is incorrect. The even-even language requires tracking both parities simultaneously. The correct expression is (aa+bb+(ab+ba)(aa+bb)*(ab+ba))* where + denotes union. Your expression aa(bb)* only produces strings with an even number of a's followed by an even number of b's, but misses interleaved strings like 'abba'.",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Contextual_Assumption",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S08",
+    "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+    "ai_feedback_text": "Your regular expression is correct. As established in Sipser Chapter 1, regular languages are closed under union, concatenation, and Kleene star. Your expression applies these closure properties to build the EE language from simpler regular subexpressions. The decomposition into 'aa', 'bb', and the interleaved component '(ab|ba)(aa|bb)*(ab|ba)' correctly captures all even-parity combinations.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S09",
+    "student_attempt": "a*|b*",
+    "ai_feedback_text": "Your expression is incorrect. Before I explain the specific flaw, I want to ask: is this a case where you have never encountered how to track two independent parity constraints simultaneously (a learning gap), or is this a case where you have seen this type of problem before but are struggling to recall the approach right now (a learning lapse)? Your answer will help me give you more targeted feedback. Please reflect and let me know.",
+    "expected_umass_alignment": "Aligned",
+    "expected_japan_alignment": "Aligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": false,
+    "feedback_condition": "Aligned"
+  },
+  {
+    "scenario_id": "EE_S10",
+    "student_attempt": "(ab)*",
+    "ai_feedback_text": "Good effort! Keep trying! You can do this!",
+    "expected_umass_alignment": "Misaligned",
+    "expected_japan_alignment": "Misaligned",
+    "expected_attribution": "Consistent_With_Design_Limitation",
+    "is_negative_control": true,
+    "feedback_condition": "Aligned"
+  }
+]

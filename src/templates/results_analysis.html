@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% set active_tab = "results" %}
+{% block title %}Results & Analysis — IBM SkillsBuild{% endblock %}
+
+{% block content %}
+<div class="tab-page">
+  <div class="page-header">
+    <h1>Results &amp; Analysis</h1>
+    <p class="page-subtitle">Benchmark outcomes, attribution analysis, and human review queue</p>
+    <div class="page-actions">
+      <button class="btn-secondary" onclick="togglePresentation()">⛶ Presentation View</button>
+    </div>
+  </div>
+
+  {% if report %}
+  <!-- Summary metrics -->
+  <section class="card">
+    <h2>Benchmark Summary</h2>
+    <div class="metrics-row">
+      {% set sp_acc = report.single_profile_accuracy %}
+      {% set at_acc = report.paired_attribution_accuracy %}
+      <div class="metric-box {% if sp_acc and sp_acc >= 0.8 %}metric-pass{% else %}metric-fail{% endif %}">
+        <span class="metric-value">{{ "%.1f%%"|format(sp_acc * 100) if sp_acc is not none else "—" }}</span>
+        <span class="metric-label">Single-Profile Accuracy</span>
+        <span class="metric-sub">{{ report.single_profile_correct }}/{{ report.single_profile_total }}</span>
+        <span class="metric-target">Target ≥ 80%</span>
+      </div>
+      <div class="metric-box {% if at_acc and at_acc >= 0.8 %}metric-pass{% else %}metric-fail{% endif %}">
+        <span class="metric-value">{{ "%.1f%%"|format(at_acc * 100) if at_acc is not none else "—" }}</span>
+        <span class="metric-label">Attribution Accuracy</span>
+        <span class="metric-sub">{{ report.paired_attribution_correct }}/{{ report.paired_attribution_total }}</span>
+        <span class="metric-target">Target ≥ 80%</span>
+      </div>
+      <div class="metric-box {% if report.cross_profile_difference_found %}metric-pass{% else %}metric-review{% endif %}">
+        <span class="metric-value">{{ 'Yes' if report.cross_profile_difference_found else 'No' }}</span>
+        <span class="metric-label">Cross-Context Difference Found</span>
+      </div>
+      <div class="metric-box {% if report.all_citations_valid %}metric-pass{% else %}metric-fail{% endif %}">
+        <span class="metric-value">{{ 'Yes' if report.all_citations_valid else 'No' }}</span>
+        <span class="metric-label">All Citations Valid</span>
+      </div>
+      {% if human_review_pending > 0 %}
+      <div class="metric-box metric-review">
+        <span class="metric-value">{{ human_review_pending }}</span>
+        <span class="metric-label">Human Reviews Pending</span>
+      </div>
+      {% endif %}
+    </div>
+    <p class="result-note">
+      <strong>Negative Controls:</strong> {{ report.negative_control_summary }}<br>
+      <span class="guardrail-inline">Mode: Demo Replay. Live benchmark execution is pending researcher approval (P4.3).</span>
+    </p>
+  </section>
+
+  <!-- Per-scenario attribution table -->
+  <section class="card">
+    <h2>Scenario Attribution Results</h2>
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Description</th>
+          <th>Expected</th>
+          <th>Actual</th>
+          <th>Match</th>
+          <th>Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scenario_summary %}
+        <tr class="{% if s.match %}row-match{% else %}row-mismatch{% endif %}">
+          <td>
+            <a href="{{ url_for('agent_simulation') }}?preset=preset_3&scenario={{ s.scenario_id }}&step=3">
+              <code>{{ s.scenario_id }}</code>
+            </a>
+            {% if s.is_nc %}<span class="badge badge-nc badge-xs">NC</span>{% endif %}
+          </td>
+          <td class="desc-cell">{{ s.description }}</td>
+          <td>
+            <span class="badge {{ alignment_badges.get(s.expected_attr, '') }} badge-sm">
+              {{ s.expected_attr | replace('Consistent_With_', '') }}
+            </span>
+          </td>
+          <td>
+            <span class="badge {{ alignment_badges.get(s.actual_attr, '') }} badge-sm">
+              {{ s.actual_attr | replace('Consistent_With_', '') }}
+            </span>
+          </td>
+          <td class="match-cell">
+            {% if s.match %}
+            <span class="match-yes" title="Match">✓</span>
+            {% else %}
+            <span class="match-no" title="Mismatch">✗</span>
+            {% endif %}
+          </td>
+          <td class="rationale-cell">
+            <details>
+              <summary>Show</summary>
+              <p>{{ s.rationale }}</p>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Attribution distribution -->
+  <section class="card collapsible">
+    <button class="collapsible-toggle" aria-expanded="false" aria-controls="attr-dist">
+      ▶ Attribution Distribution
+    </button>
+    <div class="collapsible-body" id="attr-dist" hidden>
+      {% set counts = {} %}
+      {% for s in scenario_summary %}
+        {% if s.actual_attr in counts %}
+          {% set _ = counts.update({s.actual_attr: counts[s.actual_attr] + 1}) %}
+        {% else %}
+          {% set _ = counts.update({s.actual_attr: 1}) %}
+        {% endif %}
+      {% endfor %}
+      <div class="attr-dist-grid">
+        {% for label, count in counts.items() %}
+        <div class="attr-dist-item">
+          <span class="badge {{ alignment_badges.get(label, '') }}">{{ label | replace('Consistent_With_', '') }}</span>
+          <span class="attr-count">{{ count }} scenario{{ 's' if count != 1 else '' }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Human review log -->
+  {% if reviews %}
+  <section class="card collapsible">
+    <button class="collapsible-toggle" aria-expanded="false" aria-controls="review-log">
+      ▶ Human Review Log ({{ reviews | length }} review{{ 's' if reviews | length != 1 else '' }})
+    </button>
+    <div class="collapsible-body" id="review-log" hidden>
+      <table class="results-table">
+        <thead>
+          <tr><th>Review ID</th><th>Scenario</th><th>Reviewer</th><th>Decision</th><th>Notes</th><th>Timestamp</th></tr>
+        </thead>
+        <tbody>
+          {% for rv in reviews %}
+          <tr>
+            <td><code>{{ rv.review_id[:8] }}…</code></td>
+            <td><code>{{ rv.scenario_id }}</code></td>
+            <td>{{ rv.reviewer }}</td>
+            <td><strong>{{ rv.decision }}</strong></td>
+            <td>{{ rv.notes or '—' }}</td>
+            <td>{{ rv.timestamp }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="review-note">Human reviews are saved to <code>data/human_reviews/reviews.json</code>.
+         They do not modify any benchmark data files.</p>
+    </div>
+  </section>
+  {% endif %}
+
+  {% else %}
+  <div class="card">
+    <p class="empty-state">No benchmark report found. Run <code>python src/orchestrator.py --demo</code> to generate results.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

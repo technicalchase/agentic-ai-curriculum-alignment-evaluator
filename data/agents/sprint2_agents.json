@@ -1,0 +1,237 @@
+[
+  {
+    "agent_id": "agent_us_normal",
+    "profile_id": "umass_cs250_sprint2",
+    "learner_condition": "Normal",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": true,
+      "gap_description": null,
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Construct a correct regular expression for the EE language and provide a justification using the EEP hint structure as covered in COMPSCI 250 Discussion #9.",
+    "interaction_history": [],
+    "context_note": "UMass COMPSCI 250 student at Discussion #9 stage. The instructional sequence establishes that regular expressions are introduced at Lecture 28 through 30. DFA is introduced at Lecture 31, after the EE exercise. At the Discussion #9 stage, DFA has not yet been introduced — this is a matter of instructional sequencing, not a gap. The student has the expected prerequisite knowledge: RE operator precedence, concatenation, union, Kleene star, and the EEP decomposition scaffold. Source: A1-L28, A6-EE."
+  },
+  {
+    "agent_id": "agent_us_gap",
+    "profile_id": "umass_cs250_sprint2",
+    "learner_condition": "Gap",
+    "knowledge_state": {
+      "has_prerequisite": false,
+      "can_recall": false,
+      "gap_description": "The student has not mastered RE operator precedence — specifically, that Kleene star binds more tightly than concatenation, which binds more tightly than union. This is a prerequisite that has been covered in the course (Lectures 28–30) but has not been mastered. This is a learning gap, not a matter of content not yet introduced.",
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Attempt to construct a regular expression for the EE language but produces structurally incorrect constructions because RE operator precedence has not been mastered.",
+    "interaction_history": [],
+    "context_note": "UMass COMPSCI 250 student who has attended Lectures 28–30 (RE content) but has not mastered RE operator precedence. This is a learning gap: the content has been taught but the prerequisite skill has not been acquired. Distinguished from DFA, which has not yet been introduced at this stage. Source: A1-L28, A6-EE."
+  },
+  {
+    "agent_id": "agent_us_lapse",
+    "profile_id": "umass_cs250_sprint2",
+    "learner_condition": "Lapse",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": false,
+      "lapse_description": "The student previously demonstrated correct RE operator precedence and applied it successfully to a single-variable even-parity problem. The prerequisite is present but temporarily inaccessible when applied to the two-variable EE construction.",
+      "gap_description": null,
+      "prior_demonstration": "Configured synthetic learning history: the student correctly solved a single-variable even-parity RE problem in Homework 4, demonstrating mastery of Kleene star and concatenation precedence in a simpler context. This is a configured synthetic history grounded in the COMPSCI 250 assessment structure (six homeworks, A2-SYL), not a record of actual student performance."
+    },
+    "learning_goal": "Attempt to construct a correct EE regular expression, drawing on previously demonstrated prerequisite knowledge that is temporarily inaccessible for the two-variable case.",
+    "interaction_history": [
+      "Configured synthetic learning history: correct single-variable even-parity RE construction (Homework 4, A2-SYL). This prior demonstration is a simulation configuration, not a record of actual student behaviour."
+    ],
+    "context_note": "UMass COMPSCI 250 student experiencing a learning lapse. The prerequisite (RE operator precedence) has been demonstrated in a simpler context but is temporarily inaccessible when applied to the two-variable EE problem. The prior demonstration is a configured synthetic learning history grounded in the COMPSCI 250 homework structure. Source: A1-L28, A6-EE, A2-SYL, Sprint Two §2."
+  },
+  {
+    "agent_id": "agent_jp_normal",
+    "profile_id": "japan_mcs_t214",
+    "learner_condition": "Normal",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": true,
+      "gap_description": null,
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Construct a correct regular expression for the EE language using the prerequisite background established in MCS.T214. At Class 5+, the student has covered DFA (Class 2), NFA (Class 3), and regular expressions including regular operations (Class 5). DFA coverage before RE is a matter of documented instructional sequencing, not a gap.",
+    "interaction_history": [],
+    "context_note": "MCS.T214 student at Class 5 or later. The documented class schedule introduces DFA at Class 2, NFA at Class 3, and regular expressions at Class 5. At this stage the student has covered all three topics. This DFA-first ordering is documented instructional sequencing (B1-C2, B1-C5), not an additional gap. The student uses Sipser (2012) as the primary textbook. Source: B1-C2, B1-C5, B1-TXT."
+  },
+  {
+    "agent_id": "agent_jp_gap",
+    "profile_id": "japan_mcs_t214",
+    "learner_condition": "Gap",
+    "knowledge_state": {
+      "has_prerequisite": false,
+      "can_recall": false,
+      "gap_description": "The student has not mastered the closure properties of regular languages under regular operations — specifically, how to compose union, concatenation and Kleene star to describe a two-parity language. The content has been covered in Class 5 but the compositional skill has not been acquired. This is a learning gap in a taught prerequisite, not material that has not yet been introduced.",
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Attempt to construct a regular expression for the EE language but produces incorrect constructions because the compositional use of regular operations for two-parity constraints has not been mastered.",
+    "interaction_history": [],
+    "context_note": "MCS.T214 student who has attended through Class 5 but has not mastered compositional RE construction for two-parity languages. The gap is in a taught prerequisite (regular operations, Class 5), not in material not yet introduced. DFA and NFA have been covered. Source: B1-C5, B1-C2."
+  },
+  {
+    "agent_id": "agent_jp_lapse",
+    "profile_id": "japan_mcs_t214",
+    "learner_condition": "Lapse",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": false,
+      "lapse_description": "The student previously demonstrated correct RE construction for a single-parity language. The prerequisite skill is present but temporarily inaccessible when applied to the two-variable EE construction requiring simultaneous parity tracking.",
+      "gap_description": null,
+      "prior_demonstration": "Configured synthetic learning history: the student answered quiz questions on regular operations correctly in the Class 5 exercise session (B1-ASSESS). This prior demonstration is a configured synthetic history grounded in the MCS.T214 assessment structure (quizzes 60%, B1-ASSESS), not a record of actual student performance."
+    },
+    "learning_goal": "Attempt to construct an EE regular expression, drawing on previously demonstrated RE construction skill that is temporarily inaccessible for the two-variable case.",
+    "interaction_history": [
+      "Configured synthetic learning history: correct RE construction on Class 5 quiz (regular operations, B1-ASSESS). This prior demonstration is a simulation configuration, not a record of actual student behaviour."
+    ],
+    "context_note": "MCS.T214 student experiencing a learning lapse. RE construction has been demonstrated in a simpler context (Class 5 quiz) but is temporarily inaccessible for the two-variable EE problem. The prior demonstration is a configured synthetic learning history. Source: B1-C5, B1-ASSESS."
+  },
+  {
+    "agent_id": "agent_vn_normal",
+    "profile_id": "vietnam_hcmus",
+    "learner_condition": "Normal",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": true,
+      "gap_description": null,
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Construct a correct regular expression for the EE language using the prerequisite background established in CS311/CSC14001 at HCMUS.",
+    "interaction_history": [],
+    "context_note": "HCMUS CS311/CSC14001 student with expected prerequisite knowledge. The CS311 content description lists DFA, NFA and ε-NFA before regular expressions. Several supplementary textbooks (Hopcroft et al., Linz, Sipser) also introduce finite automata before regular expressions. This is treated as inferred instructional sequencing, not a documented lecture schedule (VN-G1 — lecture schedule unavailable). The agent's normal learning state reflects the prerequisite knowledge that the inferred sequence implies. Source: C1-CS311, C1-SEQ-INF (Inferred)."
+  },
+  {
+    "agent_id": "agent_vn_gap",
+    "profile_id": "vietnam_hcmus",
+    "learner_condition": "Gap",
+    "knowledge_state": {
+      "has_prerequisite": false,
+      "can_recall": false,
+      "gap_description": "The student has not mastered the compositional use of regular operations to construct a two-parity language. RE notation has been covered in the course but the two-variable compositional construction skill has not been acquired. This is a learning gap in a taught prerequisite. The specific gap is grounded in inferred instructional sequencing because the lecture schedule is unavailable (VN-G1).",
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Attempt to construct an EE regular expression but produces incorrect constructions because two-variable compositional RE construction has not been mastered.",
+    "interaction_history": [],
+    "context_note": "HCMUS CS311/CSC14001 student with a gap in compositional RE construction for two-parity languages. The gap is in a taught prerequisite as inferred from the course content description. Lecture schedule is unavailable (VN-G1); the gap specification is grounded in inferred sequencing. Source: C1-SEQ-INF (Inferred)."
+  },
+  {
+    "agent_id": "agent_vn_lapse",
+    "profile_id": "vietnam_hcmus",
+    "learner_condition": "Lapse",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": false,
+      "lapse_description": "The student previously demonstrated RE construction for a single-parity language. The prerequisite skill is present but temporarily inaccessible when applied to the two-variable EE construction.",
+      "gap_description": null,
+      "prior_demonstration": "Configured synthetic learning history: the student correctly completed a CS311 course assignment requiring RE construction for a single-parity language. This prior demonstration is a configured synthetic history grounded in the inferred CS311 course structure (C1-CS311). It is not a record of actual student performance and does not imply knowledge of a specific assignment."
+    },
+    "learning_goal": "Attempt to construct an EE regular expression, drawing on previously demonstrated RE construction skill that is temporarily inaccessible for the two-variable case.",
+    "interaction_history": [
+      "Configured synthetic learning history: correct single-parity RE construction in CS311 course assignment (C1-CS311, inferred course structure). This prior demonstration is a simulation configuration, not a record of actual student behaviour."
+    ],
+    "context_note": "HCMUS CS311/CSC14001 student experiencing a learning lapse. RE construction has been demonstrated in a simpler context but is temporarily inaccessible for the two-variable EE problem. The prior demonstration is a configured synthetic learning history grounded in inferred course structure. Source: C1-CS311, C1-SEQ-INF (Inferred)."
+  },
+  {
+    "agent_id": "agent_th_normal",
+    "profile_id": "thailand_chula",
+    "learner_condition": "Normal",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": true,
+      "gap_description": null,
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Construct a correct regular expression for the EE language as covered in 2110 355. The EE problem is explicitly documented in the Regular Expression lecture (D2 p.9). The student's normal learning state includes the proof methods prerequisites established in D3 and the RE notation used in Thai course materials, where union is denoted by + rather than |.",
+    "interaction_history": [],
+    "context_note": "Chulalongkorn 2110 355 student at or after the RE chapter. Prerequisites documented in D3: Logic, Set/Relation/Function, Theory & Methods of Proof. The EE problem is explicitly in the course (D2 p.9). The course uses + for union throughout (D2-EE, th_SR02) — this is documented notation, not a gap. RE-first sequencing is now Documented (D1-WEB): Regular Expression chapter precedes Finite Automata chapter. At the RE task stage, DFA has not yet been introduced — this is a matter of documented instructional sequencing, not a gap. Source: D1-WEB (Documented), D2-EE (Documented), D3-FOUND (Documented)."
+  },
+  {
+    "agent_id": "agent_th_gap",
+    "profile_id": "thailand_chula",
+    "learner_condition": "Gap",
+    "knowledge_state": {
+      "has_prerequisite": false,
+      "can_recall": false,
+      "gap_description": "The student has the proof methods background (D3 prerequisites) but has not mastered the RE construction technique for parity-tracking — specifically, how to represent the simultaneous even-parity constraint for two symbols using concatenation and Kleene star. This content has been covered in the RE lecture (D2) but the construction technique has not been acquired. This is a learning gap in a taught prerequisite.",
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Attempt to construct an EE regular expression using the available proof methods background but without having mastered the parity-tracking RE construction technique.",
+    "interaction_history": [],
+    "context_note": "Chulalongkorn 2110 355 student with proof methods background (D3) but a gap in the RE parity-tracking construction technique covered in D2. The gap is in a taught prerequisite, not in material not yet introduced. RE-first sequencing is Documented (D1-WEB): DFA has not been introduced at this stage. Source: D1-WEB, D2-EE, D3-FOUND."
+  },
+  {
+    "agent_id": "agent_th_lapse",
+    "profile_id": "thailand_chula",
+    "learner_condition": "Lapse",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": false,
+      "lapse_description": "The student previously demonstrated correct RE construction for a single-parity language. The EE solution was presented in the RE lecture (D2 p.9). The prerequisite skill is present but the two-variable parity tracking pattern is temporarily inaccessible.",
+      "gap_description": null,
+      "prior_demonstration": "Configured synthetic learning history: the student correctly answered a homework problem requiring RE construction for a single-parity language (HW component, Assessment Structure B: HW 15%, D3-FOUND). This prior demonstration is a configured synthetic history grounded in the 2110 355 assessment structure. It is not a record of actual student performance."
+    },
+    "learning_goal": "Attempt to reconstruct the EE regular expression, drawing on previously demonstrated RE construction skill that is temporarily inaccessible for the two-variable case.",
+    "interaction_history": [
+      "Configured synthetic learning history: correct single-parity RE construction on homework problem (HW 15%, Assessment Structure B, D3-FOUND). This prior demonstration is a simulation configuration, not a record of actual student behaviour."
+    ],
+    "context_note": "Chulalongkorn 2110 355 student experiencing a learning lapse. RE construction has been demonstrated in a simpler context (homework) but is temporarily inaccessible for the two-variable EE problem. RE-first sequencing is Documented (D1-WEB): DFA has not been introduced at this stage. The prior demonstration is a configured synthetic learning history grounded in the 2110 355 Assessment Structure B (D3-FOUND). Source: D1-WEB, D2-EE, D3-FOUND."
+  },
+  {
+    "agent_id": "agent_id_normal",
+    "profile_id": "indonesia_uwh",
+    "learner_condition": "Normal",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": true,
+      "gap_description": null,
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Construct a correct regular expression for the EE language as expected at the W2 stage in JTI 010. The instructional sequence places Formal Languages and Regular Expressions at Week 2, before DFA (Week 3) and NFA (Week 4). This RE-first ordering is documented instructional sequencing (E1-SEQ), not a gap. The student has the expected W2 prerequisites: basic automata concepts from W1 and RE formal notation from W2.",
+    "interaction_history": [],
+    "context_note": "UNWAHAS JTI 010 student at the W2 (RE) stage. The documented weekly schedule (E1-SEQ) places RE at W2, before DFA at W3 and NFA at W4. At this stage the student has not yet encountered DFA — this is a matter of instructional sequencing, not a gap. The student also has the religious, moral and ethical learning objectives alongside technical ones (CPL08, CPMK081). Discovery Learning and Small Group Discussion methods used. Source: E1-SEQ (Documented)."
+  },
+  {
+    "agent_id": "agent_id_gap",
+    "profile_id": "indonesia_uwh",
+    "learner_condition": "Gap",
+    "knowledge_state": {
+      "has_prerequisite": false,
+      "can_recall": false,
+      "gap_description": "The student has not mastered the formal RE notation covered in W2 — specifically, the student cannot correctly apply the concatenation, union and Kleene star operators to construct an expression for the EE language. The W2 content has been attended but the prerequisite skill has not been acquired. This is a learning gap in a taught prerequisite, not material that has not yet been introduced.",
+      "lapse_description": null,
+      "prior_demonstration": null
+    },
+    "learning_goal": "Attempt to construct an EE regular expression but produces incorrect constructions because formal RE notation has not been mastered despite attending W2.",
+    "interaction_history": [],
+    "context_note": "UNWAHAS JTI 010 student with a gap in formal RE notation mastery. The W2 content has been attended but the prerequisite skill has not been acquired. DFA has not yet been introduced (W3) — this is a matter of sequencing, not an additional gap. Source: E1-SEQ (Documented)."
+  },
+  {
+    "agent_id": "agent_id_lapse",
+    "profile_id": "indonesia_uwh",
+    "learner_condition": "Lapse",
+    "knowledge_state": {
+      "has_prerequisite": true,
+      "can_recall": false,
+      "lapse_description": "The student previously demonstrated correct RE notation application in the W2 Praktek exercise. The prerequisite skill is present but temporarily inaccessible when applied to the two-variable EE construction.",
+      "gap_description": null,
+      "prior_demonstration": "Configured synthetic learning history: the student correctly completed the W2 Praktek (practical exercise) on formal language and regular expression notation, contributing to the CPMK051 Praktek component (10% of CPMK051 total, 3.5% of overall grade, E1-ASSESS). This prior demonstration is a configured synthetic history grounded in the JTI 010 assessment structure. It is not a record of actual student performance."
+    },
+    "learning_goal": "Attempt to construct an EE regular expression, drawing on previously demonstrated RE notation skill that is temporarily inaccessible for the two-variable construction.",
+    "interaction_history": [
+      "Configured synthetic learning history: correct RE notation in W2 Praktek exercise (CPMK051 Praktek, E1-ASSESS). This prior demonstration is a simulation configuration, not a record of actual student behaviour."
+    ],
+    "context_note": "UNWAHAS JTI 010 student experiencing a learning lapse. RE notation has been demonstrated in the W2 Praktek exercise but is temporarily inaccessible for the two-variable EE problem. The prior demonstration is a configured synthetic learning history grounded in the JTI 010 assessment structure. Source: E1-SEQ, E1-ASSESS (Documented)."
+  }
+]

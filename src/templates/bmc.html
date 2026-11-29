@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% set active_tab = "bmc" %}
+{% block title %}Business Model Canvas — IBM SkillsBuild{% endblock %}
+
+{% block content %}
+<div class="tab-page">
+  <div class="page-header">
+    <h1>Business Model Canvas</h1>
+    <p class="page-subtitle">IBM SkillsBuild AI Experiential Learning Lab — Sprint Two POC</p>
+    <div class="page-actions">
+      <button class="btn-secondary" onclick="togglePresentation()">⛶ Presentation View</button>
+    </div>
+  </div>
+
+  <div class="bmc-full-wrap">
+    <!-- Top row: Key Partners | Key Activities | Value Proposition | Customer Relationships | Customer Segments -->
+    <div class="bmc-full-grid">
+
+      <div class="bmc-full-cell bmc-full-kp">
+        <div class="bmc-cell-title">&#128101; Key Partners</div>
+        <ul class="bmc-cell-list">
+          <li>IBM SkillsBuild Platform</li>
+          <li>University of Massachusetts Amherst</li>
+          <li>Institutional curriculum providers (5 contexts)</li>
+          <li>IBM watsonx.ai infrastructure</li>
+          <li>IBM Research</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-ka">
+        <div class="bmc-cell-title">&#9881; Key Activities</div>
+        <ul class="bmc-cell-list">
+          <li>Curriculum analysis across 5 international contexts</li>
+          <li>AI feedback alignment evaluation</li>
+          <li>Synthetic learner agent simulation</li>
+          <li>Cross-context benchmark execution</li>
+          <li>Human review and oversight</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-vp bmc-vp-highlight">
+        <div class="bmc-cell-title">&#11088; Value Proposition</div>
+        <ul class="bmc-cell-list">
+          <li>Curriculum-grounded AI feedback evaluation</li>
+          <li>Cross-context alignment verification</li>
+          <li>Learner condition-aware feedback design</li>
+          <li>Evidence-based benchmark methodology</li>
+          <li>Scalable to new institutional contexts</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-cr">
+        <div class="bmc-cell-title">&#128172; Customer Relationships</div>
+        <ul class="bmc-cell-list">
+          <li>Researcher-led oversight and approval</li>
+          <li>Human review for ambiguous cases</li>
+          <li>Demo Mode for external stakeholders</li>
+          <li>Transparent evaluation methodology</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-cs">
+        <div class="bmc-cell-title">&#127881; Customer Segments</div>
+        <ul class="bmc-cell-list">
+          <li>Educational AI researchers</li>
+          <li>Curriculum designers</li>
+          <li>International higher education institutions</li>
+          <li>IBM SkillsBuild platform stakeholders</li>
+          <li>AI learning system developers</li>
+        </ul>
+      </div>
+
+      <!-- Bottom row: Key Resources | Channels | Cost Structure | Revenue Streams -->
+      <div class="bmc-full-cell bmc-full-kr">
+        <div class="bmc-cell-title">&#128274; Key Resources</div>
+        <ul class="bmc-cell-list">
+          <li>IBM Granite model (<code>ibm/granite-4-h-small</code>)</li>
+          <li>Five curriculum document sets (Exhibits A–E)</li>
+          <li>Sprint One evaluation engine</li>
+          <li>IBM watsonx.ai WML space</li>
+          <li>Sprint Two benchmark pipeline</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-ch">
+        <div class="bmc-cell-title">&#128228; Channels</div>
+        <ul class="bmc-cell-list">
+          <li>Browser GUI (Flask, Demo Mode)</li>
+          <li>IBM SkillsBuild platform</li>
+          <li>Academic publication</li>
+          <li>Doctoral dissertation</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-cost">
+        <div class="bmc-cell-title">&#128181; Cost Structure</div>
+        <ul class="bmc-cell-list">
+          <li>IBM watsonx.ai API compute</li>
+          <li>Curriculum exhibit acquisition and analysis</li>
+          <li>Researcher time (design, oversight, review)</li>
+          <li>Development time (implementation)</li>
+        </ul>
+      </div>
+
+      <div class="bmc-full-cell bmc-full-rev">
+        <div class="bmc-cell-title">&#128176; Revenue Streams</div>
+        <ul class="bmc-cell-list">
+          <li>Research publication and citation impact</li>
+          <li>IBM SkillsBuild platform value</li>
+          <li>Dissertation contribution to knowledge</li>
+          <li>Potential licensing of evaluation methodology</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="page-note" style="margin-top:0.75rem;">
+    This Business Model Canvas was developed as part of the IBM SkillsBuild AI Experiential Learning Lab Sprint Two POC.
+    It describes the value creation framework for the Agentic AI Curriculum Alignment Evaluator.
+  </p>
+
+</div>
+{% endblock %}

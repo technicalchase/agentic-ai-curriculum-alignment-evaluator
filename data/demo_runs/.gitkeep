@@ -1,0 +1,12 @@
+# data/demo_runs/
+#
+# Pre-generated benchmark results for Demo Mode.
+# The GUI reads these files exclusively — no IBM credentials or
+# watsonx.ai access is required by end users.
+#
+# Files to be generated here after benchmark execution:
+#   demo_preset1_side_by_side.json   (Preset 1: US vs Japan, single scenario)
+#   demo_preset2_side_by_side.json   (Preset 2: Vietnam vs Thailand, single scenario)
+#   demo_preset3_matrix.json         (Preset 3: all 5 contexts × 3 conditions)
+#   demo_full_benchmark.json         (complete 150-evaluation results)
+#   demo_run_metadata.json           (model configuration and provenance)

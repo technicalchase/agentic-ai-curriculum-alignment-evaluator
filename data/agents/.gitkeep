@@ -1,0 +1,11 @@
+# data/agents/
+#
+# Sprint Two learner agent configuration JSON files (15 total).
+# 5 instructional contexts × 3 learner conditions (Normal, Gap, Lapse).
+#
+# Files to be created here:
+#   agent_us_normal.json       agent_us_gap.json       agent_us_lapse.json
+#   agent_japan_normal.json    agent_japan_gap.json    agent_japan_lapse.json
+#   agent_vietnam_normal.json  agent_vietnam_gap.json  agent_vietnam_lapse.json
+#   agent_thailand_normal.json agent_thailand_gap.json agent_thailand_lapse.json
+#   agent_indonesia_normal.json agent_indonesia_gap.json agent_indonesia_lapse.json

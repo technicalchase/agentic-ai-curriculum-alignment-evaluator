@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% set active_tab = "home" %}
+{% block title %}IBM SkillsBuild — AI Experiential Learning Lab{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+  <!-- Sprint Two badge -->
+  <div class="sprint-badge">SPRINT TWO &mdash; PROOF OF CONCEPT (POC)</div>
+
+  <!-- Hero section -->
+  <section class="landing-hero">
+    <div class="hero-left">
+      <h1 class="landing-title">Agentic AI Curriculum<br>Alignment Evaluator</h1>
+      <p class="landing-domains">Curriculum Grounding &middot; Learner Simulations &middot; Comparative Evaluation</p>
+      <blockquote class="landing-quote">
+        &ldquo;When an AI learning system fails a learner,<br>
+        are we questioning the learner or<br>
+        questioning the system?&rdquo;
+      </blockquote>
+      <!-- Approved landing page access buttons (Implementation Guidelines §5) -->
+      <div class="hero-actions">
+        <a href="{{ url_for('agent_simulation') }}?preset=preset_3&step=1" class="landing-btn landing-btn-primary">
+          Launch Demo
+        </a>
+        <button onclick="toggleBMC(true)" class="landing-btn landing-btn-outline" type="button">
+          View Pitch Deck
+        </button>
+        <a href="{{ url_for('research_overview') }}" class="landing-btn landing-btn-outline">
+          Take a Project Deep Dive
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-condition-badges">
+        <div class="condition-badge badge-normal-hero">&#9651; Normal Learning</div>
+        <div class="condition-badge badge-gap-hero">&#9651; Learning Gap</div>
+        <div class="condition-badge badge-lapse-hero">&#9655; Learning Lapse</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats row -->
+  <section class="stats-row" aria-label="Project statistics">
+    <div class="stat-item">
+      <span class="stat-number">5</span>
+      <span class="stat-label">Instructional<br>Contexts</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">15</span>
+      <span class="stat-label">Synthetic<br>Learner Agents</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">10</span>
+      <span class="stat-label">Benchmark<br>Scenarios</span>
+    </div>
+    <div class="stat-item stat-item-accent">
+      <span class="stat-number">150</span>
+      <span class="stat-label">Core Benchmark<br>Evaluations</span>
+    </div>
+  </section>
+
+  <!-- Two-column section: Contexts + Framework -->
+  <div class="landing-two-col">
+
+    <!-- Five Instructional Contexts + About the Project -->
+    <section class="landing-card contexts-card">
+      <h2 class="card-section-title">Five Instructional Contexts</h2>
+      <!-- Country contexts from Figure 1 (figure_01_overall_framework.png) -->
+      <div class="context-list">
+        <div class="context-item context-us"><span class="ctx-flag">🇺🇸</span><span class="ctx-name">United States</span><span class="ctx-inst">UMass Amherst — COMPSCI 250</span></div>
+        <div class="context-item context-jp"><span class="ctx-flag">🇯🇵</span><span class="ctx-name">Japan</span><span class="ctx-inst">Institute of Science Tokyo — MCS.T214</span></div>
+        <div class="context-item context-vn"><span class="ctx-flag">🇻🇳</span><span class="ctx-name">Vietnam</span><span class="ctx-inst">HCMUS — CS311 / CSC14001</span></div>
+        <div class="context-item context-th"><span class="ctx-flag">🇹🇭</span><span class="ctx-name">Thailand</span><span class="ctx-inst">Chulalongkorn — 2110 355</span></div>
+        <div class="context-item context-id"><span class="ctx-flag">🇮🇩</span><span class="ctx-name">Indonesia</span><span class="ctx-inst">UNWAHAS — JTI 010</span></div>
+      </div>
+      <div class="about-project">
+        <h3>About the Project</h3>
+        <p>
+          Education prepares students for the future. But not every student
+          arrives at the same starting point. Some students experience learning
+          gaps. Others experience learning lapses. This POC explores how
+          AI-generated feedback aligns with curriculum expectations, instructional
+          practice and learner needs across five instructional contexts.
+        </p>
+      </div>
+    </section>
+
+    <!-- Research framework: triangulation and evidence (from Figure 4) -->
+    <section class="landing-card triangulation-card">
+      <h2 class="card-section-title">Research Triangulation Strategy</h2>
+      <p class="tri-intro">
+        Curriculum analysis is one of five research instruments.
+        The triangulation strategy integrates curriculum analysis,
+        human studies, and agentic AI simulation to examine alignment
+        between AI-generated feedback, instructional expectations, and
+        learner interpretation across multiple contexts.
+      </p>
+      <div class="tri-instruments">
+        <span class="tri-chip tri-chip-ca">Curriculum Analysis</span>
+        <span class="tri-chip tri-chip-ei">Expert Interviews</span>
+        <span class="tri-chip tri-chip-co">Classroom Observations</span>
+        <span class="tri-chip tri-chip-sg">Student Focus Groups</span>
+        <span class="tri-chip tri-chip-ai">Agentic AI Simulations</span>
+      </div>
+      <p class="tri-ref">
+        See <a href="{{ url_for('visual_frameworks') }}">Figure 4</a> for the full
+        Dissertation Research Alignment and Curriculum Mapping diagram.
+      </p>
+    </section>
+
+  </div>
+
+  <!-- Business Model Canvas — approved figure, collapsed by default to fit viewport -->
+  <section class="landing-card bmc-figure-card">
+    <div class="bmc-drawer-header" id="pitch-deck">
+      <span class="card-section-title bmc-drawer-title">Business Model Canvas (Sprint One)</span>
+      <button class="bmc-drawer-btn" id="bmcDrawerBtn" onclick="toggleBMC()" aria-expanded="false" aria-controls="bmcDrawerBody">
+        View Pitch Deck ▼
+      </button>
+    </div>
+    <div class="bmc-drawer-body" id="bmcDrawerBody" hidden>
+      <div class="bmc-figure-wrap">
+        <img
+          src="{{ url_for('serve_figure', filename='figure_03_business_model_canvas.png') }}"
+          alt="Business Model Canvas (Sprint One) — Figure 3"
+          class="bmc-figure-img"
+          onerror="this.parentElement.innerHTML='<p class=\'figure-missing\'>Figure 3 not available.</p>'"
+        >
+      </div>
+      <p class="figure-label">Figure 3: Business Model Canvas (Sprint One)</p>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+function toggleBMC(forceOpen) {
+  var body    = document.getElementById('bmcDrawerBody');
+  var btn     = document.getElementById('bmcDrawerBtn');
+  var page    = document.querySelector('.landing-page');
+  if (!body) return;
+  var open = forceOpen === true ? true : body.hidden;
+  body.hidden = !open;
+  if (page) page.classList.toggle('bmc-open', open);
+  if (btn) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'View Pitch Deck ▲' : 'View Pitch Deck ▼';
+  }
+  if (open) {
+    setTimeout(function() {
+      document.getElementById('pitch-deck').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 50);
+  }
+}
+</script>
+{% endblock %}

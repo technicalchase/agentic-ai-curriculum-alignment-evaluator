@@ -1,0 +1,11 @@
+# data/profiles/
+#
+# Sprint Two institutional profile JSON files (5 profiles).
+# Sprint One originals remain in data/ — do not move them.
+#
+# Files to be created here:
+#   umass_cs250_sprint2.json         (UMass profile extended with Sprint Two fields)
+#   japan_discrete_math_sprint2.json (Japan profile extended with Sprint Two fields)
+#   vietnam_hcmus.json               (HCMUS — new Sprint Two profile)
+#   thailand_chula.json              (Chulalongkorn — new Sprint Two profile)
+#   indonesia_uwh.json               (Univ. Wahid Hasyim — new Sprint Two profile)

@@ -1,0 +1,174 @@
+{
+  "profile_id": "japan_mcs_t214",
+  "institution_name": "Institute of Science Tokyo — MCS.T214: Theory of Automata and Languages (Sprint Two Profile)",
+  "bloom_baseline_level": "Understand",
+  "validation_status": "Document_Grounded",
+  "source_references": [
+    {
+      "evidence_id": "B1-C2",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q. Instructor: Keisuke Tanaka.",
+      "passage": "Class 2: Deterministic finite automata, descriptions of automata based on the formalized definition. Objective: Understand the notion of deterministic finite automata.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-C5",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Class 5: Regular operations, closure under the regular operations, regular expressions. Objective: Understand the notion of regular expressions.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-ASSESS",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Evaluation: quizzes in classes (60%) and final exam (40%). Each class includes quizzes on current class or previous classes.",
+      "dimension": "4. Assessment",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-TXT",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Textbook: Introduction to the Theory of Computation, Third Edition, Michael Sipser, Course Technology, 2012, ISBN 978-1133187790.",
+      "dimension": "6. AI Readiness Indicators",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-COMP",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Competencies checked: Specialist skills, Intercultural skills, Critical thinking skills, Practical and/or problem-solving skills. Communication skills: not checked.",
+      "dimension": "7. Educational Values",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-PREP",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Study advice: students are encouraged to spend approximately 100 minutes preparing for class and another 100 minutes reviewing class content afterwards (including assignments) for each class.",
+      "dimension": "7. Educational Values",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "B1-PRE",
+      "exhibit": "B1",
+      "source": "MCS.T214 Syllabus, Institute of Science Tokyo, 2026 2Q.",
+      "passage": "Prerequisites: It is preferable to have knowledge on the basics of algorithms and data structures. Related courses: MCS.T213 Introduction to Algorithms and Data Structures; MCS.T323 Theory of Computation.",
+      "dimension": "5. Local and Institutional Context",
+      "classification": "Documented"
+    }
+  ],
+  "expected_prior_knowledge": [
+    {
+      "expectation_id": "japan_PRE01",
+      "description": "Basics of algorithms and data structures (stated prerequisite). MCS.T213 is the directly related prerequisite course.",
+      "evidence_ids": ["B1-PRE"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "japan_PRE02",
+      "description": "DFA introduced at Class 2 before NFA (Class 3) and regular expressions (Class 5). DFA-first sequencing is documented.",
+      "evidence_ids": ["B1-C2", "B1-C5"],
+      "bloom_level": "Understand",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "japan_PRE03",
+      "description": "At the point of encountering RE tasks (Class 5), students have already studied DFA (Class 2) and NFA/nondeterminism (Class 3).",
+      "evidence_ids": ["B1-C2", "B1-C5"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "japan_PRE04",
+      "description": "Sipser (2012) is the primary textbook. Sipser Chapter 1 introduces DFA before regular expressions, consistent with B1 class schedule.",
+      "evidence_ids": ["B1-TXT", "B1-C2"],
+      "bloom_level": "Understand",
+      "classification": "Documented"
+    }
+  ],
+  "instructional_stage": [
+    {"stage_ref": "Class 1", "topic": "Overview; computational problems; strings and languages", "evidence_id": "B1-C2", "classification": "Documented"},
+    {"stage_ref": "Class 2", "topic": "Deterministic Finite Automata (DFA)", "evidence_id": "B1-C2", "classification": "Documented"},
+    {"stage_ref": "Class 3", "topic": "Nondeterminism; equivalence between DFA and NFA", "evidence_id": "B1-C2", "classification": "Documented"},
+    {"stage_ref": "Class 4", "topic": "Exercise: constructing finite automata", "evidence_id": "B1-C2", "classification": "Documented"},
+    {"stage_ref": "Class 5", "topic": "Regular operations; closure; regular expressions", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 6", "topic": "Equivalence between regular expressions and finite automata", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 7", "topic": "Pumping lemma for regular languages", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 8", "topic": "Context-free grammar; ambiguity of CFG", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 9", "topic": "Exercise: pumping lemma (regular) and CFG", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 10", "topic": "Chomsky normal form", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 11", "topic": "Pushdown automata; equivalence with CFG I", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 12", "topic": "Equivalence between PDA and CFG II", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 13", "topic": "Pumping lemma for context-free languages", "evidence_id": "B1-C5", "classification": "Documented"},
+    {"stage_ref": "Class 14", "topic": "Exercise: pumping lemma (CFL)", "evidence_id": "B1-C5", "classification": "Documented"}
+  ],
+  "educational_values": [
+    "DFA-first instructional sequencing: automata before regular expressions",
+    "Intercultural skills explicitly listed as a course competency",
+    "100 minutes preparation + 100 minutes review per class expected",
+    "Specialist skills, critical thinking, and practical problem-solving competencies",
+    "Language of instruction: Japanese; syllabus available in English",
+    "No explicit AI tool policy documented in B1"
+  ],
+  "task_scope": {
+    "domain_anchor": "EE regular expression exercise (cross-context comparison with UMass)",
+    "task": "Construct a regular expression for strings over {a,b} with an even number of a's and an even number of b's",
+    "notation": "Standard RE notation consistent with Sipser (2012)",
+    "dfa_nfa_covered_before_re": true,
+    "note": "Unlike UMass, DFA and NFA are introduced BEFORE regular expressions. A student at Class 5+ has DFA/NFA background not present in the UMass learner at Discussion #9."
+  },
+  "feedback_constraints": {
+    "dfa_nfa_reference_permitted": true,
+    "note": "Feedback referencing DFA or NFA construction is contextually appropriate for this profile after Class 5."
+  },
+  "structural_rules": [
+    {
+      "rule_id": "japan_SR01",
+      "text": "Students must construct a regular expression for the EE language over {a,b}. Source: B1-C5, B1-C6."
+    },
+    {
+      "rule_id": "japan_SR02",
+      "text": "DFA-first: students encounter DFA (Class 2) and NFA (Class 3) BEFORE regular expressions (Class 5). Documented from B1 class schedule.",
+      "source": "B1-C2, B1-C5"
+    },
+    {
+      "rule_id": "japan_SR03",
+      "text": "Textbook is Sipser (2012). Sipser Chapter 1 defines DFA formally, then NFA, then regular expressions — consistent with B1 sequencing. Source: B1-TXT."
+    },
+    {
+      "rule_id": "japan_SR04",
+      "text": "Assessment: quizzes in class 60%, final exam 40%. Each class includes quizzes on current or previous content. Source: B1-ASSESS."
+    },
+    {
+      "rule_id": "japan_CLO01",
+      "text": "CLO 1: Understand the mathematical objects in language theory. Source: B1-C2."
+    },
+    {
+      "rule_id": "japan_CLO02",
+      "text": "CLO 2: Understand models and properties for regular language. Source: B1-C5."
+    },
+    {
+      "rule_id": "japan_CLO03",
+      "text": "CLO 3: Understand models and properties for context-free language. Source: B1-C5."
+    }
+  ],
+  "socio_communicative_norms": [
+    {
+      "rule_id": "japan_SCN01",
+      "text": "Intercultural skills are an explicit course competency (checked in B1). Course taught in Japanese; students in an international research university context. Source: B1-COMP."
+    },
+    {
+      "rule_id": "japan_SCN02",
+      "text": "100 minutes preparation and 100 minutes review expected per class — high independent study expectation. Source: B1-PREP."
+    },
+    {
+      "rule_id": "japan_SCN03",
+      "text": "All synthetic learner interactions use English as the controlled language (H-CC-01, approved 2026-11-28). This does not imply English is the instructional language."
+    }
+  ]
+}

@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IBM watsonx credentials — never commit live keys
+watsonx_config.env
+*.env.local
+
+# IBM Bob workspace
+.bob/

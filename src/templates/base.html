@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}IBM SkillsBuild AI Experiential Learning Lab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% if presentation_mode is defined and presentation_mode %}presentation-mode{% endif %}">
+
+  <!-- ===== Persistent Guardrail Status Bar ===== -->
+  <div class="guardrail-bar" id="guardrailBar" role="status" aria-label="System guardrail status">
+    <span class="guardrail-label">⬛ GUARDRAIL</span>
+    <span class="guardrail-item"><strong>Mode:</strong> {{ guardrail.mode }}</span>
+    <span class="guardrail-sep">·</span>
+    <span class="guardrail-item"><strong>Scope:</strong> {{ guardrail.scope }}</span>
+    <span class="guardrail-sep">·</span>
+    <span class="guardrail-item guardrail-oversight"><strong>Oversight:</strong> {{ guardrail.oversight }}</span>
+  </div>
+
+  <!-- ===== Top Header Bar ===== -->
+  <header class="top-header">
+    <div class="top-header-brand">
+      <span class="top-header-org">Intelligent Tutors R Us</span>
+      <span class="top-header-sep">|</span>
+      <span class="top-header-lab">IBM SkillsBuild AI Experiential Learning Lab</span>
+    </div>
+    <button class="btn-presentation top-presentation-btn" onclick="togglePresentation()" id="presentationBtn" title="Toggle Presentation View">
+      ⛶ Presentation View
+    </button>
+  </header>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="main-nav" role="navigation" aria-label="Main navigation">
+    <ul class="nav-tabs" role="tablist">
+      <li role="presentation">
+        <a href="{{ url_for('landing') }}"
+           class="nav-tab {% if active_tab is not defined or active_tab == 'home' %}active{% endif %}"
+           role="tab">Home</a>
+      </li>
+      <li role="presentation">
+        <a href="{{ url_for('research_overview') }}"
+           class="nav-tab {% if active_tab == 'research' %}active{% endif %}"
+           role="tab">Research Overview</a>
+      </li>
+      <li role="presentation">
+        <a href="{{ url_for('visual_frameworks') }}"
+           class="nav-tab {% if active_tab == 'visuals' %}active{% endif %}"
+           role="tab">Visual Frameworks</a>
+      </li>
+      <li role="presentation">
+        <a href="{{ url_for('curriculum_library') }}"
+           class="nav-tab {% if active_tab == 'curriculum' %}active{% endif %}"
+           role="tab">Curriculum &amp; Evidence Library</a>
+      </li>
+      <li role="presentation">
+        <a href="{{ url_for('agent_simulation') }}"
+           class="nav-tab {% if active_tab == 'simulation' %}active{% endif %}"
+           role="tab">Agent Simulation</a>
+      </li>
+      <li role="presentation">
+        <a href="{{ url_for('results_analysis') }}"
+           class="nav-tab {% if active_tab == 'results' %}active{% endif %}"
+           role="tab">Results &amp; Analysis</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <main class="main-content" id="mainContent">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="main-footer">
+    <div class="footer-bio-row">
+      <div class="footer-bio-card">
+        <div class="footer-bio-name">Andre Kenneth Chase Randall</div>
+        <div class="footer-bio-detail">Ph.D. Candidate, Computer Science</div>
+        <div class="footer-bio-detail">Manning College of Information &amp; Computer Sciences</div>
+        <div class="footer-bio-detail">University of Massachusetts Amherst</div>
+      </div>
+      <div class="footer-brand-card">
+        <div class="footer-brand-logo">Intelligent Tutors R Us</div>
+        <div class="footer-brand-sub">IBM SkillsBuild AI Experiential Learning Lab</div>
+      </div>
+    </div>
+    <div class="footer-ibm-strip">
+      <span class="ibm-logo-text">IBM</span>
+      <span class="ibm-strip-label">Developed with IBM Technology</span>
+      <span class="ibm-tech-chip">IBM Bob <span class="chip-sub">(Development)</span></span>
+      <span class="ibm-tech-chip">watsonx.ai <span class="chip-sub">(Model Execution)</span></span>
+      <span class="ibm-tech-chip">IBM Granite <span class="chip-sub">(Model Inference)</span></span>
+    </div>
+    <p class="footer-note">All evaluations use synthetic learner simulation. Benchmark results are deterministic (Demo Mode). No IBM credentials required for Demo Mode.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

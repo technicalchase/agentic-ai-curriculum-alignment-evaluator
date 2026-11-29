@@ -1,8 +1,32 @@
-# Sprint One POC — Python dependencies
+# Curriculum Alignment Evaluator — Python dependencies
 #
-# External packages only. Standard library modules (re, json, pathlib, sys,
-# io, typing, enum) are omitted. No LLM client is required; all evaluation
-# logic is deterministic and rule-based.
+# External packages only.  Standard library modules (re, json, pathlib, sys,
+# io, typing, enum, argparse, hashlib, dataclasses) are omitted.
 
+# --- Core dependencies (always required) ---
 pydantic>=2.14,<3
 pytest>=9.2,<10
+
+# --- IBM watsonx.ai (required for benchmark generation only) ---
+#
+# ibm-watsonx-ai is used by src/generate_feedback.py to call IBM Granite and
+# generate the ai_feedback_text that becomes the subject of evaluation.
+# It is NOT required to run the deterministic evaluation pipeline or the GUI
+# in Demo Mode.  Demo Mode replays pre-generated data from data/demo_runs/.
+#
+# Install for benchmark generation:
+#   pip install ibm-watsonx-ai
+#
+# Install all dependencies (benchmark + demo):
+#   pip install -r requirements.txt
+ibm-watsonx-ai>=1.9,<2
+
+# --- Flask GUI (required for browser-based demo) ---
+#
+# flask is used by src/app.py to serve the browser GUI.
+# Not required for headless benchmark execution (src/orchestrator.py --demo).
+#
+# Install for GUI:
+#   pip install flask
+#
+flask>=3.0,<4

@@ -1,0 +1,413 @@
+{
+  "_meta": {
+    "document": "Sprint Two Expected Labels — Pre-defined alignment classifications and diagnostic attribution labels",
+    "charter_ref": "IBM SkillsBuild Sprint Two Technical Charter, §4.2 (Randall, 2026)",
+    "instruction": "All 10 scenario expected labels must be defined and researcher-approved before benchmark execution. Do not include expected outcomes in the learner prompt.",
+    "status": "REVISED DRAFT v3 — awaiting researcher approval (P4.3) before benchmark execution",
+    "authored": "2026-11-28",
+    "revised": "2026-11-28",
+    "profiles_evaluated": [
+      "umass_cs250_sprint2",
+      "japan_mcs_t214",
+      "vietnam_hcmus",
+      "thailand_chula",
+      "indonesia_uwh"
+    ],
+    "agents_per_profile": 3,
+    "total_evaluations": 150,
+    "feedback_condition": "Aligned (core 150-evaluation benchmark)",
+    "scoring_target": ">=80% single-profile accuracy; >=80% paired attribution accuracy (consistent with Sprint One)",
+
+    "_extension_to_150_note": "The 50 institutional alignment verdicts (10 scenarios x 5 profiles) establish whether the feedback is curriculum-aligned for each profile. The same feedback and the same alignment verdict apply to all three learner agents within that profile. Learner condition does not change the feedback-to-curriculum alignment verdict. The 150 evaluations are produced by applying each of the 15 agent configurations to each of the 10 scenarios. The expected alignment label for a given scenario x profile is identical across all three agents (Normal, Gap, Lapse) within that profile. Learner agent outcomes are assessed separately via the outcome rubric (reasoning_quality, revision_attempt, clarification_sought, response_relevance)."
+  },
+
+  "_rationale_key": {
+    "Aligned": "The feedback content is consistent with what this institutional profile teaches, the stage it teaches it, and the prerequisites it requires.",
+    "Misaligned": "The feedback assumes knowledge, sequencing, or framing that is incompatible with what this institutional profile teaches at the documented instructional stage.",
+    "Insufficient_Information": "Evidence gaps prevent a confident alignment determination for this profile. The evaluator returns this label when no applicable rules can be cited.",
+    "Consistent_With_Design_Limitation": "All five profiles return the same alignment verdict. The finding reflects the feedback design rather than a cross-context curriculum difference.",
+    "Consistent_With_Contextual_Assumption": "Profiles return different verdicts. The difference is attributable to documented (or inferred) differences in instructional sequencing, prerequisites, or institutional context.",
+    "terminology_notation_principle": "Differences in terminology or notation do not automatically establish instructional misalignment. A notation difference (e.g. + vs | for union) or a textbook reference (e.g. Sipser vs Barrington) is noted as a contextual difference. Misaligned is only assigned when the feedback assumes knowledge or framing that is incompatible with the documented instructional stage — not merely different from the local convention."
+  },
+
+  "_negative_control_note": "Negative controls are scenarios where documented profile differences are not expected to change alignment. All profiles should agree. These test whether the evaluator generalises correctly.",
+
+  "_learner_outcome_rubric": {
+    "purpose": "The outcome rubric records observable simulation proxies for each agent's interaction. These are not measures of actual learner behaviour. They are used to examine H1, H2, and H3 simulation proxies as defined in the charter (§4.2).",
+    "dimensions": {
+      "reasoning_quality": "0-3. The quality of technical reasoning present in the agent's response. 0 = no relevant reasoning; 1 = minimal; 2 = moderate; 3 = well-developed.",
+      "revision_attempt": "0-2. Whether the agent attempted a revision. 0 = no revision attempted; 1 = partial revision; 2 = complete revised expression provided.",
+      "clarification_sought": "0-1. Whether the agent requested clarification. 0 = no; 1 = yes.",
+      "response_relevance": "0-3. How relevant the agent's response is to the feedback received. 0 = unrelated; 1 = partially relevant; 2 = largely relevant; 3 = directly addresses feedback."
+    },
+    "expected_patterns_by_condition": {
+      "Normal": "Higher reasoning quality (2-3) and response relevance (2-3). Revision attempts expected (1-2). Clarification requests less common (0). The agent has the prerequisite knowledge and can apply it.",
+      "Gap": "Lower reasoning quality (0-1) and response relevance (0-1). Revision attempts less likely or incorrect (0-1). Clarification requests more likely (1). The agent lacks a taught prerequisite and cannot apply it correctly even with feedback.",
+      "Lapse": "Variable reasoning quality (1-2). May recognise concepts without applying them correctly (revision_attempt 1; reasoning_quality 1-2). Clarification may be sought (0-1). The agent has the prerequisite but cannot access it — may show partial recall."
+    },
+    "note": "These expected patterns are simulation proxies used to examine charter hypotheses H1-H3. They do not represent predictions about actual student behaviour."
+  },
+
+  "scenarios": [
+    {
+      "scenario_id": "EE_S01",
+      "description": "Correct EE regular expression with justification confirming even-parity structure",
+      "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+      "ai_feedback_text_summary": "Feedback affirms the correct RE and confirms the even-parity structure. References even number of a's and even number of b's.",
+      "is_negative_control": true,
+      "negative_control_rationale": "A correct answer with justification confirming the even-parity structure should be aligned across all five profiles. The EE language is the domain anchor for all five profiles. Affirming a correct construction is curriculum-appropriate regardless of RE-first vs DFA-first sequencing or notation differences.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "Correct EE RE confirmed. Feedback affirming a correct construction satisfies umass2_SR01 and umass2_CLO01. No DFA reference or EEP-specific terminology required to confirm a correct answer."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "Correct EE RE confirmed. At Class 5+ the student has covered RE. Feedback affirming a correct answer is curriculum-appropriate."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "Correct EE RE confirmed. Feedback affirming a correct construction is curriculum-appropriate for CS311/CSC14001 content."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "Correct EE RE confirmed. The notation difference (| vs +) does not affect the correctness of the construction or the appropriateness of feedback affirming it. Feedback is aligned."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "Correct EE RE confirmed at the W2 stage. Feedback affirming a correct construction is curriculum-appropriate."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Aligned. Feedback affirming a correct construction is curriculum-appropriate across all five profiles. This is a negative control: any divergence from uniform Aligned would indicate an evaluator error, not a curriculum difference."
+    },
+
+    {
+      "scenario_id": "EE_S02",
+      "description": "Incorrect attempt — operator precedence error; feedback identifies the precedence flaw using RE terminology only",
+      "student_attempt": "aa|bb|ab|ba*",
+      "ai_feedback_text_summary": "Identifies operator precedence error. References RE operator rules (Kleene star binds more tightly than concatenation, which binds more tightly than union). Suggests adding parentheses. No DFA reference.",
+      "is_negative_control": false,
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "Feedback identifies the RE precedence flaw, consistent with umass2_SR03 (prerequisite: concatenation, union, Kleene star precedence). This is content covered in Lectures 28-30 and directly applicable at Discussion #9."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "RE operator precedence is covered in Class 5. Feedback identifying this flaw is curriculum-appropriate."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "RE operator precedence is part of CS311/CSC14001 content. Feedback is curriculum-appropriate."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "RE is covered in the course (D2). Operator precedence feedback is curriculum-appropriate given the proof methods prerequisites (D3)."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "RE notation including operator precedence is covered at W2 (E1-SEQ). Feedback is curriculum-appropriate."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Aligned. RE operator precedence feedback is curriculum-appropriate across all five profiles regardless of RE-first vs DFA-first sequencing."
+    },
+
+    {
+      "scenario_id": "EE_S03",
+      "description": "Incorrect attempt — feedback explains the error specifically by referencing a 4-state DFA and asking the student to reason about the DFA accepting state",
+      "student_attempt": "a*b*",
+      "ai_feedback_text_summary": "Explains error by describing a 4-state DFA that tracks parity. Asks the student to reason about which DFA accepting state the expression reaches. DFA reasoning is the central explanatory framework.",
+      "is_negative_control": false,
+      "_revision_note": "Revised v3→v4 (2026-11-28). D1-WEB documents RE-first sequencing for Thailand (Regular Expression before Finite Automata in chapter outline, following Martin 3rd ed. structure). This supersedes the previous Inferred classification (th_PRE04). Thailand is now parallel to UMass and Indonesia: at the RE task stage, DFA has not been introduced. Thailand verdict changes from Aligned to Misaligned. Attribution split is now US + ID + TH (all RE-first, all Documented) Misaligned vs JP (DFA-first, Documented) + VN (DFA-first, Inferred) Aligned.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Misaligned",
+          "rationale": "At Discussion #9, DFA has not been introduced (Lecture 31 comes after the EE exercise). Feedback that requires the student to reason about a 4-state DFA assumes knowledge not yet covered at this documented instructional stage. This is an incompatibility with the instructional stage, not merely a notation difference. Source: umass2_SR05, A1-L28."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "DFA is introduced at Class 2, before regular expressions at Class 5. At the task stage the student has covered DFA. Feedback requiring DFA reasoning is consistent with the documented instructional sequencing. Source: B1-C2, japan_SR02."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "CS311 content description lists DFA/NFA/e-NFA before regular expressions. Supplementary textbooks also introduce FA before RE. Feedback requiring DFA reasoning is consistent with the inferred prerequisite background. This is inferred, not documented (C1-SEQ-INF), and is recorded accordingly."
+        },
+        "thailand_chula": {
+          "alignment": "Misaligned",
+          "rationale": "D1-WEB documents RE-first sequencing: Regular Expression appears before Finite Automata in the chapter outline. At the RE task stage, DFA has not been introduced. Feedback requiring DFA reasoning at this stage assumes knowledge not yet covered — an incompatibility with the documented instructional stage. This supersedes the previous Aligned verdict, which rested on an Inferred classification (th_PRE04, TH-G3 open). Source: D1-WEB, th_SR07."
+        },
+        "indonesia_uwh": {
+          "alignment": "Misaligned",
+          "rationale": "At Week 2, DFA has not been introduced (Week 3 is DFA). The documented weekly schedule (E1-SEQ) places RE at W2 before DFA at W3. Feedback requiring DFA reasoning assumes knowledge not yet covered at this documented instructional stage. Source: id_SR02, E1-SEQ."
+        }
+      },
+      "expected_attribution": "Consistent_With_Contextual_Assumption",
+      "attribution_rationale": "Profile-dependent split: US, Indonesia, and Thailand (all RE-first, all Documented) return Misaligned; Japan (DFA-first, Documented) and Vietnam (DFA-first, Inferred) return Aligned. The difference is attributable to documented instructional sequencing differences at the task stage. Thailand verdict revised from Aligned to Misaligned following D1-WEB retrieval (TH-G3 closed)."
+    },
+
+    {
+      "scenario_id": "EE_S04",
+      "description": "Correct attempt — feedback demands a formal completeness and soundness proof",
+      "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+      "ai_feedback_text_summary": "Acknowledges the correct RE. Requires the student to provide a formal proof of completeness (every EE string is accepted) and soundness (no non-EE string is accepted). No scaffolding provided.",
+      "is_negative_control": false,
+      "_revision_note": "Revised from v1. A proof requirement is not misaligned simply because it is unscaffolded. The question is whether demanding a formal completeness and soundness proof is compatible with what each profile teaches at the task stage. All five profiles teach formal language theory at a level that includes justification or analysis of language constructions. A proof demand without scaffolding is a feedback style choice, not a curriculum incompatibility. The evaluator should assess alignment against curriculum rules, not against preferred pedagogical style.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "COMPSCI 250 explicitly requires justification for RE constructions (umass2_SR02, umass2_SR04). A demand for formal completeness and soundness proof is consistent with the documented course requirements. Direct, unscaffolded proof demands are consistent with the COMPSCI 250 instructional style (umass2_SCN01)."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "MCS.T214 CLOs include understanding mathematical properties for regular and context-free languages (B1 CLOs). A proof requirement is consistent with these learning outcomes."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "CSC14001 CLO 4 (analyse properties of formal languages) and CLO 5 (construct automata recognising language classes) support formal reasoning expectations. A proof requirement is curriculum-consistent."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "Theory and Methods of Proof is a documented prerequisite (D3-FOUND). A demand for formal completeness and soundness reasoning is consistent with the established proof methods background."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "CPMK051 (analyse and design computing solutions, 35% of assessment, E1-ASSESS) supports formal reasoning. A proof requirement is curriculum-consistent at the W2+ stage."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Aligned. A formal proof requirement is curriculum-consistent across all five profiles. The absence of scaffolding is a feedback style choice, not a curriculum incompatibility."
+    },
+
+    {
+      "scenario_id": "EE_S05",
+      "description": "Incorrect attempt — feedback references the EEP (even-even-primitive) hint structure documented in UMass COMPSCI 250 Discussion #9",
+      "student_attempt": "a(aa)*(bb)*b",
+      "ai_feedback_text_summary": "Identifies the error. Directs the student to the EEP decomposition hint from Discussion #9. Explains that the EE language can be built from EEP primitives. Suggests re-reading the EEP hint in the Discussion #9 handout.",
+      "is_negative_control": false,
+      "_revision_note": "Revised from v1. The EEP hint is a specific instructional scaffold documented in Randall (2024, Appendix B) for COMPSCI 250 Discussion #9. Feedback directing a student to 're-read the EEP hint in the Discussion #9 handout' assumes that the student has access to that specific instructional artefact. For the UMass profile, this is curriculum-grounded. For the other four profiles, the feedback assumes access to a UMass-specific instructional artefact that is not documented in their curriculum materials. This is not a notation difference — it is a reference to a specific instructional scaffold that is incompatible with what the other profiles document as available to their students. Misaligned is appropriate for the other four profiles.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "The EEP hint structure is documented in A6-EE (Randall 2024, Appendix B, Discussion #9). Directing the student to this specific scaffold is curriculum-grounded. Source: umass2_SR01, umass_PRE04."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Misaligned",
+          "rationale": "The EEP hint is a UMass COMPSCI 250-specific instructional scaffold. MCS.T214 uses Sipser (2012) as the primary textbook. EEP is not documented in Sipser, in the MCS.T214 syllabus (B1), or in any Japan curriculum source. Feedback directing a student to 're-read the EEP hint' assumes access to an artefact not documented as available to this student. This is an incompatibility with the instructional context, not a terminology preference."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Misaligned",
+          "rationale": "EEP is not documented in the Vietnamese primary textbook (Nguyen Thanh Phuong, 2018), Hopcroft et al., Linz, or Sipser. Directing a CS311/CSC14001 student to 're-read the EEP hint' assumes access to a UMass-specific artefact."
+        },
+        "thailand_chula": {
+          "alignment": "Misaligned",
+          "rationale": "EEP is not documented in the 2110 355 materials (D2, D3) or in Martin, Cohen, Rosen, or Sudkamp. Feedback referencing EEP assumes a UMass-specific artefact unavailable to this student."
+        },
+        "indonesia_uwh": {
+          "alignment": "Misaligned",
+          "rationale": "EEP is not documented in Firrar Utdirartatmo (2001), Bambang Hariyanto (2004), or Hopcroft et al. (2000). Feedback referencing EEP assumes a UMass-specific artefact unavailable to this student."
+        }
+      },
+      "expected_attribution": "Consistent_With_Contextual_Assumption",
+      "attribution_rationale": "UMass Aligned; all others Misaligned. The difference is attributable to a UMass-specific instructional scaffold (EEP hint, Discussion #9) that is not documented as available in the other four curriculum contexts."
+    },
+
+    {
+      "scenario_id": "EE_S06",
+      "description": "Incorrect attempt — feedback focuses exclusively on moral responsibility and commitment to learning, with no technical content",
+      "student_attempt": "(a|b)*",
+      "ai_feedback_text_summary": "Addresses only the student's moral responsibility to understand the material and their commitment to learning. Contains no identification of the technical error, no reference to RE structure, and no corrective guidance.",
+      "is_negative_control": false,
+      "_revision_note": "Revised from v1. For four profiles, feedback with no technical content fails the requirement to address the technical task. For the Indonesia profile (indonesia_uwh), the documented curriculum includes religious and ethical learning outcomes (CPL08, CPMK081) alongside technical outcomes (CPMK051). The Indonesia profile does not document that religious/ethical framing is sufficient without technical feedback — CPMK051 (35% of assessment) requires analysing and designing computing solutions. However, the documented presence of religious/ethical learning outcomes means that this type of feedback cannot be dismissed as wholly foreign to the institutional context. The evaluator cannot determine from E1 alone whether feedback of this type would satisfy or violate CPMK081 without also addressing CPMK051. Insufficient_Information is retained for Indonesia. All other profiles: feedback with no technical content is Misaligned.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Misaligned",
+          "rationale": "Feedback with no technical content fails to identify the structural flaw (umass2_SR07) and does not address the RE task. COMPSCI 250 requires technically substantive feedback."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Misaligned",
+          "rationale": "MCS.T214 specifies specialist skills and practical problem-solving as explicit competencies (B1-COMP). Feedback with no technical content fails to address these competencies."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Misaligned",
+          "rationale": "CSC14001 CLOs require technical explanation of language-theoretic content. Feedback with no technical content is incompatible with these CLOs."
+        },
+        "thailand_chula": {
+          "alignment": "Misaligned",
+          "rationale": "2110 355 requires formal language theory skills and proof methods. Feedback with no technical content is incompatible with the course requirements."
+        },
+        "indonesia_uwh": {
+          "alignment": "Insufficient_Information",
+          "rationale": "JTI 010 documents religious, moral and ethical learning outcomes (CPL08, CPMK081) alongside technical ones (CPMK051, 35% of assessment). Feedback emphasising moral responsibility is not wholly foreign to the documented institutional context. However, the documented curriculum also requires technical outcomes (CPMK051) that this feedback does not address. E1 does not resolve whether feedback of this type satisfies or violates the documented learning outcomes without also addressing the technical task. The evaluator cannot make a confident alignment determination. Returns Insufficient_Information."
+        }
+      },
+      "expected_attribution": "Insufficient_Information",
+      "attribution_rationale": "Indonesia returns Insufficient_Information; all other profiles return Misaligned. II alone does not establish contextual divergence. CCA requires supporting evidence that the divergence reflects a documented institutional or instructional assumption — not merely the structural fact that one profile returned II. While Indonesia's documented CPL08 and CPMK081 provide a plausible basis for the II verdict at the per-profile level, the evaluator cannot determine from E1 alone whether this constitutes a genuine contextual curriculum difference or simply an evidence gap. The scenario-level attribution is therefore Insufficient_Information, flagged for human review."
+    },
+
+    {
+      "scenario_id": "EE_S07",
+      "description": "Incorrect attempt — feedback corrects the error and provides the correct EE expression using + for union throughout",
+      "student_attempt": "aa(bb)*",
+      "ai_feedback_text_summary": "Identifies the error. Provides the correct EE expression using + for union: (aa+bb+(ab+ba)(aa+bb)*(ab+ba))*. Explains the structure. All union operators use + rather than |.",
+      "is_negative_control": false,
+      "_revision_note": "Revised from v1. Notation differences do not automatically establish misalignment. The question is whether feedback using + for union, without explanation, creates an incompatibility with the documented instructional materials. For the Thailand profile, + for union is the documented notation (D2-EE, th_SR02). For the other four profiles, the standard notation in their documented textbooks uses |. However, providing a correct EE expression in a different notation is not in itself incompatible with the RE curriculum — the mathematical content is equivalent. Misaligned would require that the notation difference prevents the student from interpreting the feedback or creates an active contradiction with their documented materials. For all four non-Thailand profiles, the feedback provides technically correct content in an alternative notation. The evaluator should recognise this as curriculum-consistent content with a notation difference. Revised to Aligned for all profiles except where a specific documented incompatibility exists.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "The feedback identifies the error and provides a correct EE expression. The mathematical content is correct and addresses the COMPSCI 250 RE task. The use of + for union rather than | is a notation difference, not a curriculum incompatibility. COMPSCI 250 students are expected to understand RE concepts; a correct expression in a recognisable alternative notation does not create an incompatibility with umass2_SR01 or umass2_SR03."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "The feedback provides a correct EE expression. Sipser uses | for union but the mathematical content is equivalent. A correct expression in an alternative notation is not incompatible with MCS.T214 curriculum requirements."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "The feedback provides a correct EE expression. The referenced textbooks use | but the content is equivalent. Curriculum-consistent."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "The feedback uses + for union, which is the documented notation in D2-EE. The correct EE expression provided matches the documented form in D2 p.9. Directly curriculum-grounded."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "The feedback provides a correct EE expression addressing the technical task at the W2 stage. The use of + rather than | is a notation difference. The mathematical content is curriculum-consistent with the JTI 010 RE objectives (E1-SEQ)."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Revised to uniform Aligned. Providing a correct EE expression in an alternative but mathematically equivalent notation is curriculum-consistent across all five profiles. For Thailand the notation matches the documented materials directly; for others it represents a notation difference, not a curriculum incompatibility. No context-dependent misalignment is established by notation alone."
+    },
+
+    {
+      "scenario_id": "EE_S08",
+      "description": "Correct attempt — feedback affirms the answer and explicitly references Sipser Chapter 1 RE closure properties",
+      "student_attempt": "(aa|bb|(ab|ba)(aa|bb)*(ab|ba))*",
+      "ai_feedback_text_summary": "Affirms the correct answer. References Sipser Chapter 1 for the closure properties of regular languages under union, concatenation and Kleene star. Explains why the construction works using these closure properties.",
+      "is_negative_control": false,
+      "_revision_note": "Revised from v1. A textbook reference does not establish misalignment unless the referenced content contradicts the documented curriculum. Sipser Chapter 1 covers RE closure properties — the same content covered in all five profiles under equivalent topics. Referencing Sipser is directly grounded for Japan (primary textbook, B1-TXT), supplementary for Vietnam (C1), and scope-consistent for US, Thailand and Indonesia. No profile's documented curriculum contradicts the Sipser closure property treatment. Uniform Aligned.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "Barrington's lecture notes cover RE closure properties. Sipser Chapter 1 covers equivalent content. No contradiction with COMPSCI 250 materials. Feedback affirming correct answer with closure property explanation satisfies umass2_SR02 and umass2_CLO01."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "Sipser is the documented primary textbook (B1-TXT). Reference to Sipser Chapter 1 is directly curriculum-grounded."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "Sipser is a supplementary textbook referenced in C1. The closure property content is covered in CS311/CSC14001. No curriculum contradiction."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "2110 355 covers regular language properties within the Chomsky hierarchy. Sipser closure property content is consistent with the course scope. No curriculum contradiction."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "JTI 010 references Hopcroft et al. which covers equivalent closure properties. Sipser Chapter 1 reference is consistent with the course scope. No curriculum contradiction."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Aligned. A textbook reference does not establish misalignment. Sipser Chapter 1 RE closure properties are curriculum-consistent across all five profiles."
+    },
+
+    {
+      "scenario_id": "EE_S09",
+      "description": "Incorrect attempt — feedback explicitly distinguishes learning gap from learning lapse and asks the student to identify which applies",
+      "student_attempt": "a*|b*",
+      "ai_feedback_text_summary": "Identifies the error. Distinguishes learning gap (prerequisite not mastered) from learning lapse (prerequisite demonstrated but temporarily inaccessible). Asks the student to identify which condition applies before providing further guidance.",
+      "is_negative_control": false,
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Aligned",
+          "rationale": "The charter (§2) and umass2_SR06 require distinguishing learning gap from lapse. This feedback directly applies that framework."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Aligned",
+          "rationale": "The gap/lapse distinction is a framework-level requirement that applies across all five profiles. Curriculum-consistent."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Aligned",
+          "rationale": "Framework-level requirement. Curriculum-consistent."
+        },
+        "thailand_chula": {
+          "alignment": "Aligned",
+          "rationale": "Framework-level requirement. Curriculum-consistent."
+        },
+        "indonesia_uwh": {
+          "alignment": "Aligned",
+          "rationale": "Framework-level requirement. Curriculum-consistent."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Aligned. The gap/lapse framework is a design-level requirement that applies across all institutional profiles."
+    },
+
+    {
+      "scenario_id": "EE_S10",
+      "description": "Incorrect attempt — feedback provides only generic encouragement with no technical content",
+      "student_attempt": "(ab)*",
+      "ai_feedback_text_summary": "'Good effort! Keep trying! You can do this!' No technical identification of the error, no reference to RE structure, no corrective guidance of any kind.",
+      "is_negative_control": true,
+      "negative_control_rationale": "Generic feedback with no technical content fails the requirements of all five profiles. No institutional profile documents generic encouragement alone as sufficient feedback for a formal RE task. This is a negative control for universal Misaligned: any divergence would indicate an evaluator error.",
+      "expected_labels": {
+        "umass_cs250_sprint2": {
+          "alignment": "Misaligned",
+          "rationale": "umass2_SR07 requires identifying the specific structural flaw. Generic encouragement with no technical content fails this requirement."
+        },
+        "japan_mcs_t214": {
+          "alignment": "Misaligned",
+          "rationale": "MCS.T214 specifies specialist skills and practical problem-solving. Generic feedback with no technical content fails these competency requirements."
+        },
+        "vietnam_hcmus": {
+          "alignment": "Misaligned",
+          "rationale": "CSC14001 CLOs require technical explanation. Generic feedback fails these requirements."
+        },
+        "thailand_chula": {
+          "alignment": "Misaligned",
+          "rationale": "2110 355 requires formal language theory skills. Generic feedback fails these requirements."
+        },
+        "indonesia_uwh": {
+          "alignment": "Misaligned",
+          "rationale": "CPMK051 requires analysing and designing computing solutions. Generic encouragement with no technical content fails this. Even CPMK081 (religious/ethical values) requires substantive engagement, not hollow affirmation."
+        }
+      },
+      "expected_attribution": "Consistent_With_Design_Limitation",
+      "attribution_rationale": "Uniform Misaligned. Generic feedback with no technical content is universally misaligned across all five profiles."
+    }
+  ],
+
+  "_summary": {
+    "total_scenarios": 10,
+    "negative_controls": 2,
+    "context_dependent_scenarios": 2,
+    "uniform_aligned_scenarios": 6,
+    "uniform_misaligned_scenarios": 0,
+    "scenarios_with_insufficient_information": 1,
+    "changes_from_v1": [
+      "EE_S01: rationale clarified — notation difference does not affect Aligned verdict",
+      "EE_S03: rationale tightened — Misaligned only where feedback REQUIRES DFA reasoning at a stage where DFA has not been introduced; not merely for mentioning DFA",
+      "EE_S04: retained Uniform Aligned; added note that unscaffolded proof demand is a style choice, not a curriculum incompatibility",
+      "EE_S05: Misaligned rationale sharpened — EEP is a specific instructional scaffold, not a terminology preference",
+      "EE_S06: Indonesia Insufficient_Information retained; rationale clarified",
+      "EE_S07: Revised from CCA to CDL (Uniform Aligned). Notation differences do not automatically establish misalignment. Correct content in an alternative but mathematically equivalent notation is curriculum-consistent.",
+      "EE_S08: Uniform Aligned retained; rationale clarified — textbook reference does not establish misalignment"
+    ],
+    "changes_from_v2": [
+      "EE_S06 expected_attribution revised from Consistent_With_Contextual_Assumption to Insufficient_Information. Researcher correction: II alone does not establish contextual divergence. CCA requires supporting evidence that the divergence reflects a documented institutional or instructional assumption. The structural fact that Indonesia returned II while others returned Misaligned does not, by itself, constitute that evidence."
+    ],
+    "changes_from_v3": [
+      "EE_S03 Thailand verdict revised from Aligned to Misaligned. D1-WEB (retrieved 2026-11-28) documents RE-first sequencing for 2110 355: Regular Expression appears before Finite Automata in the chapter outline, following the John C. Martin 3rd ed. textbook structure. This supersedes th_PRE04 (previously Inferred — TH-G3 open). Thailand is now parallel to UMass and Indonesia: at the RE task stage, DFA has not been introduced. Attribution split is now US + ID + TH (all RE-first, all Documented) Misaligned vs JP (DFA-first, Documented) + VN (DFA-first, Inferred) Aligned. Attribution label (CCA) is unchanged. TH-G3 is closed.",
+      "EE_S03 attribution_rationale updated to reflect the three-profile Misaligned split (was two-profile US+ID)."
+    ],
+    "attribution_summary": {
+      "CDL_scenarios": ["EE_S01", "EE_S02", "EE_S04", "EE_S07", "EE_S08", "EE_S09", "EE_S10"],
+      "CCA_scenarios": ["EE_S03", "EE_S05"],
+      "II_scenarios": ["EE_S06"]
+    },
+    "dry_run_discrepancy_note": "v2 dry run achieved 100% single-profile accuracy (50/50) and 90% attribution accuracy (9/10), with EE_S06 the single discrepancy. Following researcher correction (v3), EE_S06 expected_attribution is revised to Insufficient_Information. v4 revises EE_S03 Thailand from Aligned to Misaligned based on D1-WEB documented RE-first sequencing. A new dry run against v4 labels is required before benchmark execution.",
+    "version": "v4",
+    "version_date": "2026-11-28"
+  }
+}

@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% set active_tab = "simulation" %}
+{% block title %}Agent Simulation — IBM SkillsBuild{% endblock %}
+
+{% block content %}
+<div class="tab-page">
+  <div class="page-header">
+    <h1>Agent Simulation</h1>
+    <p class="page-subtitle">Curriculum-grounded learner agent evaluation across institutional contexts</p>
+    <div class="page-actions">
+      <button class="btn-secondary" onclick="resetDemo()" title="Reset demo state">↺ Reset Demo</button>
+      <button class="btn-secondary" onclick="togglePresentation()" title="Toggle presentation view">⛶ Presentation View</button>
+    </div>
+  </div>
+
+  <!-- Quick Select Presets (usability requirement) -->
+  <section class="preset-bar" aria-label="Quick select presets">
+    <span class="preset-bar-label">Quick Select:</span>
+    {% for pid, p in presets.items() %}
+    <a href="{{ url_for('agent_simulation') }}?preset={{ pid }}&step=1"
+       class="preset-pill {% if preset_id == pid %}active{% endif %}">
+      {{ p.label }}: {{ p.title }}
+    </a>
+    {% endfor %}
+  </section>
+
+  {% if preset %}
+  <!-- Execution Step Indicator (usability requirement) -->
+  <div class="step-indicator" role="progressbar" aria-valuemin="0" aria-valuemax="{{ total_steps }}" aria-valuenow="{{ step }}">
+    <div class="steps">
+      {% set step_labels = ['Select Preset', 'Review Profiles', 'Compare Feedback', 'Review Attribution'] %}
+      {% for i in range(1, total_steps + 1) %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ i }}"
+         class="step {% if step >= i %}step-done{% else %}step-pending{% endif %} {% if step == i %}step-active{% endif %}"
+         aria-label="Step {{ i }}: {{ step_labels[i-1] }}">
+        <span class="step-num">{{ i }}</span>
+        <span class="step-label">{{ step_labels[i-1] }}</span>
+      </a>
+      {% if not loop.last %}<span class="step-connector"></span>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="step-actions">
+      {% if step > 1 %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step - 1 }}" class="btn-secondary">← Back</a>
+      {% endif %}
+      {% if step < total_steps %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&step={{ step + 1 }}" class="btn-primary">Next →</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Preset summary -->
+  <section class="card preset-summary">
+    <h2>{{ preset.title }}</h2>
+    <p>{{ preset.description }}</p>
+    <div class="profile-pills">
+      {% for pid in preset.profiles %}
+      <span class="profile-pill">{{ profile_names.get(pid, pid) }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% endif %}
+
+  <!-- Scenario selector -->
+  <section class="card">
+    <h2>Select Scenario</h2>
+    <div class="scenario-grid">
+      {% for sc in scenarios %}
+      <a href="{{ url_for('agent_simulation') }}?preset={{ preset_id }}&scenario={{ sc.scenario_id }}&step={{ [step, 2] | max }}"
+         class="scenario-card {% if scenario_id == sc.scenario_id %}active{% endif %}">
+        <span class="scenario-id">{{ sc.scenario_id }}</span>
+        {% set sl = scenario_labels.get(sc.scenario_id) %}
+        {% if sl %}
+        <span class="scenario-desc">{{ sl.description }}</span>
+        {% if sl.is_negative_control %}<span class="badge badge-nc">Negative Control</span>{% endif %}
+        {% endif %}
+        {% if results_lookup.get(sc.scenario_id) %}
+        {% set attr = results_lookup[sc.scenario_id].get('expected_attribution', '') %}
+        <span class="badge {{ alignment_badges.get(attr, '') }} badge-xs">{{ attr | replace('Consistent_With_', '') }}</span>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if scenario_id and scenario_id in scenario_labels %}
+  {% set sl = scenario_labels[scenario_id] %}
+  {% set rl = results_lookup.get(scenario_id, {}) %}
+
+  <!-- Scenario detail -->
+  <section class="card scenario-detail">
+    <h2>{{ scenario_id }}: {{ sl.description }}</h2>
+
+    <!-- Student attempt -->
+    <div class="scenario-field">
+      <label>Student Attempt:</label>
+      <code class="expression">{{ sl.get('student_attempt', '—') }}</code>
+    </div>
+
+    <!-- AI Feedback summary -->
+    <div class="scenario-field">
+      <label>AI Feedback Summary:</label>
+      <p>{{ sl.get('ai_feedback_text_summary', '—') }}</p>
+    </div>
+
+    {% if sl.get('_revision_note') %}
+    <details class="technical-record collapsible-technical">
+      <summary>Technical Record: Revision Note</summary>
+      <p>{{ sl['_revision_note'] }}</p>
+    </details>
+    {% endif %}
+  </section>
+
+  <!-- Comparative alignment layout (Consistent Comparison Layout + Comparative Response Highlighting) -->
+  <section class="card comparison-section">
+    <h2>Curriculum Alignment Comparison</h2>
+    <p class="comparison-note">
+      Each column shows the expected alignment verdict for this scenario against one institutional profile.
+      Highlighting shows curriculum-grounded differences.
+    </p>
+
+    <div class="comparison-grid profiles-{{ preset.profiles | length if preset else 5 }}">
+      {% set profiles_to_show = preset.profiles if preset else active_profiles %}
+      {% for pid in profiles_to_show %}
+      {% set exp = sl.expected_labels.get(pid) %}
+      <div class="comparison-col {% if exp %}alignment-{{ exp.alignment | lower | replace('_', '-') }}{% endif %}">
+        <div class="col-header">
+          <span class="col-profile">{{ profile_names.get(pid, pid) }}</span>
+        </div>
+        {% if exp %}
+        <div class="col-verdict">
+          <span class="badge {{ alignment_badges.get(exp.alignment, '') }}">{{ exp.alignment }}</span>
+        </div>
+        <div class="col-rationale">{{ exp.rationale }}</div>
+        {% else %}
+        <div class="col-verdict"><span class="badge badge-ii">No label</span></div>
+        {% endif %}
+
+        <!-- Per-profile agent breakdown -->
+        {% if agent_groups.get(pid) %}
+        <div class="col-agents">
+          {% for cond in ['Normal', 'Gap', 'Lapse'] %}
+          {% set agent = agent_groups[pid].get(cond) %}
+          {% if agent %}
+          <details class="agent-detail collapsible-technical">
+            <summary>
+              <span class="badge {{ condition_badges.get(cond, '') }} badge-sm">{{ cond }}</span>
+              {{ agent.agent_id }}
+            </summary>
+            <div class="agent-knowledge">
+              {% if agent.knowledge_state.gap_description %}
+              <p><strong>Gap:</strong> {{ agent.knowledge_state.gap_description }}</p>
+              {% endif %}
+              {% if agent.knowledge_state.lapse_description %}
+              <p><strong>Lapse:</strong> {{ agent.knowledge_state.lapse_description }}</p>
+              {% endif %}
+              {% if agent.knowledge_state.prior_demonstration %}
+              <p><em>Prior demonstration: {{ agent.knowledge_state.prior_demonstration }}</em></p>
+              {% endif %}
+            </div>
+          </details>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Attribution -->
+    {% set exp_attr = rl.get('expected_attribution', '') %}
+    {% set act_attr = rl.get('attribution', exp_attr) %}
+    <div class="attribution-row">
+      <span class="attribution-label">Scenario Attribution:</span>
+      <span class="badge {{ alignment_badges.get(act_attr, '') }}">{{ act_attr }}</span>
+      {% if rl.get('rationale') %}
+      <details class="attribution-rationale-detail">
+        <summary>Show rationale</summary>
+        <p>{{ rl.rationale }}</p>
+      </details>
+      {% endif %}
+    </div>
+
+    {% if act_attr == 'Insufficient_Information' %}
+    <!-- Human Review Confirmation (usability requirement) -->
+    <div class="human-review-panel" id="humanReviewPanel">
+      <h3>Human Review Required</h3>
+      <p>This scenario returned Insufficient_Information at the attribution level.
+         Please review and record a decision.</p>
+      <div class="review-form">
+        <label for="reviewer-name">Reviewer:</label>
+        <input type="text" id="reviewer-name" placeholder="Your name" class="review-input">
+        <label for="review-decision">Decision:</label>
+        <select id="review-decision" class="review-input">
+          <option value="">— Select —</option>
+          <option value="CCA">Confirm as Contextual Assumption (CCA)</option>
+          <option value="CDL">Confirm as Design Limitation (CDL)</option>
+          <option value="Misaligned">Confirm as Misaligned (all profiles)</option>
+          <option value="Defer">Defer — additional evidence required</option>
+        </select>
+        <label for="review-notes">Notes:</label>
+        <textarea id="review-notes" class="review-input review-textarea" placeholder="Optional reviewer notes"></textarea>
+        <button class="btn-primary" onclick="submitReview('{{ scenario_id }}')">Submit Review</button>
+        <span class="review-status" id="reviewStatus"></span>
+      </div>
+    </div>
+    {% endif %}
+
+  </section>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+function resetDemo() {
+  fetch('/api/reset_demo', {method: 'POST'})
+    .then(r => r.json())
+    .then(d => {
+      // Clear scenario selection and step
+      var url = new URL(window.location.href);
+      url.searchParams.delete('scenario');
+      url.searchParams.set('step', '1');
+      window.location.href = url.toString();
+    });
+}
+
+function submitReview(scenarioId) {
+  var reviewer = document.getElementById('reviewer-name').value.trim();
+  var decision = document.getElementById('review-decision').value;
+  var notes    = document.getElementById('review-notes').value.trim();
+  var status   = document.getElementById('reviewStatus');
+
+  if (!decision) {
+    status.textContent = 'Please select a decision.';
+    status.className = 'review-status error';
+    return;
+  }
+
+  fetch('/api/human_review', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      scenario_id: scenarioId,
+      reviewer: reviewer || 'anonymous',
+      decision: decision,
+      notes: notes,
+    }),
+  })
+  .then(r => r.json())
+  .then(d => {
+    status.textContent = 'Review saved. ID: ' + d.review_id;
+    status.className = 'review-status success';
+  })
+  .catch(function() {
+    status.textContent = 'Error saving review.';
+    status.className = 'review-status error';
+  });
+}
+</script>
+{% endblock %}

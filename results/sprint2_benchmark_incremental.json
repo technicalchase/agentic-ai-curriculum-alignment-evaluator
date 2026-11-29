@@ -1,0 +1,2332 @@
+[
+  {
+    "scenario_id": "EE_S01",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S01",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S02",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S02",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S03",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S03",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Contextual_Assumption",
+    "comparative_rationale": "Profiles Aligned: ['japan_mcs_t214', 'vietnam_hcmus']. Profiles Misaligned: ['indonesia_uwh', 'thailand_chula', 'umass_cs250_sprint2']. The feedback produces different alignment outcomes across curriculum contexts, consistent with a contextual assumption embedded in the feedback design."
+  },
+  {
+    "scenario_id": "EE_S04",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S04",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S05",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S05",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Contextual_Assumption",
+    "comparative_rationale": "Profiles Aligned: ['umass_cs250_sprint2']. Profiles Misaligned: ['indonesia_uwh', 'japan_mcs_t214', 'thailand_chula', 'vietnam_hcmus']. The feedback produces different alignment outcomes across curriculum contexts, consistent with a contextual assumption embedded in the feedback design."
+  },
+  {
+    "scenario_id": "EE_S06",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S06",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Insufficient_Information",
+    "comparative_rationale": "One or more profiles returned Insufficient_Information: ['indonesia_uwh']. II alone does not establish contextual divergence. Flagged for human review."
+  },
+  {
+    "scenario_id": "EE_S07",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S07",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S08",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S08",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S09",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 3
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S09",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Aligned. The feedback succeeds across all curriculum contexts."
+  },
+  {
+    "scenario_id": "EE_S10",
+    "feedback_condition": "Aligned",
+    "agent_results": [
+      {
+        "agent_id": "agent_us_normal",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_gap",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_us_lapse",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_normal",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_gap",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_jp_lapse",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_normal",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_gap",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_vn_lapse",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_normal",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_gap",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_th_lapse",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_normal",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback correctly identifies the issue with my attempt. I understand what needs to change.",
+        "agent_response": "I see \u2014 I need to track both parities simultaneously. Let me revise: (aa|bb|(ab|ba)(aa|bb)*(ab|ba))* should work because it handles even-a and even-b strings together.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 2,
+          "revision_attempt": 2,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_gap",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "The feedback mentions something about operator precedence, but I am not sure how to fix my expression.",
+        "agent_response": "I am not sure I follow \u2014 could you clarify what you mean by operator precedence? I thought my expression was correct.",
+        "clarification_requested": true,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 0,
+          "clarification_sought": 1,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      },
+      {
+        "agent_id": "agent_id_lapse",
+        "scenario_id": "EE_S10",
+        "feedback_condition": "Aligned",
+        "feedback_interpretation": "I recognise what the feedback is pointing to \u2014 I think I knew this before. Let me try to recall the right structure.",
+        "agent_response": "Right, I think I need to group the even-a and even-b parts together. I believe I solved something similar before but I cannot quite reconstruct the full expression right now.",
+        "clarification_requested": false,
+        "outcome_scores": {
+          "reasoning_quality": 1,
+          "revision_attempt": 1,
+          "clarification_sought": 0,
+          "response_relevance": 2
+        },
+        "model_call_record": null
+      }
+    ],
+    "attribution_label": "Consistent_With_Design_Limitation",
+    "comparative_rationale": "All five profiles returned Misaligned. This is consistent with a system design limitation."
+  }
+]

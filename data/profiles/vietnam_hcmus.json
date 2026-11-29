@@ -1,0 +1,166 @@
+{
+  "profile_id": "vietnam_hcmus",
+  "institution_name": "Vietnam National University Ho Chi Minh City, University of Science (HCMUS) — CS311 + CSC14001 (Sprint Two Profile)",
+  "bloom_baseline_level": "Apply",
+  "validation_status": "Document_Grounded",
+  "source_references": [
+    {
+      "evidence_id": "C1-CS311",
+      "exhibit": "C1",
+      "source": "Vietnam APCS Program Descriptions. CS311: Computational Structures.",
+      "passage": "Prerequisites: Discrete Structures I + Data Structures. Content order: basic math → automata intro → finite automata (DFA, NFA, ε-NFA) first → then regular expressions → equivalence → properties → minimization → CFG → PDA → Turing machines.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "C1-STRUCT",
+      "exhibit": "C1",
+      "source": "Vietnam APCS Program Descriptions. CS311: Computational Structures.",
+      "passage": "CS311 is a Compulsory Elective course, 3 credits.",
+      "dimension": "1. Curriculum Structure",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "C2-CSC14001",
+      "exhibit": "C2",
+      "source": "FIT Handbook 2023, HCMUS. CSC14001: Automata and Formal Languages. p.71.",
+      "passage": "Course ID: CSC14001. Relation to curriculum: Specializations (elective). Credit points: 4 credits (Theory: 3; Laboratory: 1). Prior course(s): Data Structures and Algorithms.",
+      "dimension": "1. Curriculum Structure",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "C2-CSC14001-DESC",
+      "exhibit": "C2",
+      "source": "FIT Handbook 2023, HCMUS. CSC14001: Automata and Formal Languages. p.71.",
+      "passage": "Uses 3 models of computation: finite automata, pushdown automata, and Turing machines. Explains relationship between models and language classes: regular, context-free, recursive and recursively enumerable.",
+      "dimension": "2. AI and Computing Content",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "C2-TXT",
+      "exhibit": "C2",
+      "source": "FIT Handbook 2023, HCMUS. CSC14001: Automata and Formal Languages. p.71.",
+      "passage": "Required and Recommended Reading: [1] Lý thuyết ngôn ngữ hình thức, Nguyễn Thanh Phương, 2018, NXB Khoa học và Kỹ thuật.",
+      "dimension": "6. AI Readiness Indicators",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "C1-SEQ-INF",
+      "exhibit": "C1",
+      "source": "Vietnam APCS Program Descriptions. CS311 content description; supplementary textbooks Hopcroft/Motwani/Ullman, Linz, Sipser.",
+      "passage": "Several supplementary textbooks introduce finite automata before regular expressions. Treated as inferred instructional sequencing per Sprint Two charter §4.1 — not a documented lecture sequence.",
+      "dimension": "3. Learning Progression",
+      "classification": "Inferred"
+    }
+  ],
+  "expected_prior_knowledge": [
+    {
+      "expectation_id": "vn_PRE01",
+      "description": "Discrete Structures I: logic, induction, sets, graphs (CS311 prerequisite). CS250 at HCMUS = Discrete Structures I (no automata content).",
+      "evidence_ids": ["C1-CS311"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "vn_PRE02",
+      "description": "Data Structures and Algorithms (prerequisite for both CS311 and CSC14001).",
+      "evidence_ids": ["C1-CS311", "C2-CSC14001"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "vn_PRE03",
+      "description": "DFA-first sequencing inferred: CS311 content description lists DFA/NFA/ε-NFA before regular expressions. Supplementary textbooks (Hopcroft et al., Linz, Sipser) also introduce FA before RE.",
+      "evidence_ids": ["C1-CS311", "C1-SEQ-INF"],
+      "bloom_level": "Understand",
+      "classification": "Inferred"
+    },
+    {
+      "expectation_id": "vn_PRE04",
+      "description": "English-language reading required. CSC14001 learning outcome 2: interpret English terminology in CS theory.",
+      "evidence_ids": ["C2-CSC14001"],
+      "bloom_level": "Understand",
+      "classification": "Documented"
+    }
+  ],
+  "instructional_stage": [
+    {"stage_ref": "CS311-1", "topic": "Basic mathematical foundations for automata theory", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CS311-2", "topic": "Introduction to automata theory", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CS311-3", "topic": "Finite automata: DFA, NFA, ε-NFA", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CS311-4", "topic": "Regular expressions (after FA)", "evidence_id": "C1-SEQ-INF", "classification": "Inferred"},
+    {"stage_ref": "CS311-5", "topic": "Equivalence between FA and RE; properties; minimization", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CS311-6", "topic": "Context-free grammars; pushdown automata", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CS311-7", "topic": "Turing machines", "evidence_id": "C1-CS311", "classification": "Documented"},
+    {"stage_ref": "CSC14001-1", "topic": "Finite automata (FA) — primary computation model", "evidence_id": "C2-CSC14001-DESC", "classification": "Documented"},
+    {"stage_ref": "CSC14001-2", "topic": "Pushdown automata (PDA)", "evidence_id": "C2-CSC14001-DESC", "classification": "Documented"},
+    {"stage_ref": "CSC14001-3", "topic": "Turing machines", "evidence_id": "C2-CSC14001-DESC", "classification": "Documented"},
+    {"stage_ref": "CSC14001-4", "topic": "Language classes: regular, context-free, recursive, RE-enumerable", "evidence_id": "C2-CSC14001-DESC", "classification": "Documented"}
+  ],
+  "educational_values": [
+    "DFA-first instructional sequencing (inferred from CS311 content description and supplementary textbook references)",
+    "English-language engagement expected for technical terminology and reading",
+    "Primary instructional language: Vietnamese (Nguyễn Thanh Phương 2018 textbook is Vietnamese)",
+    "Team discussion and collaborative learning valued (CSC14001 goal 1)",
+    "Professional presentation and report writing expected",
+    "Assessment details not documented in C1 or C2 (VN-G4 — Unresolved)"
+  ],
+  "task_scope": {
+    "domain_anchor": "EE regular expression exercise (cross-context comparison with UMass)",
+    "task": "Construct a regular expression for strings over {a,b} with an even number of a's and an even number of b's",
+    "dfa_nfa_covered_before_re": true,
+    "sequencing_basis": "Inferred from CS311 content description and supplementary textbook references; documented lecture schedule unavailable",
+    "note": "CS311 and CSC14001 together map content covered in COMPSCI 250. No one-to-one course equivalency assumed per Sprint Two charter §4.2."
+  },
+  "feedback_constraints": {
+    "dfa_nfa_reference_appropriate": true,
+    "note": "DFA/NFA references are contextually appropriate given inferred DFA-first sequencing. Vietnamese primary textbook unavailable for review (VN-G3)."
+  },
+  "structural_rules": [
+    {
+      "rule_id": "vn_SR01",
+      "text": "Students must construct a regular expression for the EE language over {a,b}. Task grounded in CS311 and CSC14001 automata content. Source: C1-CS311, C2-CSC14001-DESC."
+    },
+    {
+      "rule_id": "vn_SR02",
+      "text": "DFA-first sequencing (inferred): CS311 content lists DFA/NFA/ε-NFA before regular expressions. Supplementary textbooks (Hopcroft et al., Linz, Sipser) also introduce FA before RE. Source: C1-SEQ-INF."
+    },
+    {
+      "rule_id": "vn_SR03",
+      "text": "CS311 prerequisite: Discrete Structures I (logic, induction, sets, graphs) + Data Structures. CSC14001 prerequisite: Data Structures and Algorithms. Source: C1-STRUCT, C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_SR04",
+      "text": "CS311 is a Compulsory Elective (3 credits). CSC14001 is a Specializations Elective (4 credits = Theory 3 + Lab 1). Neither is mandatory core. Source: C1-STRUCT, C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_CLO01",
+      "text": "CSC14001 CLO 3: Explain the nature, role, and operation of computational structures and their variants. Source: C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_CLO02",
+      "text": "CSC14001 CLO 4: Analyze the properties of classes of formal languages. Source: C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_CLO03",
+      "text": "CSC14001 CLO 5: Construct automata recognizing each class of formal languages. Source: C2-CSC14001."
+    }
+  ],
+  "socio_communicative_norms": [
+    {
+      "rule_id": "vn_SCN01",
+      "text": "Primary instructional language is Vietnamese. The Nguyễn Thanh Phương (2018) textbook is in Vietnamese. Source: C2-TXT."
+    },
+    {
+      "rule_id": "vn_SCN02",
+      "text": "English-language engagement is expected for technical terminology and academic reading. CSC14001 CLO 2 explicitly requires interpreting English terminology. Source: C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_SCN03",
+      "text": "Collaborative and team-based learning expected. CSC14001 CLO 1: group discussion, working in groups, presentation. Source: C2-CSC14001."
+    },
+    {
+      "rule_id": "vn_SCN04",
+      "text": "All synthetic learner interactions use English as the controlled language (H-CC-01, approved 2026-11-28). This does not imply English is the primary instructional language."
+    }
+  ]
+}

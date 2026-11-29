@@ -1,6 +1,8 @@
 # agentic-ai-curriculum-alignment-evaluator
 
-Agentic AI proof of concept (POC) developed using IBM Bob to evaluate AI generated educational feedback against different curriculum expectations. Using 10 synthetic scenarios and two curriculum profiles, the POC examines whether feedback supports learning, identifies possible gaps in system design, and provides evidence for human review.
+Agentic AI proof of concept (POC) developed using IBM Bob and IBM Granite (via IBM watsonx.ai) to evaluate AI-generated educational feedback against five international curriculum profiles. The system uses 10 synthetic scenarios, 15 learner agent configurations, and a deterministic evaluator to identify whether alignment failures reflect curriculum context or feedback design limitations.
+
+**Sprint Two extension:** IBM Granite (`ibm/granite-4-h-small`) generates the AI tutor feedback that the deterministic evaluator then judges against each curriculum profile. A Flask-based research GUI presents the evaluation pipeline, curriculum evidence library, and results for researcher review. Live benchmark execution (150 evaluations across 5 profiles × 3 agent conditions × 10 scenarios) is pending researcher approval at the P4.3 checkpoint.
 
 ## Research Overview
 
@@ -10,7 +12,7 @@ A learning gap may reflect missing knowledge or skills. A learning lapse may ref
 
 These challenges affect more than students. Educators need feedback that supports their teaching goals. Institutions need systems that reflect their curriculum expectations. Researchers and developers need ways to identify where AI systems fall short.
 
-This proof of concept (POC) examines these challenges through synthetic scenarios and different curriculum expectations. It focuses on identifying possible gaps between AI generated feedback and what students are expected to learn.
+This proof of concept (POC) examines these challenges through synthetic scenarios and five international curriculum profiles covering the United States, Japan, Vietnam, Thailand, and Indonesia. It focuses on identifying whether AI feedback alignment failures reflect curriculum context differences (Consistent_With_Contextual_Assumption) or system-wide design limitations (Consistent_With_Design_Limitation).
 
 **Core Research Question**
 
@@ -18,63 +20,74 @@ When an AI learning system fails a learner, are we questioning the learner or qu
 
 ## Technical Overview
 
-The evaluator takes AI-generated feedback on the COMPSCI 250 "even-even" (EE) regular expression problem and checks whether that feedback aligns with the expectations of two synthetic institutional profiles:
+The evaluator takes AI-generated feedback on the COMPSCI 250 "even-even" (EE) regular expression problem and checks whether that feedback aligns with the expectations of five institutional profiles:
 
-- **Profile A** (`umass_cs250`): Loosely based on UMass Amherst COMPSCI 250, which requires formal proof justification and DFA-level reasoning.
-- **Profile B** (`japan_discrete_math`): A fictional comparison profile with weaker prerequisites and different communication preferences.
+| Profile ID | Institution | Sequencing | Evidence |
+|---|---|---|---|
+| `umass_cs250_sprint2` | UMass Amherst — COMPSCI 250 | RE-first (L28 → L31 DFA) | Documented |
+| `japan_mcs_t214` | Institute of Science Tokyo — MCS.T214 | DFA-first (C2 → C5 RE) | Documented |
+| `vietnam_hcmus` | HCMUS — CS311 / CSC14001 | DFA-first (inferred — VN-G1) | Inferred |
+| `thailand_chula` | Chulalongkorn — 2110 355 | RE-first (D1-WEB) | Documented |
+| `indonesia_uwh` | UNWAHAS — JTI 010 | RE-first (W2 → W3 DFA) | Documented |
 
-Each feedback scenario is evaluated against both profiles, and the two results are compared to assign one of three diagnostic attribution labels:
+Each feedback scenario is evaluated against all five profiles, with each of three agent conditions (Normal, Gap, Lapse), and the results are compared to assign one of three diagnostic attribution labels:
 
 | Label | Meaning |
 |---|---|
 | `Consistent_With_Design_Limitation` | Feedback fails (or succeeds) regardless of curriculum context |
-| `Consistent_With_Contextual_Assumption` | Feedback works in one context but not the other |
+| `Consistent_With_Contextual_Assumption` | Feedback pattern differs across profiles, reflecting a documented institutional difference |
 | `Insufficient_Information` | Evidence is insufficient; flagged for human review |
 
 > **Important**: These labels describe possible explanations, not confirmed causes.
-
-## Experimental Framework
-
-This POC examines how AI generated educational feedback aligns with different curriculum expectations. It uses synthetic data to test the system without collecting student information.
-
-The evaluation includes:
-
-- **10 synthetic scenarios:** Examples of AI generated feedback used for testing.
-- **Two curriculum profiles:** Different institutional expectations used to evaluate the same feedback.
-- **20 institutional evaluations:** Each scenario is evaluated against both curriculum profiles.
-- **10 paired comparisons:** Results are compared to identify differences in feedback alignment.
-- **Evidence verification:** The system checks whether its findings are supported by the curriculum profiles.
-
-The POC uses an 80% accuracy target for its evaluation measures. The results help identify where AI feedback aligns with curriculum expectations and where differences may occur.
-
-The experiments provide a starting point for further research. They do not measure actual student learning outcomes.
-
 
 ## System Architecture
 
 The POC uses an Agentic AI framework to evaluate educational feedback against different curriculum expectations.
 
-The system includes:
+### IBM Granite Integration
 
-- **Input Data:** Synthetic scenarios and two curriculum profiles.
-- **Data Validation:** Checks that the information follows the required format.
-- **Feedback Evaluator:** Examines how AI generated feedback aligns with each curriculum.
-- **Evidence Checker:** Checks whether the evaluation is supported by the curriculum information.
-- **Paired Comparison:** Compares results across the two curriculum profiles.
-- **Evaluation Results:** Records findings for human review.
+IBM Granite (`ibm/granite-4-h-small`) is integrated at the feedback generation stage — the point where AI tutor feedback is produced and then judged by the evaluator.
 
-### Architecture Diagram
+```
+Student attempt (from scenario fixture)
+        │
+        ▼
+IBM Granite via watsonx.ai  ← src/watsonx_adapter.py + src/generate_feedback.py
+  Model: ibm/granite-4-h-small
+  Endpoint: us-south.ml.cloud.ibm.com
+  Temperature: 0.0 (deterministic)
+        │
+        ▼
+ai_feedback_text  (stored in data/scenarios_granite.json with full ModelCallRecord)
+        │
+        ▼
+src/orchestrator.py ← 150-evaluation pipeline (5 profiles × 3 agents × 10 scenarios)
+        │
+AlignmentEngine (deterministic rule-based evaluator)
+        │
+EvaluationResult / CrossContextResult / BenchmarkReport
+```
 
-The diagram below shows how the different parts of the system work together.
+Every Granite call is recorded in a `ModelCallRecord` (Pydantic-validated) containing: `execution_id`, `model_id`, `prompt`, `generated_text`, `temperature`, `max_new_tokens`, `stop_sequences`, `watsonx_url`, `timestamp_utc`, and `duration_ms`.
 
-See the [Code Architecture](docs/architecture.md) document for the architecture diagram and a description of each component.
+The evaluation pipeline itself remains deterministic — Granite's role is to supply realistic AI tutor feedback; the curriculum alignment judgment is fully rule-based and reproducible.
+
+### Sprint Two Components
+
+- **`src/orchestrator.py`** — 150-evaluation pipeline; five-profile cross-context evaluator with conservative attribution rule
+- **`src/agent_runner.py`** — Learner agent interaction loop; state transitions, rubric scoring, model call integration
+- **`src/app.py`** — Flask 3.1 research GUI (9 routes, 6 views, 3 comparison presets, human review API)
+- **`src/prompts/`** — Versioned prompt templates (`agent_response_v1.txt`, `evaluator_sprint2_v1.txt`)
+- **`data/profiles/`** — Five Pydantic-validated institutional profiles (Sprint Two)
+- **`data/agents/sprint2_agents.json`** — 15 learner agent configurations (5 profiles × 3 conditions)
+- **`data/scenarios_sprint2.json`** — 10 Sprint Two evaluation scenarios
+- **`data/sprint2_expected_labels.json`** — v4 expected labels (50 single-profile + 10 attribution)
+
+See [`docs/architecture.md`](docs/architecture.md) for full component descriptions and data flow diagrams.
 
 ### Data Dictionary
 
 The [Data Dictionary](docs/data_dictionary.md) explains the information used by the system. It includes field definitions, data types, and validation rules.
-
-IBM Bob supports the development and testing of the system based on this framework.
-
 
 ## IBM Bob Development and Support
 
@@ -88,12 +101,6 @@ IBM Bob supports the project through its software development capabilities:
 - **Documentation:** Supports the development of clear technical documents.
 - **Code Review:** Helps identify errors and improve the implementation.
 
-### IBM Bob's Value
-
-IBM Bob helps turn the research framework into a working POC. It supports the development of the curriculum alignment evaluator while allowing the researcher to focus on the research questions, evaluation methods, and findings.
-
-The IBM SkillsBuild AI Experiential Learning Lab provides an opportunity to apply AI development tools to a real research problem. This project demonstrates how IBM Bob supports research, software development, and practical solutions to challenges in education.
-
 For more information, see the [IBM Bob IDE Documentation](https://bob.ibm.com/docs/ide).
 
 ## Related Publications
@@ -102,30 +109,11 @@ This POC builds on my previous research in AI in Education, adaptive feedback, s
 
 My six peer reviewed publications provide background for the research framework. Each examines a challenge that helps explain why we need to evaluate AI systems and not just their users.
 
-The publications address:
-
-- **Scholarly Literature:** Researchers need reliable ways to find and review existing knowledge. AI tools may miss important context or overlook different perspectives. This POC examines a similar problem when AI feedback overlooks curriculum expectations.
-
-- **Neural Networks:** Neural networks can make decisions without clearly explaining why. This makes it difficult to identify errors or understand system behavior. The POC examines similar challenges when AI generated feedback does not match curriculum expectations.
-
-- **Neuro-evolution and Robustness:** An AI system may perform well in one setting but struggle when conditions change. This raises questions about system reliability. The POC examines whether the same feedback remains appropriate across different curriculum expectations.
-
-- **Privacy, Fairness, and Utility:** Improving one part of an AI system may create problems elsewhere. These tradeoffs raise questions about whose needs the system serves. The POC examines how curriculum differences may affect the fairness and usefulness of AI feedback.
-
-- **Adaptive Feedback and Student Engagement:** Feedback that does not reflect a student's learning needs may create confusion or reduce engagement. The POC examines whether AI generated feedback supports what students are expected to learn.
- 
-- **AI in Education and Automata Theory:** AI learning systems may follow rules and assumptions that do not reflect how students are taught. This raises questions about whether a learning gap comes from the student or the system. My synthesis paper brings AI in Education and Automata Theory together to examine these challenges. The paper supported my Ph.D. candidacy application. Professors Beverly Woolf and David A. Mix Barrington served as readers and later joined my dissertation committee. This POC extends that research by examining AI generated feedback across different curriculum expectations.
-
 See [Related Publications](docs/related_publications.md) for publication titles, references, and links.
-
-Together, these publications help connect the POC to my broader research and dissertation. They raise a common question: When an AI system falls short, are we examining the limitations of the system or placing the burden on the user?
-
 
 ## Program Milestone Checkpoint
 
 This project originated from the **IBM AI Experiential Learning Lab US Fall 2026 Mid-Program Milestone Checkpoint**, submitted as the formal program entry point before Sprint One development began.
-
-The checkpoint document defines the original industry challenge, the preliminary project idea, the value proposition, and the AI-use justification that guided the design and implementation of this POC.
 
 > **Historical artifact:** [`docs/IBM_MidProgram_CheckPoint_Sumary.pdf`](docs/IBM_MidProgram_CheckPoint_Sumary.pdf)
 
@@ -136,24 +124,56 @@ For a detailed account of how the checkpoint's research problem, proposed soluti
 ### Prerequisites
 
 - Python 3.10+
-- `pydantic` and `pytest`
+- `pydantic`, `pytest`, `flask`, and `ibm-watsonx-ai`
 
 ```bash
-pip install pydantic pytest
+pip install -r requirements.txt
 ```
 
-### Run the pipeline
+### Run the Sprint One regression pipeline (hand-authored scenarios)
 
 ```bash
 python src/main.py
 ```
 
-This will:
-1. Load and validate the two curriculum profiles and 10 scenarios
-2. Run 20 institutional evaluations (10 scenarios × 2 profiles)
-3. Run 10 paired comparisons
-4. Score results against predefined ground-truth labels
-5. Save `results/benchmark_report.json` and `results/summary.txt`
+### Run the Sprint Two demo benchmark (no credentials required)
+
+```bash
+python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
+```
+
+Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call). Writes results to `results/sprint2_benchmark_report.json`.
+
+### Launch the research GUI
+
+```bash
+python src/app.py          # or
+run_demo.bat               # Windows
+./run_demo.sh              # macOS/Linux
+```
+
+Opens at `http://localhost:5000`. All 6 views available in demo mode — no credentials required.
+
+### Run the live 150-evaluation benchmark (requires IBM watsonx.ai credentials)
+
+> **Note:** Live benchmark execution is pending researcher approval at the P4.3 checkpoint. Demo mode produces identical structural results using pre-recorded agent responses.
+
+```bash
+export WATSONX_API_KEY=<your-ibm-cloud-api-key>
+export WATSONX_SPACE_ID=<your-wml-space-id>   # or WATSONX_PROJECT_ID
+python src/orchestrator.py --scenarios data/scenarios_sprint2.json
+```
+
+### Generate new Granite feedback (requires IBM watsonx.ai credentials)
+
+```bash
+export WATSONX_API_KEY=<your-ibm-cloud-api-key>
+export WATSONX_SPACE_ID=<your-wml-space-id>
+python src/generate_feedback.py
+```
+
+Calls `ibm/granite-4-h-small` for each of the 10 benchmark scenarios and writes
+`data/scenarios_granite.json` and `data/granite_call_records.json`.
 
 ### Run the tests
 
@@ -161,89 +181,163 @@ This will:
 python -m pytest tests/ -v
 ```
 
+77 tests pass (38 Sprint One + 39 Sprint Two schema tests).
+
 ## Demo
 
-See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough that covers:
-
-- How to run the pipeline and the test suite
-- What the two curriculum profiles represent and how they differ
-- How to interpret the three attribution labels and the per-scenario results
+See [`demo/README.md`](demo/README.md) for a step-by-step walkthrough.
 
 ## Project Structure
 
 ```
 ├── data/
-│   ├── umass_cs250.json          # Synthetic UMass COMPSCI 250 curriculum profile
-│   ├── japan_discrete_math.json  # Synthetic Japanese university profile (fictional)
-│   └── scenarios.json            # 10 synthetic feedback scenarios with ground-truth labels
+│   ├── umass_cs250.json                    # Sprint One: UMass COMPSCI 250 profile (frozen)
+│   ├── japan_discrete_math.json            # Sprint One: fictional Japan profile (frozen)
+│   ├── scenarios.json                      # Sprint One: 10 hand-authored scenarios (frozen)
+│   ├── scenarios_granite.json              # IBM Granite-generated feedback + ModelCallRecord
+│   ├── granite_call_records.json           # Full IBM Granite inference provenance
+│   ├── scenarios_sprint2.json              # Sprint Two: 10 EE scenarios
+│   ├── sprint2_expected_labels.json        # v4 expected labels (50 single-profile + 10 attribution)
+│   ├── profiles/                           # 5 Sprint Two institutional profiles (Pydantic-validated)
+│   │   ├── umass_cs250_sprint2.json
+│   │   ├── japan_mcs_t214.json
+│   │   ├── vietnam_hcmus.json
+│   │   ├── thailand_chula.json
+│   │   └── indonesia_uwh.json
+│   ├── agents/
+│   │   └── sprint2_agents.json             # 15 agent configs (5 profiles × 3 conditions)
+│   ├── human_reviews/                      # Human review submissions (POST /api/human_review)
+│   └── demo_runs/                          # Pre-recorded benchmark outputs (pending P6.2)
 ├── src/
-│   ├── schemas.py                # Pydantic data models (InstitutionalProfile, FeedbackScenario, etc.)
-│   ├── critic.py                 # Deterministic citation verifier (CitationCritic)
-│   ├── evaluator.py              # Alignment engine + paired comparison engine
-│   └── main.py                   # Pipeline runner (Steps 1–4)
+│   ├── schemas.py                          # Pydantic models (Sprint One + Two)
+│   ├── critic.py                           # CitationCritic (Sprint One)
+│   ├── evaluator.py                        # AlignmentEngine + PairedComparisonEngine (Sprint One)
+│   ├── main.py                             # Sprint One pipeline runner
+│   ├── watsonx_adapter.py                  # IBM watsonx.ai / Granite inference adapter
+│   ├── generate_feedback.py                # CLI: Granite feedback generation
+│   ├── agent_runner.py                     # Sprint Two: learner agent interaction loop
+│   ├── orchestrator.py                     # Sprint Two: 150-evaluation pipeline
+│   ├── app.py                              # Flask 3.1 research GUI
+│   ├── prompts/                            # Versioned prompt templates
+│   │   ├── agent_response_v1.txt
+│   │   └── evaluator_sprint2_v1.txt
+│   ├── static/css/app.css                  # GUI stylesheet (9 usability requirements)
+│   └── templates/                          # Jinja2 templates (6 views + error page)
+├── scripts/
+│   ├── setup_watsonx_creds.py              # IBM Cloud credential bootstrap helper
+│   ├── test_routes.py                      # GUI route smoke test (9/9 routes)
+│   ├── check_report.py                     # Benchmark report inspection utility
+│   └── debug_ee_s08.py                     # EE_S08 scenario debug utility
 ├── tests/
-│   ├── conftest.py               # Shared pytest fixtures
-│   ├── test_schemas.py           # Schema validation tests
-│   ├── test_critic.py            # Citation verification tests
-│   └── test_evaluator.py         # Alignment and benchmark accuracy tests
+│   ├── conftest.py                         # Shared pytest fixtures
+│   ├── test_schemas.py                     # Sprint One schema tests
+│   ├── test_critic.py                      # Citation verification tests
+│   ├── test_evaluator.py                   # Sprint One alignment + benchmark accuracy tests
+│   ├── test_integration.py                 # Sprint One integration tests
+│   └── test_sprint2_schemas.py             # Sprint Two schema tests (39 tests)
 ├── results/
-│   ├── benchmark_report.json     # Full structured results (Pydantic JSON)
-│   └── summary.txt               # Human-readable evaluation report
+│   ├── benchmark_report.json               # Sprint One results (frozen)
+│   ├── summary.txt                         # Sprint One human-readable report (frozen)
+│   ├── benchmark_report_scenarios_granite.json  # Granite benchmark results
+│   ├── summary_scenarios_granite.txt            # Granite benchmark report
+│   ├── sprint2_benchmark_report.json       # Sprint Two demo-mode benchmark results
+│   └── sprint2_benchmark_incremental.json  # Sprint Two incremental run results
+├── docs/
+│   ├── architecture.md                     # System architecture (Sprint One + Two)
+│   ├── curriculum_evidence_gaps.md         # Evidence gap registry (all gaps classified)
+│   ├── curriculum_sources/                 # Curriculum exhibits (A7–E8, F1)
+│   ├── exhibit_images/                     # Supporting exhibit images
+│   ├── visuals/                            # Approved research figures (figure_01–figure_07)
+│   ├── p4_3_consolidated_review.md         # P4.3 checkpoint submission (v4, awaiting approval)
+│   ├── session_handoff_2026-11-28.md       # Session handoff document
+│   ├── sprint2_implementation_guidelines.md
+│   ├── sprint2_implementation_plan.md      # Full phase/task status
+│   ├── IBM_SkillsBuild_Sprint2_POC.pdf     # Technical charter (16 ACs)
+│   ├── Curriculum_Overview_v9.pdf          # Curriculum analysis framework
+│   └── [Sprint One docs]
 ├── demo/
-│   └── README.md                 # Step-by-step demo walkthrough
-└── docs/
-    ├── architecture.md
-    ├── data_dictionary.md
-    ├── IBM_MidProgram_CheckPoint_Sumary.pdf  # Historical artifact: mid-program milestone checkpoint
-    ├── methodology.md
-    ├── poc_design_rationale.md              # How the checkpoint informed the PoC design
-    ├── problem_solution.md
-    ├── related_publications.md
-    └── technology_statement.md
+│   └── README.md
+├── run_demo.bat                            # Windows startup script
+├── run_demo.sh                             # macOS/Linux startup script
+├── watsonx_config.env.example             # Configuration template (see note below)
+└── SPRINT2_HANDOFF.md                     # Cross-tool continuity document
 ```
 
-## Acceptance Criteria
+> **Credentials note:** `watsonx_config.env` is excluded from version control (`.gitignore`). Copy `watsonx_config.env.example` and populate with your own IBM Cloud credentials. Never commit a file containing a live API key.
+
+## Benchmark Results
+
+### Sprint One — Hand-authored scenarios (regression baseline, frozen)
 
 | Criterion | Target | Result |
 |---|---|---|
-| Single-profile alignment accuracy (N=20) | ≥ 80% (16/20) | ✓ 20/20 = 100% |
-| Paired attribution accuracy (N=10) | ≥ 80% (8/10) | ✓ 10/10 = 100% |
-| Cross-profile difference found | At least 1 | ✓ Yes |
+| Single-profile alignment accuracy (N=20) | ≥ 80% | ✓ 20/20 = 100% |
+| Paired attribution accuracy (N=10) | ≥ 80% | ✓ 10/10 = 100% |
+| Cross-profile difference found | ≥ 1 | ✓ Yes |
 | All citations valid | 100% | ✓ Yes |
+
+### Sprint Two — IBM Granite-generated scenarios (`ibm/granite-4-h-small`, Sprint One scope)
+
+| Criterion | Target | Result |
+|---|---|---|
+| Single-profile alignment accuracy (N=20) | ≥ 80% | ✓ 20/20 = 100% |
+| Paired attribution accuracy (N=10) | ≥ 80% | ✓ 10/10 = 100% |
+| Cross-profile difference found | ≥ 1 | ✓ Yes |
+| All citations valid | 100% | ✓ Yes |
+
+### Sprint Two — Five-profile benchmark (demo mode, v4 labels)
+
+| Criterion | Target | Result |
+|---|---|---|
+| Single-profile accuracy (N=50) | ≥ 80% | ✓ 50/50 = 100% |
+| Attribution accuracy (N=10) | ≥ 80% | ✓ 10/10 = 100% |
+| Cross-context difference found | ≥ 1 | ✓ Yes (EE_S03: CCA; EE_S05: CCA) |
+| Negative controls | Both pass | ✓ EE_S01 (CDL), EE_S10 (CDL) |
+
+> **Status:** Demo-mode results only. Live 150-evaluation benchmark (P6.2) is pending researcher approval of `docs/p4_3_consolidated_review.md` at the P4.3 checkpoint.
 
 ## Pipeline Architecture
 
-The four-step pipeline (Technical Charter, Section 2):
-
 ```
-1. Input validation (Pydantic)   → schemas.py
-2. Alignment review              → evaluator.py AlignmentEngine
-3. Citation check (up to 2 retries) → critic.py CitationCritic
-4. Paired comparison + report    → evaluator.py PairedComparisonEngine
+Sprint One (2 profiles):
+  data/scenarios.json ──► main.py ──► AlignmentEngine × 2 ──► PairedComparisonEngine
+
+Sprint Two (5 profiles × 3 agent conditions × 10 scenarios = 150 evaluations):
+  data/scenarios_sprint2.json ──► orchestrator.py
+                                        │
+                               agent_runner.py (15 agents)
+                                        │
+                               AlignmentEngine × 5 profiles
+                                        │
+                               _attribute() (conservative rule)
+                                        │
+                               results/sprint2_benchmark_report.json
+
+GUI:
+  src/app.py ──► Flask 3.1 ──► http://localhost:5000
+                   ├── / (landing)
+                   ├── /research
+                   ├── /visuals
+                   ├── /curriculum
+                   ├── /simulation (3 presets)
+                   └── /results
 ```
 
 ## Ethical Boundaries
 
 - No real student data is used. All scenarios, student responses, and feedback are synthetic.
-- The Japan profile is fictional and does not represent any actual institution.
+- Sprint One Japan profile is fictional and does not represent any actual institution.
+- Sprint Two profiles are grounded in publicly available curriculum documents; learner agents are synthetic.
 - The system does not grade students or send feedback to learners.
 - Results are for researcher review only.
-
 
 ## Generative AI Use Disclosure
 
 Generative AI tools were used to support research documentation, editing, formatting, and software development.
 
-**IBM Bob** serves as the primary AI development environment for this POC through the IBM SkillsBuild AI Experiential Learning Lab.  IBM Bob supports system planning, Python code development, testing, debugging, and documentation. Its Plan, Agent, and Ask modes support the development process.
+**IBM Bob** serves as the primary AI development environment for this POC through the IBM SkillsBuild AI Experiential Learning Lab. IBM Bob supports system planning, Python code development, testing, debugging, and documentation.
 
-The researcher developed the theoretical argument, framework design, source selection, and substantive analysis. The researcher takes full responsibility for the research design, evaluation, findings, and content of this project.  No generative AI output is used as scientific evidence.
-
-### IBM SkillsBuild Support
-
-The IBM SkillsBuild AI Experiential Learning Lab provides access to IBM Bob and a structured opportunity to develop and evaluate this POC.
-
-This support connects doctoral research with practical software development. It helps examine how Agentic AI can identify differences between AI generated educational feedback and curriculum expectations.
-
+The researcher developed the theoretical argument, framework design, source selection, and substantive analysis. The researcher takes full responsibility for the research design, evaluation, findings, and content of this project. No generative AI output is used as scientific evidence.
 
 ## Author and Acknowledgments
 
@@ -262,11 +356,8 @@ University of Massachusetts Amherst
 - **Google Scholar:** [Publications and Citations](https://scholar.google.com/citations?user=JCRyybgAAAAJ&hl=en)
 - **GitHub:** [@technicalchase](https://github.com/technicalchase)
 
-
 ### Acknowledgments
 
-I acknowledge **IBM** and the **IBM SkillsBuild AI Experiential Learning Lab** for providing access to IBM Bob and supporting the development of this POC.  Also, I acknowledge support from Kayleen Helms, PhD, the Spaulding Smith Fellowship funded by the UMass Graduate School, the National GEM Consortium, and the Intel Scholars Program.  Special thanks to **IBM SkillsBuild team** for their guidance and technical support during the development of this POC.
+I acknowledge **IBM** and the **IBM SkillsBuild AI Experiential Learning Lab** for providing access to IBM Bob and supporting the development of this POC. Also, I acknowledge support from Kayleen Helms, PhD, the Spaulding Smith Fellowship funded by the UMass Graduate School, the National GEM Consortium, and the Intel Scholars Program. Special thanks to the **IBM SkillsBuild team** for their guidance and technical support during the development of this POC.
 
 The opinions, findings, conclusions, and recommendations expressed in this project reflect my research and do not necessarily represent the views of the supporting organizations.
-
-

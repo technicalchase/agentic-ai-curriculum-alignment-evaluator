@@ -1,5 +1,5 @@
 """
-main.py — Sprint One POC pipeline runner.
+main.py — Curriculum Alignment Evaluator pipeline runner.
 
 Implements the full four-step evaluation pipeline:
 
@@ -11,16 +11,25 @@ Implements the full four-step evaluation pipeline:
 
 Usage
 -----
+    # Sprint One regression (hand-authored scenarios):
     python src/main.py
+
+    # Sprint Two Granite benchmark (IBM watsonx.ai generated feedback):
+    python src/main.py --scenarios data/scenarios_granite.json
+
+    # Explicit path to any scenario file:
+    python src/main.py --scenarios path/to/my_scenarios.json
 
 All paths are resolved relative to the repository root so the script can be
 run from any directory.
 
-No external API calls are made.  The pipeline is fully deterministic.
+The evaluation pipeline is fully deterministic regardless of whether the
+ai_feedback_text in each scenario was hand-authored or Granite-generated.
 """
 
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import sys
@@ -177,10 +186,27 @@ def negative_control_summary(
 # Main pipeline
 # ---------------------------------------------------------------------------
 
-def run_pipeline() -> BenchmarkReport:
-    """Execute the full Sprint One evaluation pipeline."""
+def run_pipeline(scenarios_path: Path | None = None) -> BenchmarkReport:
+    """
+    Execute the full evaluation pipeline.
 
+    Parameters
+    ----------
+    scenarios_path : Path, optional
+        Path to a scenario JSON file.  Defaults to data/scenarios.json
+        (Sprint One hand-authored fixtures).  Pass data/scenarios_granite.json
+        to evaluate IBM Granite-generated feedback instead.
+    """
     RESULTS_DIR.mkdir(exist_ok=True)
+
+    if scenarios_path is None:
+        scenarios_path = DATA_DIR / "scenarios.json"
+
+    # Derive result file names from the scenario file stem so Granite and
+    # hand-authored benchmarks each write to distinct output files.
+    stem = scenarios_path.stem  # e.g. "scenarios" or "scenarios_granite"
+    report_filename  = f"benchmark_report_{stem}.json" if stem != "scenarios" else "benchmark_report.json"
+    summary_filename = f"summary_{stem}.txt"           if stem != "scenarios" else "summary.txt"
 
     # --- Step 1: Load and validate inputs ---
     print("Loading curriculum profiles …")
@@ -189,9 +215,14 @@ def run_pipeline() -> BenchmarkReport:
     print(f"  ✓ {umass_profile.profile_id}")
     print(f"  ✓ {japan_profile.profile_id}")
 
-    print("Loading feedback scenarios …")
-    scenarios = load_scenarios(DATA_DIR / "scenarios.json")
+    print(f"Loading feedback scenarios from {scenarios_path.name} …")
+    scenarios = load_scenarios(scenarios_path)
+    granite_count = sum(1 for s in scenarios if s.model_call_record is not None)
     print(f"  ✓ {len(scenarios)} scenarios loaded")
+    if granite_count:
+        print(f"  ✓ {granite_count}/{len(scenarios)} scenarios have IBM Granite model_call_record")
+    else:
+        print(f"  ○ Hand-authored scenarios (no model_call_record) — Sprint One regression mode")
 
     # --- Steps 2–3: Evaluate each scenario against each profile ---
     umass_engine = AlignmentEngine(umass_profile)
@@ -240,13 +271,13 @@ def run_pipeline() -> BenchmarkReport:
     )
 
     # --- Save results ---
-    report_path = RESULTS_DIR / "benchmark_report.json"
+    report_path = RESULTS_DIR / report_filename
     with report_path.open("w", encoding="utf-8") as fh:
         fh.write(report.model_dump_json(indent=2))
     print(f"\nReport saved → {report_path}")
 
     # --- Save readable summary ---
-    summary_path = RESULTS_DIR / "summary.txt"
+    summary_path = RESULTS_DIR / summary_filename
     with summary_path.open("w", encoding="utf-8") as fh:
         fh.write(format_summary(report, scenarios, paired_results))
     print(f"Summary saved → {summary_path}")
@@ -266,8 +297,8 @@ def format_summary(
     scenario_map = {s.scenario_id: s for s in scenarios}
     lines = []
     lines.append("=" * 72)
-    lines.append("SPRINT ONE POC — BENCHMARK RESULTS SUMMARY")
-    lines.append("Agentic AI Curriculum Alignment Evaluator")
+    lines.append("CURRICULUM ALIGNMENT EVALUATOR — BENCHMARK RESULTS SUMMARY")
+    lines.append("Agentic AI Curriculum Grounding and Cross-Context Evaluation Framework")
     lines.append("=" * 72)
     lines.append("")
 
@@ -368,7 +399,28 @@ def format_summary(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    report = run_pipeline()
+    parser = argparse.ArgumentParser(
+        description="Run the Curriculum Alignment Evaluator benchmark pipeline.",
+    )
+    parser.add_argument(
+        "--scenarios",
+        metavar="PATH",
+        help=(
+            "Path to a scenario JSON file (relative to repo root or absolute). "
+            "Defaults to data/scenarios.json (Sprint One hand-authored fixtures). "
+            "Use data/scenarios_granite.json for IBM Granite-generated feedback."
+        ),
+    )
+    args = parser.parse_args()
+
+    scenarios_path = None
+    if args.scenarios:
+        p = Path(args.scenarios)
+        if not p.is_absolute():
+            p = REPO_ROOT / p
+        scenarios_path = p
+
+    report = run_pipeline(scenarios_path=scenarios_path)
 
     print("\n" + "=" * 60)
     print("RESULTS SUMMARY")

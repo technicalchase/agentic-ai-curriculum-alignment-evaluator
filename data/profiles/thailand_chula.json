@@ -1,0 +1,173 @@
+{
+  "profile_id": "thailand_chula",
+  "institution_name": "Chulalongkorn University — 2110 355: Formal Languages & Automata Theory (Sprint Two Profile)",
+  "bloom_baseline_level": "Analyze",
+  "validation_status": "Document_Grounded",
+  "source_references": [
+    {
+      "evidence_id": "D1-WEB",
+      "exhibit": "D1 (web)",
+      "source": "Athasit Surarerks, Chate Patanothai, Chotirat Ratanamahatana. 2110 355 Course Outline, Chulalongkorn University. https://www.cp.eng.chula.ac.th/~athasit/2110355.html. Retrieved 2026-11-28. Last saved 2006-07-05.",
+      "passage": "Chapter sequence (Finite Specification of Languages): Language → Recursively Defining Language → Regular Expression → Finite Automata → FSA with Output → NFA → Kleene's Theorem → Regular Languages → Regular Decidable → Decision Problem. Credits: 3(3-0-6). Semester: First. Textbook: John C. Martin, Introduction to Languages and The Theory of Computation (3rd ed.). Instructors: Athasit Surarerks, Chate Patanothai, Chotirat Ratanamahatana.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "D1-WEB-ASSESS",
+      "exhibit": "D1 (web)",
+      "source": "Athasit Surarerks. 2110 355 Course Outline. Assessment section.",
+      "passage": "Assessment Structure A (D1-WEB): Homework 10%, Automata theory 30%, Pushdown automata 20%, Turing machine 40%.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "D2-EE",
+      "exhibit": "D2",
+      "source": "Athasit Surarerks. Regular Expression Lecture, 2110 355, Chulalongkorn University. p.9.",
+      "passage": "EE exercise: (aa+bb+(ab+ba)(aa+bb)*(ab+ba))* — even number of a AND even number of b. Union notation: + (not |).",
+      "dimension": "2. AI and Computing Content",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "D3-FOUND",
+      "exhibit": "D3",
+      "source": "Athasit Surarerks. Foundational Knowledge Lecture, 2110 355, Chulalongkorn University.",
+      "passage": "Prerequisites: Logic, Set Relation & Function, Theory & Methods of Proof, Asymptotic Notation. Assessment Structure B (D3): HW 15%, Quiz 20%, Midterm 30%, Final 35%.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "D3-HIER",
+      "exhibit": "D3",
+      "source": "Athasit Surarerks. Foundational Knowledge Lecture, 2110 355, Chulalongkorn University.",
+      "passage": "Course agenda: Regular languages → Context-Free → Context-Sensitive → Recursive → RE-enumerable (Chomsky hierarchy top-down). References: John C. Martin, Daniel Cohen, Rosen, Sudkamp.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "D3-DEPT",
+      "exhibit": "D3",
+      "source": "Athasit Surarerks. Foundational Knowledge Lecture, 2110 355, Chulalongkorn University.",
+      "passage": "Department: Computer Engineering (not Computer Science). Instructor: Athasit Surarerks.",
+      "dimension": "5. Local and Institutional Context",
+      "classification": "Documented"
+    }
+  ],
+  "expected_prior_knowledge": [
+    {
+      "expectation_id": "th_PRE01",
+      "description": "Logic — propositional and predicate logic (prerequisite documented in D3).",
+      "evidence_ids": ["D3-FOUND"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "th_PRE02",
+      "description": "Set theory, relations, and functions (prerequisite documented in D3).",
+      "evidence_ids": ["D3-FOUND"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "th_PRE03",
+      "description": "Theory and methods of proof (prerequisite documented in D3). Mathematical proof is a stated prerequisite.",
+      "evidence_ids": ["D3-FOUND"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "th_PRE04",
+      "description": "Instructional sequencing documented (D1-WEB, TH-G3 closed): Regular Expression appears before Finite Automata in the chapter outline, following the John C. Martin textbook structure. RE-first sequencing is Documented. At the RE task stage, DFA has not yet been introduced.",
+      "evidence_ids": ["D1-WEB", "D2-EE", "D3-HIER"],
+      "bloom_level": "Analyze",
+      "classification": "Documented"
+    }
+  ],
+  "instructional_stage": [
+    {"stage_ref": "Foundation", "topic": "Logic, Set/Relation/Function, Theory & Methods of Proof, Asymptotic Notation", "evidence_id": "D3-FOUND", "classification": "Documented"},
+    {"stage_ref": "Chapter-RE", "topic": "Regular Expression (D1-WEB chapter sequence: RE before FA)", "evidence_id": "D1-WEB", "classification": "Documented"},
+    {"stage_ref": "Chapter-FA", "topic": "Finite Automata and FSA with Output (D1-WEB: appears after RE)", "evidence_id": "D1-WEB", "classification": "Documented"},
+    {"stage_ref": "Chapter-NFA", "topic": "Transition Graphs, NFA, Kleene's Theorem, Regular decidable, Decision Problem (D1-WEB)", "evidence_id": "D1-WEB", "classification": "Documented"},
+    {"stage_ref": "EE-exercise", "topic": "EE regular expression: (aa+bb+(ab+ba)(aa+bb)*(ab+ba))*", "evidence_id": "D2-EE", "classification": "Documented"},
+    {"stage_ref": "Part 2", "topic": "Context-free languages", "evidence_id": "D3-HIER", "classification": "Documented"},
+    {"stage_ref": "Part 3", "topic": "Context-sensitive languages", "evidence_id": "D3-HIER", "classification": "Documented"},
+    {"stage_ref": "Part 4", "topic": "Recursive languages", "evidence_id": "D3-HIER", "classification": "Documented"},
+    {"stage_ref": "Part 5", "topic": "Recursively enumerable languages", "evidence_id": "D3-HIER", "classification": "Documented"}
+  ],
+  "educational_values": [
+    "RE-first instructional sequencing: Regular Expression before Finite Automata (D1-WEB, Documented — TH-G3 closed)",
+    "Chomsky hierarchy framing: Regular → CF → CS → Recursive → RE-enumerable",
+    "Mathematical proof emphasis: logic and proof methods are listed prerequisites",
+    "Computer Engineering disciplinary context (not Computer Science) — TH-G1",
+    "Two distinct documented assessment structures: D1-WEB (topic-based: HW 10%, automata 30%, PDA 20%, TM 40%) and D3 (modality-based: HW 15%, Quiz 20%, Midterm 30%, Final 35%)",
+    "Primary textbook: John C. Martin, Introduction to Languages and The Theory of Computation (3rd ed.) — D1-WEB",
+    "Three documented instructors: Athasit Surarerks, Chate Patanothai, Chotirat Ratanamahatana — D1-WEB",
+    "No explicit AI tool policy documented in D1-WEB, D2, or D3",
+    "Union notation uses + (not |) in D2 — notation difference from UMass"
+  ],
+  "task_scope": {
+    "domain_anchor": "EE regular expression exercise explicitly present in D2 p.9",
+    "task": "Construct a regular expression for strings over {a,b} with an even number of a's and an even number of b's",
+    "notation": "Union uses + (not |) in Thailand materials. Kleene star (*) and concatenation standard.",
+    "ee_solution_documented": "(aa+bb+(ab+ba)(aa+bb)*(ab+ba))*",
+    "note": "Direct cross-context comparison with UMass is supported: same EE problem documented in both A6 and D2."
+  },
+  "feedback_constraints": {
+    "re_first_sequencing_documented": true,
+    "dfa_not_yet_introduced_at_re_stage": true,
+    "proof_prerequisite_expected": true,
+    "note": "RE-first sequencing is now Documented (D1-WEB). At the RE task stage, DFA has not yet been introduced. Feedback requiring DFA reasoning at this stage is incompatible with the documented instructional stage (EE_S03: Misaligned). Students have logic and proof methods background. Feedback referencing proof structure is contextually appropriate."
+  },
+  "structural_rules": [
+    {
+      "rule_id": "th_SR01",
+      "text": "Students must construct a regular expression for the EE language over {a,b}. The EE exercise is explicitly documented in D2 p.9. Source: D2-EE."
+    },
+    {
+      "rule_id": "th_SR02",
+      "text": "Union notation in Thailand materials uses + (not |). Kleene star (*) and concatenation are standard. Source: D2-EE."
+    },
+    {
+      "rule_id": "th_SR03",
+      "text": "Prerequisites: Logic, Set/Relation/Function, Theory & Methods of Proof. Mathematical proof background expected. Source: D3-FOUND."
+    },
+    {
+      "rule_id": "th_SR04",
+      "text": "Course follows Chomsky hierarchy top-down: Regular → CF → CS → Recursive → RE-enumerable. Source: D3-HIER."
+    },
+    {
+      "rule_id": "th_SR05a",
+      "text": "Assessment Structure A (D1-WEB): Homework 10%, Automata theory 30%, Pushdown automata 20%, Turing machine 40%. Organised by topic/examination subject. Source: D1-WEB-ASSESS."
+    },
+    {
+      "rule_id": "th_SR05b",
+      "text": "Assessment Structure B (D3): HW 15%, Quiz 20%, Midterm 30%, Final 35%. Organised by assessment modality. Source: D3-FOUND. Both structures are Documented; neither supersedes the other. For lapse agent configs, D3 HW component provides grounding."
+    },
+    {
+      "rule_id": "th_SR06",
+      "text": "Department is Computer Engineering at Chulalongkorn University. Instructors: Athasit Surarerks, Chate Patanothai, Chotirat Ratanamahatana. Source: D1-WEB, D3-DEPT."
+    },
+    {
+      "rule_id": "th_SR07",
+      "text": "RE-first sequencing documented (D1-WEB): Regular Expression chapter precedes Finite Automata chapter. At the RE task stage, DFA has not been introduced. Feedback requiring DFA reasoning at this stage is Misaligned (EE_S03). Source: D1-WEB."
+    },
+    {
+      "rule_id": "th_SR08",
+      "text": "Primary textbook: John C. Martin, Introduction to Languages and The Theory of Computation (3rd ed.). References also include Hopcroft & Ullman, Cohen, Lewis & Papadimitriou, Sudkamp, Sipser. Source: D1-WEB."
+    }
+  ],
+  "socio_communicative_norms": [
+    {
+      "rule_id": "th_SCN01",
+      "text": "Mathematical proof rigour is a prerequisite expectation. Logic and proof methods listed in D3. Source: D3-FOUND."
+    },
+    {
+      "rule_id": "th_SCN02",
+      "text": "Language of instruction is Inferred — course materials (D1-WEB, D2, D3) are in English; primary instructional language not explicitly documented. All synthetic learner interactions use English as the controlled language (H-CC-01, approved 2026-11-28)."
+    },
+    {
+      "rule_id": "th_SCN03",
+      "text": "Computer Engineering disciplinary context may emphasise applied aspects of automata theory. Disciplinary difference noted (TH-G1 — Inferred)."
+    }
+  ]
+}

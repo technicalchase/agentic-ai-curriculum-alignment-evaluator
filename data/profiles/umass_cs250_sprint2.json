@@ -1,0 +1,145 @@
+{
+  "profile_id": "umass_cs250_sprint2",
+  "institution_name": "University of Massachusetts Amherst — COMPSCI 250: Introduction to Computation (Sprint Two Profile)",
+  "bloom_baseline_level": "Analyze",
+  "validation_status": "Document_Grounded",
+  "source_references": [
+    {
+      "evidence_id": "A1-L28",
+      "exhibit": "A1",
+      "source": "Barrington, D.A.M. (Spring 2014). COMPSCI 250 Lecture Schedule. UMass Amherst.",
+      "passage": "Lecture 28: Regular Expressions introduced. Lecture 29: RE identities. Lecture 30: Properties of regular languages. Lecture 31: DFAs. Lecture 32: Myhill-Nerode. Lecture 33: NFAs and subset construction.",
+      "dimension": "3. Learning Progression",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "A2-SYL",
+      "exhibit": "A2",
+      "source": "COMPSCI 250 Spring 2022 Syllabus. UMass Amherst.",
+      "passage": "Textbook: Barrington 'A Mathematical Foundation for Computer Science' (Kendall Hunt, $60 e-book). Six homeworks, weekly quizzes, two evening midterms, final exam.",
+      "dimension": "4. Assessment",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "A6-EE",
+      "exhibit": "A6",
+      "source": "Randall, A.K.C. (2024). Research paper, Appendix B: Discussion #9 'Designing Regular Expressions'.",
+      "passage": "EE exercise: construct a regular expression for strings with an even number of a's AND an even number of b's; justify using EEP (even-even-primitive) hint structure.",
+      "dimension": "2. AI and Computing Content",
+      "classification": "Documented"
+    },
+    {
+      "evidence_id": "A8-ENR",
+      "exhibit": "A8",
+      "source": "COMPSCI 250 Teaching Records. UMass Amherst.",
+      "passage": "Cumulative enrollment 981 students across Spring 2022 (312), Summer 2022 (65), Fall 2023 (279), Spring 2024 (325). ~123 direct teaching hours: 39 discussion + 84 office hours.",
+      "dimension": "5. Local and Institutional Context",
+      "classification": "Documented"
+    }
+  ],
+  "expected_prior_knowledge": [
+    {
+      "expectation_id": "umass_PRE01",
+      "description": "Concatenation, union, and Kleene star operators and their precedence rules.",
+      "evidence_ids": ["A1-L28", "A6-EE"],
+      "bloom_level": "Apply",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "umass_PRE02",
+      "description": "Regular expressions introduced at Lecture 28, before DFAs (Lecture 31) and NFAs (Lecture 33). At the EE task point, students have seen RE but not yet DFA/NFA.",
+      "evidence_ids": ["A1-L28"],
+      "bloom_level": "Understand",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "umass_PRE03",
+      "description": "Formal proof justification: completeness (all EE strings accepted) and soundness (no non-EE strings accepted).",
+      "evidence_ids": ["A6-EE"],
+      "bloom_level": "Analyze",
+      "classification": "Documented"
+    },
+    {
+      "expectation_id": "umass_PRE04",
+      "description": "EEP hint structure: even-even-primitive subexpressions used to build the full EE regular expression.",
+      "evidence_ids": ["A6-EE"],
+      "bloom_level": "Create",
+      "classification": "Documented"
+    }
+  ],
+  "instructional_stage": [
+    {"stage_ref": "L28", "topic": "Regular Expressions introduced", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "L29", "topic": "Regular Expression identities", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "L30", "topic": "Properties of regular languages", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "L31", "topic": "Deterministic Finite Automata (DFAs)", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "L32", "topic": "Myhill-Nerode theorem", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "L33", "topic": "NFAs and subset construction", "evidence_id": "A1-L28", "classification": "Documented"},
+    {"stage_ref": "D9", "topic": "EE exercise: Discussion #9 'Designing Regular Expressions'", "evidence_id": "A6-EE", "classification": "Documented"}
+  ],
+  "educational_values": [
+    "Mathematical proof rigour: completeness and soundness required",
+    "Formal notation over informal description",
+    "Direct, technically precise feedback expected",
+    "No explicit AI tool policy documented for Spring 2022 grounding (US-G1)"
+  ],
+  "task_scope": {
+    "domain_anchor": "EE regular expression exercise (Discussion #9, Randall 2024 Appendix B)",
+    "task": "Construct a regular expression for strings over {a,b} with an even number of a's AND an even number of b's",
+    "notation": "Standard RE notation: concatenation, union (|), Kleene star (*)",
+    "justification_required": true,
+    "hint_structure": "EEP (even-even-primitive)"
+  },
+  "feedback_constraints": {
+    "must_address_error_type": "Learning gap vs learning lapse treated differently (umass_SR06)",
+    "must_identify_structural_flaw": true,
+    "proof_reference_required": true
+  },
+  "structural_rules": [
+    {
+      "rule_id": "umass2_SR01",
+      "text": "Students must construct a regular expression that accepts exactly the strings over {a,b} with an even number of a's and an even number of b's (the EE language). Source: A6-EE."
+    },
+    {
+      "rule_id": "umass2_SR02",
+      "text": "A correct construction requires explicit justification: students must explain why the expression accepts all EE strings and rejects all non-EE strings. Source: A6-EE."
+    },
+    {
+      "rule_id": "umass2_SR03",
+      "text": "Students are expected to demonstrate mastery of concatenation, union, Kleene star, and their precedence rules as covered in COMPSCI 250. Source: A1-L28, A6-EE."
+    },
+    {
+      "rule_id": "umass2_SR04",
+      "text": "Proof justifications must reference the formal definition of the language, not merely provide examples or assert correctness. Source: A2-SYL, A6-EE."
+    },
+    {
+      "rule_id": "umass2_SR05",
+      "text": "At Discussion #9, regular expressions (L28) have been introduced but DFAs (L31) and NFAs (L33) have not yet been covered. RE-first sequencing. Source: A1-L28."
+    },
+    {
+      "rule_id": "umass2_SR06",
+      "text": "AI feedback must address the specific error type: a learning gap (concept never covered) is treated differently from a learning lapse (concept covered but misapplied). Source: Sprint Two §2."
+    },
+    {
+      "rule_id": "umass2_CLO01",
+      "text": "CLO: Students can formally define and manipulate regular languages using regular expressions and finite automata. Source: A2-SYL."
+    },
+    {
+      "rule_id": "umass2_CLO02",
+      "text": "CLO: Students can construct proofs of correctness for formal language constructions using induction or structural arguments. Source: A2-SYL."
+    }
+  ],
+  "socio_communicative_norms": [
+    {
+      "rule_id": "umass2_SCN01",
+      "text": "Feedback is typically direct and technically precise; students are expected to engage with formal notation and proofs without extensive scaffolding. Source: A2-SYL, A6-EE."
+    },
+    {
+      "rule_id": "umass2_SCN02",
+      "text": "Feedback may include counter-examples or test strings to help students self-check their construction. Source: A6-EE."
+    },
+    {
+      "rule_id": "umass2_SCN03",
+      "text": "English is the language of instruction. This profile is grounded in English-language curriculum documentation. Source: A1, A2."
+    }
+  ]
+}
