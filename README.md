@@ -50,13 +50,23 @@ Writes results to `results/sprint2_benchmark_report_demo.json` — the canonical
 
 ### Launch the research GUI
 
+**Windows (PowerShell or CMD):**
+
 ```bash
-python src/app.py          # or
-run_demo.bat               # Windows
-./run_demo.sh              # macOS/Linux
+.\.venv\Scripts\python.exe src/app.py
 ```
 
-Opens at `http://localhost:5000`. All 6 views available in demo mode — no credentials required.
+**macOS/Linux:**
+
+```bash
+.venv/bin/python src/app.py
+```
+
+Open your web browser and navigate to [http://localhost:5000](http://localhost:5000).
+
+All six GUI views are available in demo mode. No IBM credentials are required.
+
+Keep the terminal window open while using the GUI. Press Ctrl+C to stop the application.
 
 ### Launch the Demo
 
