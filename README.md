@@ -153,7 +153,7 @@ The 77-test baseline (Sprint One + Sprint Two schema tests) is the pre-benchmark
 
 The following resources provide an overview of the POC and demonstrate how the system evaluates AI generated educational feedback across five international curriculum profiles.
 
-- **Demonstration Video:** A three-minute walkthrough of the research GUI, system capabilities, and benchmark results. [Video](updated youtube)
+- **Demonstration Video:** A three-minute walkthrough of the research GUI, system capabilities, and benchmark results. [Video](https://youtu.be/2lekWh8mSRM?si=zWw05oxeqopVt6K0)
 - **Demo Walkthrough:** See [Step-by-Step Walkthrough](demo/README.md) for instructions on exploring the POC.
 - **Pitch Deck:** An overview of the problem, target users, proposed solution, system architecture, demonstration, and future directions. [PDF](docs/sprint2_pitch_deck.pdf)
 
