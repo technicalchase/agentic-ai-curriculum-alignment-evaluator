@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it."
+title: "Agentic AI Curriculum Alignment Evaluator"
+type: software
+authors:
+  - family-names: Randall
+    given-names: Andre Kenneth Chase
+    affiliation: University of Massachusetts Amherst
+    orcid: "https://orcid.org/0000-0002-3971-3775"
+version: "sprint2-final"
+date-released: 2026-11-29
+repository-code: "https://github.com/technicalchase/agentic-ai-curriculum-alignment-evaluator"
+
+
