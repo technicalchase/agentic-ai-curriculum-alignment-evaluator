@@ -7,7 +7,7 @@ authors:
     given-names: Andre Kenneth Chase
     affiliation: University of Massachusetts Amherst
     orcid: "https://orcid.org/0000-0002-3971-3775"
-version: "sprint2-final"
+version: "v2.0.1"
 date-released: 2026-11-29
 repository-code: "https://github.com/technicalchase/agentic-ai-curriculum-alignment-evaluator"
 
