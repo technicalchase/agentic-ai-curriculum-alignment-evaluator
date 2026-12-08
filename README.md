@@ -223,8 +223,8 @@ These challenges affect more than students. Educators need feedback that support
 
 This proof of concept (POC) examines these challenges through synthetic scenarios and five international curriculum profiles covering the United States, Japan, Vietnam, Thailand, and Indonesia. It focuses on identifying whether AI feedback alignment failures reflect curriculum context differences (Consistent_With_Contextual_Assumption) or system-wide design limitations (Consistent_With_Design_Limitation).
 
-** Research Foundation **
-My research draws upon Professor Beverly P. Woolf's contributions to [Intelligent Tutoring Systems](https://www.researchgate.net/publication/232322117_Building_Intelligent_Interactive_Tutors_Student-Centered_Strategies_for_Revolutionizing_E-Learning) and Professor David A. Mix Barrington's contributions to computational complexity theory known as[Barrington's Theorem](https://dl.acm.org/doi/10.1145/12130.12131).
+**Research Foundation**
+My research draws upon Professor Beverly P. Woolf's contributions to [Intelligent Tutoring Systems](https://www.researchgate.net/publication/232322117_Building_Intelligent_Interactive_Tutors_Student-Centered_Strategies_for_Revolutionizing_E-Learning) and Professor David A. Mix Barrington's contributions to computational complexity theory known as [Barrington's Theorem](https://dl.acm.org/doi/10.1145/12130.12131).
 
 The evaluator draws upon institutional curriculum materials from the United States, Japan, Vietnam, Thailand and Indonesia. UMass Amherst COMPSCI 250 serves as the grounding course. Professor Barrington's instructional materials and my experience as a teaching assistant (TA) across four course offerings inform the research design.
 
@@ -566,6 +566,8 @@ University of Massachusetts Amherst
 - ** ResearchGate:** [Professional Profile](https://www.researchgate.net/profile/Andre-Kenneth-Chase-Randall)
 
 ### Acknowledgments
+
+I huge thank you goes to the [UMass Amherst Graduate to University of Massachusetts Amherst Graduate School](https://www.umass.edu/graduate/) for awarding me a $10,000 research stipend to help offset the costs of my international fieldwork via a [dissertation grant](https://www.umass.edu/graduate/grants-and-fellowships/umass-grants-and-fellowships/dissertation-fieldwork-grants).
 
 I acknowledge **IBM** and the **IBM SkillsBuild AI Experiential Learning Lab** for providing access to IBM Bob and supporting the development of this POC. Also, I acknowledge support from Kayleen Helms, PhD, the Spaulding Smith Fellowship funded by the UMass Graduate School, the National GEM Consortium, and the Intel Scholars Program. Special thanks to the **IBM SkillsBuild team** for their guidance and technical support during the development of this POC.
 
