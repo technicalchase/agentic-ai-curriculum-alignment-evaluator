@@ -1,5 +1,7 @@
 # agentic-ai-curriculum-alignment-evaluator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24692233.svg)](https://doi.org/10.5281/zenodo.24692233)
+
 Agentic AI proof of concept (POC) developed using IBM Bob and IBM Granite (via IBM watsonx.ai) to evaluate AI-generated educational feedback against five international curriculum profiles. The system uses 10 synthetic scenarios, 15 learner agent configurations, and a deterministic evaluator to identify whether alignment failures reflect curriculum context or feedback design limitations.
 
 **Sprint Two extension:** IBM Granite (`ibm/granite-4-h-small`) generates the AI tutor feedback that is judged by the deterministic evaluator, and also drives synthetic learner agent responses during live benchmark execution. A Flask-based research GUI presents the evaluation pipeline, curriculum evidence library, and results for researcher review. The live 150-evaluation benchmark achieved **100% single-profile accuracy (50/50) and 100% attribution accuracy (10/10)** against researcher-approved v4 expected labels (P4.3 approved 2026-11-29).
@@ -166,6 +168,13 @@ A learning gap may reflect missing knowledge or skills. A learning lapse may ref
 These challenges affect more than students. Educators need feedback that supports their teaching goals. Institutions need systems that reflect their curriculum expectations. Researchers and developers need ways to identify where AI systems fall short.
 
 This proof of concept (POC) examines these challenges through synthetic scenarios and five international curriculum profiles covering the United States, Japan, Vietnam, Thailand, and Indonesia. It focuses on identifying whether AI feedback alignment failures reflect curriculum context differences (Consistent_With_Contextual_Assumption) or system-wide design limitations (Consistent_With_Design_Limitation).
+
+** Research Foundation **
+My research draws upon Professor Beverly P. Woolf's contributions to [Intelligent Tutoring Systems](https://www.researchgate.net/publication/232322117_Building_Intelligent_Interactive_Tutors_Student-Centered_Strategies_for_Revolutionizing_E-Learning) and Professor David A. Mix Barrington's contributions to computational complexity theory known as[Barrington's Theorem](https://dl.acm.org/doi/10.1145/12130.12131).
+
+The evaluator draws upon institutional curriculum materials from the United States, Japan, Vietnam, Thailand and Indonesia. UMass Amherst COMPSCI 250 serves as the grounding course. Professor Barrington's instructional materials and my experience as a teaching assistant (TA) across four course offerings inform the research design.
+
+My engagement with students both inside and beyond the classroom continues to inform my research in AI in Education.
 
 **Core Research Question**
 
@@ -477,6 +486,12 @@ The IBM SkillsBuild AI Experiential Learning Lab provides access to IBM Bob and 
 
 This support connects doctoral research with practical software development. It helps examine how Agentic AI can identify differences between AI generated educational feedback and curriculum expectations.
 
+## Citation and Research Reuse
+
+This research software artifact includes formal citation metadata and ORCID attribution to support research reproducibility, academic citation and permanent archival through [Zenodo](https://doi.org/10.5281/zenodo.24692233).
+
+I invite researchers, developers and industry professionals to explore, cite and build upon this work to advance their own research and innovation.
+
 ## Author and Acknowledgments
 
 ### Author
@@ -494,9 +509,14 @@ University of Massachusetts Amherst
 - **Google Scholar:** [Publications and Citations](https://scholar.google.com/citations?user=JCRyybgAAAAJ&hl=en)
 - **GitHub:** [@technicalchase](https://github.com/technicalchase)
 - **LinkedIn:** [Professional Profile](https://www.linkedin.com/in/andre-kenneth-chase-randall/)
+- ** ResearchGate:** [Professional Profile](https://www.researchgate.net/profile/Andre-Kenneth-Chase-Randall)
 
 ### Acknowledgments
 
 I acknowledge **IBM** and the **IBM SkillsBuild AI Experiential Learning Lab** for providing access to IBM Bob and supporting the development of this POC. Also, I acknowledge support from Kayleen Helms, PhD, the Spaulding Smith Fellowship funded by the UMass Graduate School, the National GEM Consortium, and the Intel Scholars Program. Special thanks to the **IBM SkillsBuild team** for their guidance and technical support during the development of this POC.
+
+I extend my gratitude to Professor [David A. Mix Barrington](https://www.cics.umass.edu/about/directory/david-mix-barrington) and the COMPSCI 250 students with whom I worked. Special thanks to [Kabir Israni](https://www.linkedin.com/in/kabirisrani/), [Shravan Janga]( https://www.linkedin.com/in/shravan-janga/) and [Jasmine V. Ngo](https://www.linkedin.com/in/jasminevngo/), former students whom I later had the privilege of serving as their PhD Mentor through the CICS Careers Undergraduate Research Volunteers (URV) program.
+
+Also, I acknowledge Mogaka Osebe (Sam), Sabrina Zaman Ishita and Professor Ivon Arroyo for their contributions to the initial pilot project that helped inform my subsequent research in AI in Education.
 
 The opinions, findings, conclusions, and recommendations expressed in this project reflect my research and do not necessarily represent the views of the supporting organizations.
