@@ -567,7 +567,7 @@ University of Massachusetts Amherst
 
 ### Acknowledgments
 
-I huge thank you goes to the [UMass Amherst Graduate to University of Massachusetts Amherst Graduate School](https://www.umass.edu/graduate/) for awarding me a $10,000 research stipend to help offset the costs of my international fieldwork via a [dissertation grant](https://www.umass.edu/graduate/grants-and-fellowships/umass-grants-and-fellowships/dissertation-fieldwork-grants).
+I huge thank you goes to the [UMass Amherst Graduate to University of Massachusetts Amherst Graduate School](https://www.umass.edu/graduate/) for awarding me a $10,000 research stipend to help offset the costs of my international fieldwork via a [dissertation grant](https://www.umass.edu/graduate/grants-and-fellowships/umass-grants-and-fellowships/dissertation-fieldwork-grants) along with awarding me a stipend to supporting this dissertation via the [Spaulding-Smith Fellowship](https://www.umass.edu/graduate/office-inclusion-engagement/spaulding-smith-fellowship). 
 
 I acknowledge **IBM** and the **IBM SkillsBuild AI Experiential Learning Lab** for providing access to IBM Bob and supporting the development of this POC. Also, I acknowledge support from Kayleen Helms, PhD, the Spaulding Smith Fellowship funded by the UMass Graduate School, the National GEM Consortium, and the Intel Scholars Program. Special thanks to the **IBM SkillsBuild team** for their guidance and technical support during the development of this POC.
 
