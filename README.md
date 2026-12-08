@@ -62,8 +62,16 @@ Virtual environment activation is not required when using these commands. No cha
 
 ### Run the Sprint Two demo benchmark (no credentials required)
 
+**Windows (PowerShell or CMD):**
+
 ```bash
 .\.venv\Scripts\python.exe src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
+```
+
+**macOS/Linux:**
+
+```bash
+.venv/bin/python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
 ```
 
 Runs all 150 evaluations in demo mode (pre-recorded agent responses; no watsonx.ai call).
@@ -81,7 +89,7 @@ Writes results to `results/sprint2_benchmark_report_demo.json` — the canonical
 **macOS/Linux:**
 
 ```bash
-.venv/bin/python src/orchestrator.py --demo --scenarios data/scenarios_sprint2.json
+.venv/bin/python src/app.py
 ```
 
 Open your web browser and navigate to [http://localhost:5000](http://localhost:5000).
@@ -149,10 +157,28 @@ Alternatively, use `WATSONX_PROJECT_ID` instead of `WATSONX_SPACE_ID`.
 
 ### Generate new Granite feedback (requires IBM watsonx.ai credentials)
 
-```bash
-export WATSONX_API_KEY=<your-ibm-cloud-api-key>
-export WATSONX_SPACE_ID=<your-wml-space-id>
+**Windows (PowerShell):**
+
+```powershell
+$env:WATSONX_API_KEY = "<your-ibm-cloud-api-key>"
+$env:WATSONX_SPACE_ID = "<your-wml-space-id>"
 .\.venv\Scripts\python.exe src/generate_feedback.py
+```
+
+**Windows (CMD):**
+
+```cmd
+set "WATSONX_API_KEY=<your-ibm-cloud-api-key>"
+set "WATSONX_SPACE_ID=<your-wml-space-id>"
+.\.venv\Scripts\python.exe src/generate_feedback.py
+```
+
+**macOS/Linux:**
+
+```bash
+export WATSONX_API_KEY="<your-ibm-cloud-api-key>"
+export WATSONX_SPACE_ID="<your-wml-space-id>"
+.venv/bin/python src/generate_feedback.py
 ```
 
 Calls `ibm/granite-4-h-small` for each of the 10 benchmark scenarios and writes
