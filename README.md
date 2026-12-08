@@ -563,7 +563,7 @@ University of Massachusetts Amherst
 - **Google Scholar:** [Publications and Citations](https://scholar.google.com/citations?user=JCRyybgAAAAJ&hl=en)
 - **GitHub:** [@technicalchase](https://github.com/technicalchase)
 - **LinkedIn:** [Professional Profile](https://www.linkedin.com/in/andre-kenneth-chase-randall/)
-- ** ResearchGate:** [Professional Profile](https://www.researchgate.net/profile/Andre-Kenneth-Chase-Randall)
+- **ResearchGate:** [Professional Profile](https://www.researchgate.net/profile/Andre-Kenneth-Chase-Randall)
 
 ### Acknowledgments
 
