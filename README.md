@@ -446,6 +446,23 @@ GUI:
 - The system does not grade students or send feedback to learners.
 - Results are for researcher review only.
 
+## Responsible Use and Dual Use Considerations
+This POC identifies limitations in AI generated educational feedback and examines how curriculum context influences feedback alignment. However, dual use potential exists for this software. The same capabilities that help us identify and address challenges in AI in Education can also be used to exploit them.
+
+Potential misuse includes:
+- Exploiting learning gaps and learning lapses.
+- Reinforcing bias through learner profiles.
+- Generating misleading educational feedback.
+- Manipulating curriculum alignment evaluations.
+- Misrepresenting institutional or cultural differences.
+- Undermining learner confidence and independent reasoning.
+
+These examples highlight potential risks rather than identified system vulnerabilities. Synthetic learner agents simulate learning conditions. Benchmark results reflect performance within controlled evaluation scenarios.
+
+Evaluation results support the examination of system behavior rather than rank learners, institutions, or countries. Responsible use prioritizes privacy, fairness, trust, human agency, environmental awareness, and human oversight.
+
+This POC seeks to identify system limitations and instructional assumptions to better serve learners rather than exploit their vulnerabilities.
+
 ## Generative AI Use Disclosure
 
 Generative AI tools were used to support research documentation, editing, formatting, and software development. In Sprint Two, AI assists with document translation and information extraction. This includes translating selected documents from Japanese, Vietnamese, Thai, and Indonesian into English. Some source documents made available in English do not require translation.
